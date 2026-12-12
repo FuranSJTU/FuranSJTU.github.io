@@ -97,6 +97,7 @@ export function initLightbox(root: HTMLElement): void {
   let layers: HTMLDivElement;
   let previousPreview: HTMLImageElement;
   let nextPreview: HTMLImageElement;
+  let mirrorImage: HTMLImageElement;
   let highImage: HTMLImageElement;
   let dotsWrap: HTMLElement;
   /** 悬停预览浮层（放在 dialog 内绝对定位，避免 overflow/top-layer 裁切） */
@@ -206,7 +207,14 @@ export function initLightbox(root: HTMLElement): void {
     }
     previousPreview = sidePreview('previous');
     nextPreview = sidePreview('next');
-    stage.append(previousPreview, nextPreview, media);
+    const mirror = document.createElement('div');
+    mirror.className = 'lightbox__mirror';
+    mirror.setAttribute('aria-hidden', 'true');
+    mirrorImage = document.createElement('img');
+    mirrorImage.alt = '';
+    mirrorImage.decoding = 'async';
+    mirror.append(mirrorImage);
+    stage.append(previousPreview, nextPreview, mirror, media);
 
     // 底栏：分页 + 圆形箭头
     const bar = document.createElement('footer');
@@ -507,7 +515,7 @@ export function initLightbox(root: HTMLElement): void {
     if (!stage) return;
     const style = getComputedStyle(stage);
     const availW = stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-    const availH = stage.clientHeight;
+    const availH = stage.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
     if (!availW || !availH) return;
     const scale = Math.min(availW / width, availH / height, 1);
     media.style.width = `${Math.round(width * scale)}px`;
@@ -543,6 +551,7 @@ export function initLightbox(root: HTMLElement): void {
     img.sizes = SIZES_EXPR;
     img.src = fallback;
     img.alt = photo.alt || photo.title;
+    mirrorImage.src = photo.thumb.webp;
     img.width = photo.width;
     img.height = photo.height;
     const token = ++sequence;

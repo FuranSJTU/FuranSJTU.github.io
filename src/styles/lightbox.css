@@ -126,8 +126,10 @@
 
 .lightbox__stage {
   --spotlight-side-width: clamp(20px, 6vw, 68px);
+  --spotlight-mirror-height: clamp(16px, 3vh, 24px);
   position: relative;
   padding-inline: var(--spotlight-side-width);
+  padding-block-end: calc(var(--spotlight-mirror-height) + 4px);
   overflow: hidden;
   display: flex;
   flex: 1 1 auto;
@@ -174,7 +176,7 @@
 .lightbox__outgoing {
   position: absolute;
   left: 50%;
-  top: 50%;
+  top: calc(50% - (var(--spotlight-mirror-height) + 4px) / 2);
   translate: -50% -50%;
   z-index: 2;
   pointer-events: none;
@@ -182,7 +184,7 @@
 
 .lightbox__side {
   position: absolute;
-  top: 50%;
+  top: calc(50% - (var(--spotlight-mirror-height) + 4px) / 2);
   width: var(--spotlight-side-width);
   height: var(--spotlight-photo-height, 0px);
   translate: 0 -50%;
@@ -206,6 +208,28 @@
 }
 
 .lightbox[data-single] .lightbox__side { display: none; }
+
+.lightbox__mirror {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + (var(--spotlight-photo-height, 0px) - var(--spotlight-mirror-height)) / 2 + 2px);
+  width: var(--spotlight-photo-width, 0px);
+  height: var(--spotlight-mirror-height);
+  translate: -50% 0;
+  overflow: hidden;
+  border-radius: var(--lb-photo-radius) var(--lb-photo-radius) 0 0;
+  opacity: 0.22;
+  mask-image: linear-gradient(to bottom, black, transparent);
+  pointer-events: none;
+}
+
+.lightbox__mirror img {
+  display: block;
+  width: 100%;
+  height: var(--spotlight-photo-height, 0px);
+  object-fit: fill;
+  transform: scaleY(-1);
+}
 
 .lightbox__high {
   position: absolute;
