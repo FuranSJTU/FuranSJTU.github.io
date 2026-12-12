@@ -125,7 +125,10 @@
 /* ---------------------------------------------------------------- 舞台 */
 
 .lightbox__stage {
+  --spotlight-side-width: clamp(20px, 6vw, 68px);
   position: relative;
+  padding-inline: var(--spotlight-side-width);
+  overflow: hidden;
   display: flex;
   flex: 1 1 auto;
   align-items: center;
@@ -139,6 +142,7 @@
    因此框恒等于图片实际显示区，圆角直接裁在照片边缘，不留 contain 黑边 */
 .lightbox__media {
   position: relative;
+  z-index: 1;
   flex: 0 0 auto;
   margin: auto;
   overflow: hidden;
@@ -167,7 +171,41 @@
   border-radius: var(--lb-photo-radius);
 }
 
-.lightbox__outgoing { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.lightbox__outgoing {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.lightbox__side {
+  position: absolute;
+  top: 50%;
+  width: var(--spotlight-side-width);
+  height: var(--spotlight-photo-height, 0px);
+  translate: 0 -50%;
+  object-fit: cover;
+  border-radius: var(--lb-photo-radius);
+  filter: blur(5px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.lightbox__side--previous {
+  left: calc(50% - var(--spotlight-photo-width, 0px) / 2 - var(--spotlight-side-width) - 6px);
+  object-position: right center;
+  mask-image: linear-gradient(to right, transparent, black);
+}
+
+.lightbox__side--next {
+  right: calc(50% - var(--spotlight-photo-width, 0px) / 2 - var(--spotlight-side-width) - 6px);
+  object-position: left center;
+  mask-image: linear-gradient(to left, transparent, black);
+}
+
+.lightbox[data-single] .lightbox__side { display: none; }
 
 .lightbox__high {
   position: absolute;
@@ -356,7 +394,7 @@
   width: 100%;
   max-width: 920px;
   flex: 1 1 auto;
-  padding-right: 0;
+  padding-inline: 0;
   order: 1;
 }
 
@@ -418,7 +456,6 @@
 
   .lightbox__stage {
     max-height: 58dvh;
-    padding-right: 0;
   }
 
   .lightbox__media,

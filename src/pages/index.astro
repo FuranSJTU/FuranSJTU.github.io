@@ -18,7 +18,7 @@ import { site } from '@/data/site';
 import photosData from '@/data/photos.json';
 import type { PhotoEntry } from '@/data/types';
 
-const PREVIEW_LIMIT = 4;
+const PREVIEW_LIMIT = 8;
 // Hero 引言（与页头站点简介区分，避免重复）
 const heroIntro = '把沿途的光，留给值得回望的时刻。';
 
@@ -87,7 +87,7 @@ const shown = [...shownMap.values()];
                   </a>
                 </header>
                 {group.description && <p class="tour-group__desc">{group.description}</p>}
-                <PhotoGrid photos={group.preview} eagerLimit={0} group={group.slug} />
+                <PhotoGrid photos={group.preview} horizontal eagerLimit={0} group={group.slug} />
               </section>
             ))}
           </div>

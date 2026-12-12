@@ -127,7 +127,10 @@ const displayDate = photo.takenAt.replaceAll('-', '.');
     height: auto;
   }
 
-  .photo-grid__item--natural .photo-card__media { padding: 0; }
+  .photo-grid__item--natural .photo-card__media {
+    padding: 0;
+    background: transparent;
+  }
 
   .photo-grid__item[data-revealed] {
     animation: var(--duration-base) var(--ease-out) both editorial-fade-in;

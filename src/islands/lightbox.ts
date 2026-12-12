@@ -95,6 +95,8 @@ export function initLightbox(root: HTMLElement): void {
   let focusables: HTMLElement[] = [];
   let media: HTMLDivElement;
   let layers: HTMLDivElement;
+  let previousPreview: HTMLImageElement;
+  let nextPreview: HTMLImageElement;
   let highImage: HTMLImageElement;
   let dotsWrap: HTMLElement;
   /** 悬停预览浮层（放在 dialog 内绝对定位，避免 overflow/top-layer 裁切） */
@@ -194,7 +196,17 @@ export function initLightbox(root: HTMLElement): void {
     highImage.setAttribute('aria-hidden', 'true');
     layers.append(picture, highImage);
     media.append(layers);
-    stage.append(media);
+    function sidePreview(side: 'previous' | 'next') {
+      const preview = document.createElement('img');
+      preview.className = `lightbox__side lightbox__side--${side}`;
+      preview.alt = '';
+      preview.setAttribute('aria-hidden', 'true');
+      preview.decoding = 'async';
+      return preview;
+    }
+    previousPreview = sidePreview('previous');
+    nextPreview = sidePreview('next');
+    stage.append(previousPreview, nextPreview, media);
 
     // 底栏：分页 + 圆形箭头
     const bar = document.createElement('footer');
@@ -304,43 +316,75 @@ export function initLightbox(root: HTMLElement): void {
 
   function bindGestures(): void {
     let gesture: { x: number; y: number; time: number } | undefined;
-    let drag = 0;
+    let drag = '';
     media.addEventListener('touchstart', (event) => {
       const touch = event.touches[0];
       gesture = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY, time: performance.now() } : undefined;
     }, { passive: true });
     media.addEventListener('touchmove', (event) => {
-      if (!gesture || event.touches.length !== 1) return;
+      if (event.touches.length !== 1) {
+        gesture = undefined;
+        drag = '';
+        layers.style.transform = '';
+        return;
+      }
+      if (!gesture || !motionEnabled()) return;
       const touch = event.touches[0];
+      const x = touch.clientX - gesture.x;
       const y = touch.clientY - gesture.y;
-      if (!motionEnabled()) return;
-      drag = y > Math.abs(touch.clientX - gesture.x) * 1.2 ? y * 0.72 : 0;
-      layers.style.transform = drag ? `translateY(${drag}px)` : '';
+      drag = scope.length > 1 && Math.abs(x) > Math.abs(y) * 1.2
+        ? `translateX(${x * 0.62}px)`
+        : y > Math.abs(x) * 1.2 ? `translateY(${y * 0.72}px)` : '';
+      layers.style.transform = drag;
     }, { passive: true });
     function finish(event?: TouchEvent) {
       const start = gesture;
+      const transform = drag;
       gesture = undefined;
-      if (drag) {
-        layers.style.transform = '';
-        animateLightbox(layers, [{ transform: `translateY(${drag}px)` }, { transform: 'none' }],
-          '--duration-base', '--ease-spring');
-        drag = 0;
+      drag = '';
+      layers.style.transform = '';
+      if (start && event && !event.touches.length) {
+        const touch = event.changedTouches[0];
+        const dx = touch.clientX - start.x;
+        const dy = touch.clientY - start.y;
+        const elapsed = Math.max(1, performance.now() - start.time);
+        if (Math.max(Math.abs(dx), Math.abs(dy)) > 14) ignoreClickUntil = performance.now() + 400;
+        if (dy > Math.abs(dx) * 1.25 && (dy > DRAG_DISMISS || (dy > 36 && dy / elapsed > SWIPE_VELOCITY))) {
+          close();
+          return;
+        }
+        if (scope.length > 1 && Math.abs(dx) > Math.abs(dy) * 1.3
+          && (Math.abs(dx) > SWIPE_THRESHOLD || (Math.abs(dx) > 24 && Math.abs(dx) / elapsed > SWIPE_VELOCITY))) {
+          step(dx < 0 ? 1 : -1);
+          return;
+        }
       }
-      if (!start || !event || event.touches.length) return;
-      const touch = event.changedTouches[0];
-      const dx = touch.clientX - start.x;
-      const dy = touch.clientY - start.y;
-      const elapsed = Math.max(1, performance.now() - start.time);
-      if (Math.max(Math.abs(dx), Math.abs(dy)) > 14) ignoreClickUntil = performance.now() + 400;
-      if (dy > Math.abs(dx) * 1.25 && (dy > DRAG_DISMISS || (dy > 36 && dy / elapsed > SWIPE_VELOCITY))) close();
-      else if (Math.abs(dx) > Math.abs(dy) * 1.3
-        && (Math.abs(dx) > SWIPE_THRESHOLD || (Math.abs(dx) > 24 && Math.abs(dx) / elapsed > SWIPE_VELOCITY))) step(dx < 0 ? 1 : -1);
+      if (transform) animateLightbox(layers, [{ transform }, { transform: 'none' }], '--duration-base', '--ease-spring');
     }
     media.addEventListener('touchend', finish, { passive: true });
     media.addEventListener('touchcancel', () => finish(), { passive: true });
+
+    // 触控板一次横扫只翻一张，惯性滚动不会连续跳页。
+    let wheelDistance = 0;
+    let lastWheel = 0;
+    let wheelStepped = false;
+    media.parentElement?.addEventListener('wheel', (event) => {
+      if (event.ctrlKey || scope.length < 2 || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+      event.preventDefault();
+      const now = performance.now();
+      if (now - lastWheel > 180) {
+        wheelDistance = 0;
+        wheelStepped = false;
+      }
+      lastWheel = now;
+      if (wheelStepped) return;
+      wheelDistance += event.deltaX * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? media.clientWidth : 1);
+      if (Math.abs(wheelDistance) < SWIPE_THRESHOLD) return;
+      wheelStepped = true;
+      step(Math.sign(wheelDistance));
+    }, { passive: false });
   }
 
-  /** 分页：始终用圆点（与「闵行紫竹」一致），只展示当前分组作用域内的照片 */
   function buildPager(): void {
     dotsWrap.replaceChildren();
     dotsWrap.className = 'lightbox__dots';
@@ -461,12 +505,15 @@ export function initLightbox(root: HTMLElement): void {
     if (!width || !height || !dialogEl) return;
     const stage = dialogEl.querySelector<HTMLElement>('.lightbox__stage');
     if (!stage) return;
-    const availW = stage.clientWidth;
+    const style = getComputedStyle(stage);
+    const availW = stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
     const availH = stage.clientHeight;
     if (!availW || !availH) return;
     const scale = Math.min(availW / width, availH / height, 1);
     media.style.width = `${Math.round(width * scale)}px`;
     media.style.height = `${Math.round(height * scale)}px`;
+    stage.style.setProperty('--spotlight-photo-width', media.style.width);
+    stage.style.setProperty('--spotlight-photo-height', media.style.height);
   }
 
   function showPhoto(index: number, opts: { updateHash?: boolean; direction?: number } = {}): void {
@@ -547,6 +594,7 @@ export function initLightbox(root: HTMLElement): void {
     }
 
     if (dialogEl.open) fitMedia(photo.width, photo.height);
+    updateSidePreviews();
     syncPager();
     dialogEl.setAttribute('aria-label', `照片查看器：${photo.title}`);
 
@@ -556,42 +604,51 @@ export function initLightbox(root: HTMLElement): void {
     }
   }
 
-  /** 切换：前台图滑出淡出 → 新图淡入 → 左栏文字淡入 */
+  function updateSidePreviews(): void {
+    const n = scope.length;
+    if (n < 2) {
+      previousPreview.removeAttribute('src');
+      nextPreview.removeAttribute('src');
+      return;
+    }
+    const position = scope.indexOf(activeIndex);
+    previousPreview.src = photos[scope[(position - 1 + n) % n]].thumb.webp;
+    nextPreview.src = photos[scope[(position + 1) % n]].thumb.webp;
+  }
+
+  /** 当前照片移向侧边并渐隐，新照片从另一侧滑入。 */
   function switchPhoto(direction: number): void {
-    if (!dialogEl) return;
-    const slide = `calc(var(--motion-slide) * ${direction})`;
+    const stage = media.parentElement;
+    if (!stage) return;
+    const offset = Math.min(96, stage.clientWidth * 0.18) * Math.sign(direction);
     infoMotion?.cancel();
 
-    // ① 前台图向切换方向滑出淡出
     const existing = highImage.classList.contains('lightbox__high--ready') ? highImage : layers.querySelector('img');
-    if (existing && existing.complete && existing.naturalWidth && typeof layers.animate === 'function') {
+    if (existing?.complete && existing.naturalWidth) {
       const outgoing = document.createElement('img');
       outgoing.alt = '';
       outgoing.setAttribute('aria-hidden', 'true');
       outgoing.className = 'lightbox__outgoing';
-      outgoing.src = (existing as HTMLImageElement).currentSrc || (existing as HTMLImageElement).src;
-      media.append(outgoing);
+      outgoing.src = existing.currentSrc || existing.src;
+      outgoing.style.width = `${media.clientWidth}px`;
+      outgoing.style.height = `${media.clientHeight}px`;
+      stage.append(outgoing);
       retreat = animateLightbox(outgoing, [
-        { transform: 'none', opacity: 1 },
-        { transform: `translateX(calc(${slide} * -1))`, opacity: 0 },
-      ], '--dur-hover', '--ease-in');
+        { transform: 'none', opacity: 1, filter: 'blur(0px)' },
+        { transform: `translateX(${-offset}px)`, opacity: 0, filter: 'blur(6px)' },
+      ], '--duration-slow', '--ease-out');
       if (retreat) void retreat.finished.catch(() => {}).finally(() => outgoing.remove());
       else outgoing.remove();
     }
 
-    // ② 新图从切换方向淡入
     change = animateLightbox(layers, [
-      { transform: `translateX(${slide})`, opacity: 0.36 },
-      { transform: 'none', opacity: 1 },
-    ], '--dur-modal', '--ease-out');
+      { transform: `translateX(${offset}px)`, opacity: 0.35, filter: 'blur(5px)' },
+      { transform: 'none', opacity: 1, filter: 'blur(0px)' },
+    ], '--duration-slow', '--ease-out');
 
-    // 左栏文字跟着淡入
-    const info = dialogEl.querySelector('.lightbox__info');
+    const info = dialogEl?.querySelector('.lightbox__info');
     if (info) {
-      infoMotion = animateLightbox(info, [
-        { opacity: 0, transform: `translateX(${direction > 0 ? '10px' : '-10px'})` },
-        { opacity: 1, transform: 'none' },
-      ], '--dur-ui', '--ease-out');
+      infoMotion = animateLightbox(info, [{ opacity: 0.4 }, { opacity: 1 }], '--dur-ui', '--ease-out');
     }
   }
 
