@@ -629,7 +629,7 @@ export function initLightbox(root: HTMLElement): void {
   function switchPhoto(direction: number): void {
     const stage = media.parentElement;
     if (!stage) return;
-    const offset = Math.min(96, stage.clientWidth * 0.18) * Math.sign(direction);
+    const offset = Math.round(stage.clientWidth * 0.72) * Math.sign(direction);
     infoMotion?.cancel();
 
     const existing = highImage.classList.contains('lightbox__high--ready') ? highImage : layers.querySelector('img');
@@ -643,17 +643,18 @@ export function initLightbox(root: HTMLElement): void {
       outgoing.style.height = `${media.clientHeight}px`;
       stage.append(outgoing);
       retreat = animateLightbox(outgoing, [
-        { transform: 'none', opacity: 1, filter: 'blur(0px)' },
-        { transform: `translateX(${-offset}px)`, opacity: 0, filter: 'blur(6px)' },
-      ], '--duration-slow', '--ease-out');
+        { transform: 'none', opacity: 1 },
+        { transform: `translateX(${-offset * 0.35}px)`, opacity: 1, offset: 0.35 },
+        { transform: `translateX(${-offset}px)`, opacity: 0 },
+      ], '--duration-slow', '--ease-in-out');
       if (retreat) void retreat.finished.catch(() => {}).finally(() => outgoing.remove());
       else outgoing.remove();
     }
 
-    change = animateLightbox(layers, [
-      { transform: `translateX(${offset}px)`, opacity: 0.35, filter: 'blur(5px)' },
-      { transform: 'none', opacity: 1, filter: 'blur(0px)' },
-    ], '--duration-slow', '--ease-out');
+    change = animateLightbox(media, [
+      { transform: `translateX(${offset}px)`, opacity: 0.78 },
+      { transform: 'none', opacity: 1 },
+    ], '--duration-slow', '--ease-in-out');
 
     const info = dialogEl?.querySelector('.lightbox__info');
     if (info) {

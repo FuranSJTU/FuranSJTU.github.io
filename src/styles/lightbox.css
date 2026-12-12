@@ -125,7 +125,7 @@
 /* ---------------------------------------------------------------- 舞台 */
 
 .lightbox__stage {
-  --spotlight-side-width: clamp(20px, 6vw, 68px);
+  --spotlight-side-width: clamp(28px, 8vw, 108px);
   --spotlight-mirror-height: clamp(16px, 3vh, 24px);
   position: relative;
   padding-inline: var(--spotlight-side-width);
@@ -190,21 +190,21 @@
   translate: 0 -50%;
   object-fit: cover;
   border-radius: var(--lb-photo-radius);
-  filter: blur(5px);
-  opacity: 0.5;
+  filter: blur(6px);
+  opacity: 0.6;
   pointer-events: none;
 }
 
 .lightbox__side--previous {
   left: calc(50% - var(--spotlight-photo-width, 0px) / 2 - var(--spotlight-side-width) - 6px);
   object-position: right center;
-  mask-image: linear-gradient(to right, transparent, black);
+  mask-image: linear-gradient(to right, transparent, black 68%);
 }
 
 .lightbox__side--next {
   right: calc(50% - var(--spotlight-photo-width, 0px) / 2 - var(--spotlight-side-width) - 6px);
   object-position: left center;
-  mask-image: linear-gradient(to left, transparent, black);
+  mask-image: linear-gradient(to left, transparent, black 68%);
 }
 
 .lightbox[data-single] .lightbox__side { display: none; }
