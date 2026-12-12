@@ -5361,6 +5361,449 @@
       },
       "dominantColor": "#7c7f7a",
       "addedAt": "2026-12-12T23:01:44.052Z"
+    },
+    {
+      "id": "album-mxknyh93/d0aca559-018b-4443-85fe-414fe8329ac6",
+      "category": "album-mxknyh93",
+      "filename": "d0aca559-018b-4443-85fe-414fe8329ac6.jpeg",
+      "title": "大英博物馆",
+      "alt": "大英博物馆",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-16",
+      "dateSource": "exif",
+      "width": 12040,
+      "height": 3890,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/d0aca559-018b-4443-85fe-414fe8329ac6/w400.avif",
+          "webp": "/photos/album-mxknyh93/d0aca559-018b-4443-85fe-414fe8329ac6/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/d0aca559-018b-4443-85fe-414fe8329ac6/w800.avif",
+          "webp": "/photos/album-mxknyh93/d0aca559-018b-4443-85fe-414fe8329ac6/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/d0aca559-018b-4443-85fe-414fe8329ac6/w1200.avif",
+          "webp": "/photos/album-mxknyh93/d0aca559-018b-4443-85fe-414fe8329ac6/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/d0aca559-018b-4443-85fe-414fe8329ac6/w1600.avif",
+          "webp": "/photos/album-mxknyh93/d0aca559-018b-4443-85fe-414fe8329ac6/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/d0aca559-018b-4443-85fe-414fe8329ac6/w2400.avif",
+          "webp": "/photos/album-mxknyh93/d0aca559-018b-4443-85fe-414fe8329ac6/w2400.webp"
+        },
+        "12000": {
+          "avif": "/photos/album-mxknyh93/d0aca559-018b-4443-85fe-414fe8329ac6/w12000.avif",
+          "webp": "/photos/album-mxknyh93/d0aca559-018b-4443-85fe-414fe8329ac6/w12000.webp"
+        }
+      },
+      "dominantColor": "#8b8073",
+      "addedAt": "2026-12-12T23:09:41.295Z"
+    },
+    {
+      "id": "album-mxknyh93/63319250-d0e4-48cb-88d3-e7e81e2480ad",
+      "category": "album-mxknyh93",
+      "filename": "63319250-d0e4-48cb-88d3-e7e81e2480ad.jpeg",
+      "title": "IMG_8414",
+      "alt": "IMG_8414",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-16",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/63319250-d0e4-48cb-88d3-e7e81e2480ad/w400.avif",
+          "webp": "/photos/album-mxknyh93/63319250-d0e4-48cb-88d3-e7e81e2480ad/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/63319250-d0e4-48cb-88d3-e7e81e2480ad/w800.avif",
+          "webp": "/photos/album-mxknyh93/63319250-d0e4-48cb-88d3-e7e81e2480ad/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/63319250-d0e4-48cb-88d3-e7e81e2480ad/w1200.avif",
+          "webp": "/photos/album-mxknyh93/63319250-d0e4-48cb-88d3-e7e81e2480ad/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/63319250-d0e4-48cb-88d3-e7e81e2480ad/w1600.avif",
+          "webp": "/photos/album-mxknyh93/63319250-d0e4-48cb-88d3-e7e81e2480ad/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/63319250-d0e4-48cb-88d3-e7e81e2480ad/w2400.avif",
+          "webp": "/photos/album-mxknyh93/63319250-d0e4-48cb-88d3-e7e81e2480ad/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/album-mxknyh93/63319250-d0e4-48cb-88d3-e7e81e2480ad/w3000.avif",
+          "webp": "/photos/album-mxknyh93/63319250-d0e4-48cb-88d3-e7e81e2480ad/w3000.webp"
+        }
+      },
+      "dominantColor": "#7b807b",
+      "addedAt": "2026-12-12T23:09:45.614Z"
+    },
+    {
+      "id": "album-mxknyh93/9a4b55e4-4d64-4516-b262-15ce882aec1b",
+      "category": "album-mxknyh93",
+      "filename": "9a4b55e4-4d64-4516-b262-15ce882aec1b.jpeg",
+      "title": "伦敦塔桥",
+      "alt": "伦敦塔桥",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-16",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/9a4b55e4-4d64-4516-b262-15ce882aec1b/w400.avif",
+          "webp": "/photos/album-mxknyh93/9a4b55e4-4d64-4516-b262-15ce882aec1b/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/9a4b55e4-4d64-4516-b262-15ce882aec1b/w800.avif",
+          "webp": "/photos/album-mxknyh93/9a4b55e4-4d64-4516-b262-15ce882aec1b/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/9a4b55e4-4d64-4516-b262-15ce882aec1b/w1200.avif",
+          "webp": "/photos/album-mxknyh93/9a4b55e4-4d64-4516-b262-15ce882aec1b/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/9a4b55e4-4d64-4516-b262-15ce882aec1b/w1600.avif",
+          "webp": "/photos/album-mxknyh93/9a4b55e4-4d64-4516-b262-15ce882aec1b/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/9a4b55e4-4d64-4516-b262-15ce882aec1b/w2400.avif",
+          "webp": "/photos/album-mxknyh93/9a4b55e4-4d64-4516-b262-15ce882aec1b/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/9a4b55e4-4d64-4516-b262-15ce882aec1b/w4000.avif",
+          "webp": "/photos/album-mxknyh93/9a4b55e4-4d64-4516-b262-15ce882aec1b/w4000.webp"
+        }
+      },
+      "dominantColor": "#6e8caf",
+      "addedAt": "2026-12-12T23:09:48.897Z"
+    },
+    {
+      "id": "album-mxknyh93/46c72c05-a141-49b0-8d7f-0028992f943f",
+      "category": "album-mxknyh93",
+      "filename": "46c72c05-a141-49b0-8d7f-0028992f943f.jpeg",
+      "title": "IMG_8372",
+      "alt": "IMG_8372",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-16",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/46c72c05-a141-49b0-8d7f-0028992f943f/w400.avif",
+          "webp": "/photos/album-mxknyh93/46c72c05-a141-49b0-8d7f-0028992f943f/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/46c72c05-a141-49b0-8d7f-0028992f943f/w800.avif",
+          "webp": "/photos/album-mxknyh93/46c72c05-a141-49b0-8d7f-0028992f943f/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/46c72c05-a141-49b0-8d7f-0028992f943f/w1200.avif",
+          "webp": "/photos/album-mxknyh93/46c72c05-a141-49b0-8d7f-0028992f943f/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/46c72c05-a141-49b0-8d7f-0028992f943f/w1600.avif",
+          "webp": "/photos/album-mxknyh93/46c72c05-a141-49b0-8d7f-0028992f943f/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/46c72c05-a141-49b0-8d7f-0028992f943f/w2400.avif",
+          "webp": "/photos/album-mxknyh93/46c72c05-a141-49b0-8d7f-0028992f943f/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/46c72c05-a141-49b0-8d7f-0028992f943f/w4000.avif",
+          "webp": "/photos/album-mxknyh93/46c72c05-a141-49b0-8d7f-0028992f943f/w4000.webp"
+        }
+      },
+      "dominantColor": "#828594",
+      "addedAt": "2026-12-12T23:09:52.407Z"
+    },
+    {
+      "id": "album-mxknyh93/e03b3fa8-e766-48d4-b473-f4ddc2e75d34",
+      "category": "album-mxknyh93",
+      "filename": "e03b3fa8-e766-48d4-b473-f4ddc2e75d34.jpeg",
+      "title": "伦敦眼",
+      "alt": "伦敦眼",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-16",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/e03b3fa8-e766-48d4-b473-f4ddc2e75d34/w400.avif",
+          "webp": "/photos/album-mxknyh93/e03b3fa8-e766-48d4-b473-f4ddc2e75d34/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/e03b3fa8-e766-48d4-b473-f4ddc2e75d34/w800.avif",
+          "webp": "/photos/album-mxknyh93/e03b3fa8-e766-48d4-b473-f4ddc2e75d34/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/e03b3fa8-e766-48d4-b473-f4ddc2e75d34/w1200.avif",
+          "webp": "/photos/album-mxknyh93/e03b3fa8-e766-48d4-b473-f4ddc2e75d34/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/e03b3fa8-e766-48d4-b473-f4ddc2e75d34/w1600.avif",
+          "webp": "/photos/album-mxknyh93/e03b3fa8-e766-48d4-b473-f4ddc2e75d34/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/e03b3fa8-e766-48d4-b473-f4ddc2e75d34/w2400.avif",
+          "webp": "/photos/album-mxknyh93/e03b3fa8-e766-48d4-b473-f4ddc2e75d34/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/e03b3fa8-e766-48d4-b473-f4ddc2e75d34/w4000.avif",
+          "webp": "/photos/album-mxknyh93/e03b3fa8-e766-48d4-b473-f4ddc2e75d34/w4000.webp"
+        }
+      },
+      "dominantColor": "#748bab",
+      "addedAt": "2026-12-12T23:09:56.238Z"
+    },
+    {
+      "id": "album-mxknyh93/cfb06f66-be49-4fd1-b156-4f9267799a33",
+      "category": "album-mxknyh93",
+      "filename": "cfb06f66-be49-4fd1-b156-4f9267799a33.jpeg",
+      "title": "大本钟",
+      "alt": "大本钟",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-16",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/cfb06f66-be49-4fd1-b156-4f9267799a33/w400.avif",
+          "webp": "/photos/album-mxknyh93/cfb06f66-be49-4fd1-b156-4f9267799a33/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/cfb06f66-be49-4fd1-b156-4f9267799a33/w800.avif",
+          "webp": "/photos/album-mxknyh93/cfb06f66-be49-4fd1-b156-4f9267799a33/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/cfb06f66-be49-4fd1-b156-4f9267799a33/w1200.avif",
+          "webp": "/photos/album-mxknyh93/cfb06f66-be49-4fd1-b156-4f9267799a33/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/cfb06f66-be49-4fd1-b156-4f9267799a33/w1600.avif",
+          "webp": "/photos/album-mxknyh93/cfb06f66-be49-4fd1-b156-4f9267799a33/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/cfb06f66-be49-4fd1-b156-4f9267799a33/w2400.avif",
+          "webp": "/photos/album-mxknyh93/cfb06f66-be49-4fd1-b156-4f9267799a33/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/album-mxknyh93/cfb06f66-be49-4fd1-b156-4f9267799a33/w3000.avif",
+          "webp": "/photos/album-mxknyh93/cfb06f66-be49-4fd1-b156-4f9267799a33/w3000.webp"
+        }
+      },
+      "dominantColor": "#697c91",
+      "addedAt": "2026-12-12T23:10:01.251Z"
+    },
+    {
+      "id": "album-mxknyh93/bc7c0543-deff-4bc2-bbc4-74b0ca22b52b",
+      "category": "album-mxknyh93",
+      "filename": "bc7c0543-deff-4bc2-bbc4-74b0ca22b52b.jpeg",
+      "title": "西敏寺",
+      "alt": "西敏寺",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-16",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/bc7c0543-deff-4bc2-bbc4-74b0ca22b52b/w400.avif",
+          "webp": "/photos/album-mxknyh93/bc7c0543-deff-4bc2-bbc4-74b0ca22b52b/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/bc7c0543-deff-4bc2-bbc4-74b0ca22b52b/w800.avif",
+          "webp": "/photos/album-mxknyh93/bc7c0543-deff-4bc2-bbc4-74b0ca22b52b/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/bc7c0543-deff-4bc2-bbc4-74b0ca22b52b/w1200.avif",
+          "webp": "/photos/album-mxknyh93/bc7c0543-deff-4bc2-bbc4-74b0ca22b52b/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/bc7c0543-deff-4bc2-bbc4-74b0ca22b52b/w1600.avif",
+          "webp": "/photos/album-mxknyh93/bc7c0543-deff-4bc2-bbc4-74b0ca22b52b/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/bc7c0543-deff-4bc2-bbc4-74b0ca22b52b/w2400.avif",
+          "webp": "/photos/album-mxknyh93/bc7c0543-deff-4bc2-bbc4-74b0ca22b52b/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/album-mxknyh93/bc7c0543-deff-4bc2-bbc4-74b0ca22b52b/w3000.avif",
+          "webp": "/photos/album-mxknyh93/bc7c0543-deff-4bc2-bbc4-74b0ca22b52b/w3000.webp"
+        }
+      },
+      "dominantColor": "#504940",
+      "addedAt": "2026-12-12T23:10:06.627Z"
+    },
+    {
+      "id": "album-mxknyh93/a4d6f38e-b7fc-467f-b97e-654369cfc828",
+      "category": "album-mxknyh93",
+      "filename": "a4d6f38e-b7fc-467f-b97e-654369cfc828.jpeg",
+      "title": "威斯敏斯特宫",
+      "alt": "威斯敏斯特宫",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-16",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/a4d6f38e-b7fc-467f-b97e-654369cfc828/w400.avif",
+          "webp": "/photos/album-mxknyh93/a4d6f38e-b7fc-467f-b97e-654369cfc828/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/a4d6f38e-b7fc-467f-b97e-654369cfc828/w800.avif",
+          "webp": "/photos/album-mxknyh93/a4d6f38e-b7fc-467f-b97e-654369cfc828/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/a4d6f38e-b7fc-467f-b97e-654369cfc828/w1200.avif",
+          "webp": "/photos/album-mxknyh93/a4d6f38e-b7fc-467f-b97e-654369cfc828/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/a4d6f38e-b7fc-467f-b97e-654369cfc828/w1600.avif",
+          "webp": "/photos/album-mxknyh93/a4d6f38e-b7fc-467f-b97e-654369cfc828/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/a4d6f38e-b7fc-467f-b97e-654369cfc828/w2400.avif",
+          "webp": "/photos/album-mxknyh93/a4d6f38e-b7fc-467f-b97e-654369cfc828/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/album-mxknyh93/a4d6f38e-b7fc-467f-b97e-654369cfc828/w3000.avif",
+          "webp": "/photos/album-mxknyh93/a4d6f38e-b7fc-467f-b97e-654369cfc828/w3000.webp"
+        }
+      },
+      "dominantColor": "#70604d",
+      "addedAt": "2026-12-12T23:10:11.504Z"
+    },
+    {
+      "id": "album-mxknyh93/1219d1d4-8014-46fa-bf15-3d36b49cb189",
+      "category": "album-mxknyh93",
+      "filename": "1219d1d4-8014-46fa-bf15-3d36b49cb189.jpeg",
+      "title": "西敏寺",
+      "alt": "西敏寺",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-16",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/1219d1d4-8014-46fa-bf15-3d36b49cb189/w400.avif",
+          "webp": "/photos/album-mxknyh93/1219d1d4-8014-46fa-bf15-3d36b49cb189/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/1219d1d4-8014-46fa-bf15-3d36b49cb189/w800.avif",
+          "webp": "/photos/album-mxknyh93/1219d1d4-8014-46fa-bf15-3d36b49cb189/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/1219d1d4-8014-46fa-bf15-3d36b49cb189/w1200.avif",
+          "webp": "/photos/album-mxknyh93/1219d1d4-8014-46fa-bf15-3d36b49cb189/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/1219d1d4-8014-46fa-bf15-3d36b49cb189/w1600.avif",
+          "webp": "/photos/album-mxknyh93/1219d1d4-8014-46fa-bf15-3d36b49cb189/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/1219d1d4-8014-46fa-bf15-3d36b49cb189/w2400.avif",
+          "webp": "/photos/album-mxknyh93/1219d1d4-8014-46fa-bf15-3d36b49cb189/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/1219d1d4-8014-46fa-bf15-3d36b49cb189/w4000.avif",
+          "webp": "/photos/album-mxknyh93/1219d1d4-8014-46fa-bf15-3d36b49cb189/w4000.webp"
+        }
+      },
+      "dominantColor": "#737673",
+      "addedAt": "2026-12-12T23:10:15.750Z"
+    },
+    {
+      "id": "album-mxknyh93/cafae43e-9bdc-4bc9-893d-1498bd7a9310",
+      "category": "album-mxknyh93",
+      "filename": "cafae43e-9bdc-4bc9-893d-1498bd7a9310.jpeg",
+      "title": "大英博物馆",
+      "alt": "大英博物馆",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-16",
+      "dateSource": "exif",
+      "width": 2316,
+      "height": 3088,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/cafae43e-9bdc-4bc9-893d-1498bd7a9310/w400.avif",
+          "webp": "/photos/album-mxknyh93/cafae43e-9bdc-4bc9-893d-1498bd7a9310/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/cafae43e-9bdc-4bc9-893d-1498bd7a9310/w800.avif",
+          "webp": "/photos/album-mxknyh93/cafae43e-9bdc-4bc9-893d-1498bd7a9310/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/cafae43e-9bdc-4bc9-893d-1498bd7a9310/w1200.avif",
+          "webp": "/photos/album-mxknyh93/cafae43e-9bdc-4bc9-893d-1498bd7a9310/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/cafae43e-9bdc-4bc9-893d-1498bd7a9310/w1600.avif",
+          "webp": "/photos/album-mxknyh93/cafae43e-9bdc-4bc9-893d-1498bd7a9310/w1600.webp"
+        }
+      },
+      "dominantColor": "#789778",
+      "addedAt": "2026-12-12T23:10:17.207Z"
+    },
+    {
+      "id": "album-mxknyh93/1e10ebe3-45d6-41a6-8e5a-11680b2e2f42",
+      "category": "album-mxknyh93",
+      "filename": "1e10ebe3-45d6-41a6-8e5a-11680b2e2f42.jpeg",
+      "title": "大英博物馆",
+      "alt": "大英博物馆",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-16",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/1e10ebe3-45d6-41a6-8e5a-11680b2e2f42/w400.avif",
+          "webp": "/photos/album-mxknyh93/1e10ebe3-45d6-41a6-8e5a-11680b2e2f42/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/1e10ebe3-45d6-41a6-8e5a-11680b2e2f42/w800.avif",
+          "webp": "/photos/album-mxknyh93/1e10ebe3-45d6-41a6-8e5a-11680b2e2f42/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/1e10ebe3-45d6-41a6-8e5a-11680b2e2f42/w1200.avif",
+          "webp": "/photos/album-mxknyh93/1e10ebe3-45d6-41a6-8e5a-11680b2e2f42/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/1e10ebe3-45d6-41a6-8e5a-11680b2e2f42/w1600.avif",
+          "webp": "/photos/album-mxknyh93/1e10ebe3-45d6-41a6-8e5a-11680b2e2f42/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/1e10ebe3-45d6-41a6-8e5a-11680b2e2f42/w2400.avif",
+          "webp": "/photos/album-mxknyh93/1e10ebe3-45d6-41a6-8e5a-11680b2e2f42/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/album-mxknyh93/1e10ebe3-45d6-41a6-8e5a-11680b2e2f42/w3000.avif",
+          "webp": "/photos/album-mxknyh93/1e10ebe3-45d6-41a6-8e5a-11680b2e2f42/w3000.webp"
+        }
+      },
+      "dominantColor": "#4f4133",
+      "addedAt": "2026-12-12T23:10:21.818Z"
     }
   ]
 }
