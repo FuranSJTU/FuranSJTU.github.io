@@ -73,6 +73,9 @@ img{display:block;width:85px;height:72px;object-fit:cover;border-radius:8px;back
 .photo-select input{width:16px;height:16px;margin:0;padding:0;cursor:pointer;accent-color:var(--blue)}
 .drop{border:1.5px dashed var(--line-strong);border-radius:12px;padding:24px;text-align:center;color:var(--muted);cursor:pointer;
   transition:border-color var(--dur-hover) ease,background-color var(--dur-hover) ease}
+#drop{position:relative}
+#file-input{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
+#drop:focus-within{outline:3px solid rgb(0 113 227 / 45%);outline-offset:2px}
 .drop:hover{background:#fafafc}
 .drop.over{border-color:var(--blue);background:rgb(0 113 227 / 5%)}
 .badge{display:inline-block;align-self:flex-start;font-size:11px;font-weight:500;padding:2px 7px;border-radius:999px;background:var(--chip);color:var(--muted);margin-left:6px}
@@ -127,7 +130,7 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
   <section class="panel"><h2>添加照片</h2>
     <div class="fields" style="margin-bottom:12px">
       <label>加入分组<select id="upload-group"></select></label>
-      <label class="wide drop" id="drop">点击选择或多张拖到这里（JPG / PNG / WebP / TIFF / HEIC，单张 ≤ 40 MB）<input id="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.heic,.heif" multiple hidden></label>
+      <label class="wide drop" id="drop" for="file-input">点击选择或多张拖到这里（JPG / PNG / WebP / TIFF / HEIC，单张 ≤ 40 MB）<input id="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.heic,.heif,image/jpeg,image/png,image/webp,image/tiff,image/heic,image/heif" multiple></label>
     </div>
     <div id="queue" class="grid"></div>
     <div class="actions"><button id="start-upload" class="primary" disabled>开始添加</button><span id="upload-status" class="status"></span></div>

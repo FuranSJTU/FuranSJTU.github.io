@@ -81,7 +81,10 @@ export async function ingest(request, category, data, groups) {
     });
     return { id: photo.id, title: photo.title, ...(warning ? { warning } : {}) };
   } finally {
-    await fs.rm(scratch, { recursive: true, force: true });
+    // 暂存目录清理失败不能覆盖已提交的导入结果，也不能掩盖原本的处理错误。
+    await fs.rm(scratch, { recursive: true, force: true }).catch((error) => {
+      console.warn(`[上传] 未清理暂存目录 ${scratch}`, error.message);
+    });
   }
 }
 

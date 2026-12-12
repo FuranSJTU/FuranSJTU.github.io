@@ -277,6 +277,32 @@
       "description": "",
       "reflection": "",
       "photoIds": []
+    },
+    {
+      "id": "8ee3f8d4-597b-44a1-9207-7fcd86fc3405",
+      "title": "新加坡",
+      "description": "",
+      "reflection": "",
+      "photoIds": [
+        "album-mxknyh93/04b654df-e8e0-4562-96fd-cd646a0220ff",
+        "album-mxknyh93/d3b63d27-4c52-411b-89f2-91a2f5da9e0a",
+        "album-mxknyh93/f8704b7b-89ff-4ab8-9cf5-55f8d7051e0b",
+        "album-mxknyh93/011fb8b1-3d79-4be7-b813-4f3fadbc7a6d",
+        "album-mxknyh93/5ea49537-1988-4c87-b669-b885d0cbe7b0",
+        "album-mxknyh93/97d7ad1a-c8b6-48b7-bc4f-d5a568869390",
+        "album-mxknyh93/57ce8aac-d5e1-49b7-bf91-a438725131b9",
+        "album-mxknyh93/ce6b8a92-5b24-4c09-996f-984fdaaff676",
+        "album-mxknyh93/bdb35c17-0ee1-4387-8636-d791435a53f8",
+        "album-mxknyh93/8f5ca647-5d1d-45b4-88bc-bcc78b33f959",
+        "album-mxknyh93/462e743a-ca18-40ce-bf38-71d7c536b24e",
+        "album-mxknyh93/ae9fb771-ee1f-4179-9a38-c8aca309493b",
+        "album-mxknyh93/ac07581b-84f4-454c-ab48-0825bb490def",
+        "album-mxknyh93/84630016-13b0-4ae5-8d41-b92bea7625d5",
+        "album-mxknyh93/f638b2f4-3f72-42d9-8fee-6f4b50d2bbc8",
+        "album-mxknyh93/fc1ecf38-c830-40bb-831e-2db764604e42",
+        "album-mxknyh93/f3b0d80d-4a20-4117-b93b-0a685a55b6ec",
+        "album-mxknyh93/f36226fc-fb79-483f-b98b-9f08504c75e2"
+      ]
     }
   ]
 }

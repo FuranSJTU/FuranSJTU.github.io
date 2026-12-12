@@ -397,17 +397,18 @@ function pickOption(title, list, onPick) {
 
 // ---------------------------------------------------------------- 批量上传
 const fileInput = $('file-input');
-$('drop').addEventListener('click', () => fileInput.click());
 $('drop').addEventListener('dragover', (e) => { e.preventDefault(); $('drop').classList.add('over'); });
 $('drop').addEventListener('dragleave', () => $('drop').classList.remove('over'));
 $('drop').addEventListener('drop', (e) => {
   e.preventDefault();
   $('drop').classList.remove('over');
-  if (!e.dataTransfer.files.length) {
+  const { files, items } = e.dataTransfer;
+  const dropped = files.length ? files : Array.from(items ?? [], (item) => item.getAsFile()).filter(Boolean);
+  if (!dropped.length) {
     notice('拖入的内容没有提供图片文件。可以先从照片相册导出原图，再选取文件。');
     return;
   }
-  addFiles(e.dataTransfer.files);
+  addFiles(dropped);
 });
 fileInput.addEventListener('change', () => { addFiles(fileInput.files); fileInput.value = ''; });
 
