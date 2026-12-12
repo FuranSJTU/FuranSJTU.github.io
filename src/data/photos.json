@@ -13,7 +13,7 @@
     },
     {
       "slug": "crafts",
-      "label": "高达模型"
+      "label": "兴趣爱好"
     },
     {
       "slug": "album-mx76yy20",
@@ -26,11 +26,12 @@
     },
     {
       "slug": "disney",
-      "label": "迪士尼"
+      "label": "游乐园"
     },
     {
       "slug": "garden",
-      "label": "一尺花园"
+      "label": "一尺花园",
+      "description": "给了我漫无目的骑行的一个目的地"
     }
   ],
   "photos": [
@@ -224,58 +225,6 @@
       "dominantColor": "#a87c5f"
     },
     {
-      "id": "crafts/sample-horiz-07",
-      "category": "crafts",
-      "filename": "sample-horiz-07.jpg",
-      "title": "手作暖棕",
-      "alt": "手作场景的暖棕色木质背景",
-      "description": "",
-      "featured": false,
-      "takenAt": "2026-04-12",
-      "dateSource": "exif",
-      "width": 1600,
-      "height": 1067,
-      "src": {
-        "400": {
-          "avif": "/photos/crafts/sample-horiz-07/w400.avif",
-          "webp": "/photos/crafts/sample-horiz-07/w400.webp"
-        },
-        "800": {
-          "avif": "/photos/crafts/sample-horiz-07/w800.avif",
-          "webp": "/photos/crafts/sample-horiz-07/w800.webp"
-        },
-        "1600": {
-          "avif": "/photos/crafts/sample-horiz-07/w1600.avif",
-          "webp": "/photos/crafts/sample-horiz-07/w1600.webp"
-        }
-      },
-      "dominantColor": "#8b6e5a"
-    },
-    {
-      "id": "crafts/sample-square-08",
-      "category": "crafts",
-      "filename": "sample-square-08.jpg",
-      "title": "sample-square-08",
-      "alt": "方构图的手作场景：暖色台灯下的手工皮具与工具",
-      "description": "",
-      "featured": false,
-      "takenAt": "2026-04-12",
-      "dateSource": "exif",
-      "width": 1400,
-      "height": 1400,
-      "src": {
-        "400": {
-          "avif": "/photos/crafts/sample-square-08/w400.avif",
-          "webp": "/photos/crafts/sample-square-08/w400.webp"
-        },
-        "800": {
-          "avif": "/photos/crafts/sample-square-08/w800.avif",
-          "webp": "/photos/crafts/sample-square-08/w800.webp"
-        }
-      },
-      "dominantColor": "#7d8e78"
-    },
-    {
       "id": "disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0",
       "category": "disney",
       "filename": "fe3e1a00-289b-4d82-9d71-c7c1fe0015f0.jpeg",
@@ -358,47 +307,6 @@
       "addedAt": "2026-12-03T13:35:26.685Z"
     },
     {
-      "id": "disney/f6b5c290-1890-45c6-8638-263e5e13e944",
-      "category": "disney",
-      "filename": "f6b5c290-1890-45c6-8638-263e5e13e944.jpeg",
-      "title": "12.2",
-      "alt": "花园广场",
-      "description": "",
-      "featured": false,
-      "takenAt": "2026-11-27",
-      "dateSource": "exif",
-      "width": 5712,
-      "height": 4284,
-      "src": {
-        "400": {
-          "avif": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w400.avif",
-          "webp": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w400.webp"
-        },
-        "800": {
-          "avif": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w800.avif",
-          "webp": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w800.webp"
-        },
-        "1200": {
-          "avif": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w1200.avif",
-          "webp": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w1200.webp"
-        },
-        "1600": {
-          "avif": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w1600.avif",
-          "webp": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w1600.webp"
-        },
-        "2400": {
-          "avif": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w2400.avif",
-          "webp": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w2400.webp"
-        },
-        "5700": {
-          "avif": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w5700.avif",
-          "webp": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w5700.webp"
-        }
-      },
-      "dominantColor": "#7b8495",
-      "addedAt": "2026-12-03T17:14:57.072Z"
-    },
-    {
       "id": "disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2",
       "category": "disney",
       "filename": "91838a68-c07e-437c-8d0c-ba9b00f7bfe2.jpeg",
@@ -438,47 +346,6 @@
       },
       "dominantColor": "#7b8495",
       "addedAt": "2026-12-03T17:15:21.540Z"
-    },
-    {
-      "id": "disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8",
-      "category": "disney",
-      "filename": "1eacb248-02ed-4e9b-afb1-6fe57fd447b8.jpeg",
-      "title": "12.2",
-      "alt": "花车巡游",
-      "description": "",
-      "featured": false,
-      "takenAt": "2026-11-27",
-      "dateSource": "exif",
-      "width": 3024,
-      "height": 4032,
-      "src": {
-        "400": {
-          "avif": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w400.avif",
-          "webp": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w400.webp"
-        },
-        "800": {
-          "avif": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w800.avif",
-          "webp": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w800.webp"
-        },
-        "1200": {
-          "avif": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w1200.avif",
-          "webp": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w1200.webp"
-        },
-        "1600": {
-          "avif": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w1600.avif",
-          "webp": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w1600.webp"
-        },
-        "2400": {
-          "avif": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w2400.avif",
-          "webp": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w2400.webp"
-        },
-        "3000": {
-          "avif": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w3000.avif",
-          "webp": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w3000.webp"
-        }
-      },
-      "dominantColor": "#a5a9ae",
-      "addedAt": "2026-12-03T17:15:34.573Z"
     },
     {
       "id": "disney/719a12ca-aebd-4ded-a51c-a8b1255b35e3",
@@ -627,88 +494,6 @@
       },
       "dominantColor": "#908b89",
       "addedAt": "2026-12-03T17:17:00.534Z"
-    },
-    {
-      "id": "disney/7e02bb52-7278-4f83-a3fd-40bf541d7dc4",
-      "category": "disney",
-      "filename": "7e02bb52-7278-4f83-a3fd-40bf541d7dc4.jpeg",
-      "title": "12.2",
-      "alt": "花车巡游",
-      "description": "",
-      "featured": false,
-      "takenAt": "2026-11-27",
-      "dateSource": "exif",
-      "width": 5712,
-      "height": 4284,
-      "src": {
-        "400": {
-          "avif": "/photos/disney/7e02bb52-7278-4f83-a3fd-40bf541d7dc4/w400.avif",
-          "webp": "/photos/disney/7e02bb52-7278-4f83-a3fd-40bf541d7dc4/w400.webp"
-        },
-        "800": {
-          "avif": "/photos/disney/7e02bb52-7278-4f83-a3fd-40bf541d7dc4/w800.avif",
-          "webp": "/photos/disney/7e02bb52-7278-4f83-a3fd-40bf541d7dc4/w800.webp"
-        },
-        "1200": {
-          "avif": "/photos/disney/7e02bb52-7278-4f83-a3fd-40bf541d7dc4/w1200.avif",
-          "webp": "/photos/disney/7e02bb52-7278-4f83-a3fd-40bf541d7dc4/w1200.webp"
-        },
-        "1600": {
-          "avif": "/photos/disney/7e02bb52-7278-4f83-a3fd-40bf541d7dc4/w1600.avif",
-          "webp": "/photos/disney/7e02bb52-7278-4f83-a3fd-40bf541d7dc4/w1600.webp"
-        },
-        "2400": {
-          "avif": "/photos/disney/7e02bb52-7278-4f83-a3fd-40bf541d7dc4/w2400.avif",
-          "webp": "/photos/disney/7e02bb52-7278-4f83-a3fd-40bf541d7dc4/w2400.webp"
-        },
-        "5700": {
-          "avif": "/photos/disney/7e02bb52-7278-4f83-a3fd-40bf541d7dc4/w5700.avif",
-          "webp": "/photos/disney/7e02bb52-7278-4f83-a3fd-40bf541d7dc4/w5700.webp"
-        }
-      },
-      "dominantColor": "#89868b",
-      "addedAt": "2026-12-03T17:17:34.004Z"
-    },
-    {
-      "id": "disney/531c67b6-8243-4cc8-bcbd-d1bbae87dfb3",
-      "category": "disney",
-      "filename": "531c67b6-8243-4cc8-bcbd-d1bbae87dfb3.jpeg",
-      "title": "12.2",
-      "alt": "花车巡游",
-      "description": "",
-      "featured": false,
-      "takenAt": "2026-11-27",
-      "dateSource": "exif",
-      "width": 5712,
-      "height": 4284,
-      "src": {
-        "400": {
-          "avif": "/photos/disney/531c67b6-8243-4cc8-bcbd-d1bbae87dfb3/w400.avif",
-          "webp": "/photos/disney/531c67b6-8243-4cc8-bcbd-d1bbae87dfb3/w400.webp"
-        },
-        "800": {
-          "avif": "/photos/disney/531c67b6-8243-4cc8-bcbd-d1bbae87dfb3/w800.avif",
-          "webp": "/photos/disney/531c67b6-8243-4cc8-bcbd-d1bbae87dfb3/w800.webp"
-        },
-        "1200": {
-          "avif": "/photos/disney/531c67b6-8243-4cc8-bcbd-d1bbae87dfb3/w1200.avif",
-          "webp": "/photos/disney/531c67b6-8243-4cc8-bcbd-d1bbae87dfb3/w1200.webp"
-        },
-        "1600": {
-          "avif": "/photos/disney/531c67b6-8243-4cc8-bcbd-d1bbae87dfb3/w1600.avif",
-          "webp": "/photos/disney/531c67b6-8243-4cc8-bcbd-d1bbae87dfb3/w1600.webp"
-        },
-        "2400": {
-          "avif": "/photos/disney/531c67b6-8243-4cc8-bcbd-d1bbae87dfb3/w2400.avif",
-          "webp": "/photos/disney/531c67b6-8243-4cc8-bcbd-d1bbae87dfb3/w2400.webp"
-        },
-        "5700": {
-          "avif": "/photos/disney/531c67b6-8243-4cc8-bcbd-d1bbae87dfb3/w5700.avif",
-          "webp": "/photos/disney/531c67b6-8243-4cc8-bcbd-d1bbae87dfb3/w5700.webp"
-        }
-      },
-      "dominantColor": "#89868b",
-      "addedAt": "2026-12-03T17:18:14.673Z"
     },
     {
       "id": "album-mx76yy20/dedd0e63-e470-43e0-83a1-8f38556e1d38",
@@ -1393,6 +1178,892 @@
       "dominantColor": "#61758d",
       "addedAt": "2026-12-05T13:56:25.340Z",
       "order": 3
+    },
+    {
+      "id": "crafts/8d07388f-aa7c-434b-b497-1ef875585db8",
+      "category": "crafts",
+      "filename": "8d07388f-aa7c-434b-b497-1ef875585db8.jpeg",
+      "title": "9.17 皇帝立国",
+      "alt": "9.17 皇帝立国",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-09-17",
+      "dateSource": "exif",
+      "width": 1024,
+      "height": 768,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/8d07388f-aa7c-434b-b497-1ef875585db8/w400.avif",
+          "webp": "/photos/crafts/8d07388f-aa7c-434b-b497-1ef875585db8/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/8d07388f-aa7c-434b-b497-1ef875585db8/w800.avif",
+          "webp": "/photos/crafts/8d07388f-aa7c-434b-b497-1ef875585db8/w800.webp"
+        }
+      },
+      "dominantColor": "#6a8479",
+      "addedAt": "2026-12-12T15:35:05.571Z"
+    },
+    {
+      "id": "crafts/a734acbf-780d-4576-b2af-6f3751dd7339",
+      "category": "crafts",
+      "filename": "a734acbf-780d-4576-b2af-6f3751dd7339.jpeg",
+      "title": "9.18",
+      "alt": "9.18",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-09-18",
+      "dateSource": "exif",
+      "width": 1024,
+      "height": 768,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/a734acbf-780d-4576-b2af-6f3751dd7339/w400.avif",
+          "webp": "/photos/crafts/a734acbf-780d-4576-b2af-6f3751dd7339/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/a734acbf-780d-4576-b2af-6f3751dd7339/w800.avif",
+          "webp": "/photos/crafts/a734acbf-780d-4576-b2af-6f3751dd7339/w800.webp"
+        }
+      },
+      "dominantColor": "#678279",
+      "addedAt": "2026-12-12T15:35:06.646Z"
+    },
+    {
+      "id": "crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4",
+      "category": "crafts",
+      "filename": "a55912e4-a37c-4468-83ab-8dcf4fe833e4.jpeg",
+      "title": "9.19",
+      "alt": "9.19",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-09-19",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w400.avif",
+          "webp": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w800.avif",
+          "webp": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w1200.avif",
+          "webp": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w1600.avif",
+          "webp": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w2400.avif",
+          "webp": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w5700.avif",
+          "webp": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w5700.webp"
+        }
+      },
+      "dominantColor": "#4b8992",
+      "addedAt": "2026-12-12T15:35:27.669Z"
+    },
+    {
+      "id": "crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad",
+      "category": "crafts",
+      "filename": "8aaf3032-85e9-4098-85c6-e40dbfc625ad.jpeg",
+      "title": "9.20",
+      "alt": "9.20",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-09-20",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w400.avif",
+          "webp": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w800.avif",
+          "webp": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w1200.avif",
+          "webp": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w1600.avif",
+          "webp": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w2400.avif",
+          "webp": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w5700.avif",
+          "webp": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w5700.webp"
+        }
+      },
+      "dominantColor": "#36909c",
+      "addedAt": "2026-12-12T15:35:50.158Z"
+    },
+    {
+      "id": "disney/688051e1-de71-4802-9a0b-896ba9bf6fff",
+      "category": "disney",
+      "filename": "688051e1-de71-4802-9a0b-896ba9bf6fff.jpeg",
+      "title": "上海欢乐谷大门",
+      "alt": "上海欢乐谷大门",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-12",
+      "dateSource": "exif",
+      "width": 2048,
+      "height": 1536,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w400.avif",
+          "webp": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w800.avif",
+          "webp": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w1200.avif",
+          "webp": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w1600.avif",
+          "webp": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w1600.webp"
+        }
+      },
+      "dominantColor": "#a7a09c",
+      "addedAt": "2026-12-12T15:46:33.359Z"
+    },
+    {
+      "id": "disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa",
+      "category": "disney",
+      "filename": "6e52f4aa-cefa-487a-aba1-c43b5a638faa.jpeg",
+      "title": "蓝月山谷",
+      "alt": "蓝月山谷",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-12",
+      "dateSource": "exif",
+      "width": 2048,
+      "height": 1536,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w400.avif",
+          "webp": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w800.avif",
+          "webp": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w1200.avif",
+          "webp": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w1600.avif",
+          "webp": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w1600.webp"
+        }
+      },
+      "dominantColor": "#4c3f36",
+      "addedAt": "2026-12-12T15:46:37.658Z"
+    },
+    {
+      "id": "disney/1a0ba3ac-78a6-486b-aab0-d515887752c9",
+      "category": "disney",
+      "filename": "1a0ba3ac-78a6-486b-aab0-d515887752c9.jpeg",
+      "title": "脸谱大象",
+      "alt": "脸谱大象",
+      "description": "",
+      "featured": true,
+      "takenAt": "2026-12-12",
+      "dateSource": "exif",
+      "width": 2048,
+      "height": 1536,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w400.avif",
+          "webp": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w800.avif",
+          "webp": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w1200.avif",
+          "webp": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w1600.avif",
+          "webp": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w1600.webp"
+        }
+      },
+      "dominantColor": "#261d15",
+      "addedAt": "2026-12-12T15:46:41.254Z"
+    },
+    {
+      "id": "crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15",
+      "category": "crafts",
+      "filename": "e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15.jpeg",
+      "title": "11.29",
+      "alt": "11.29",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-11-29",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w400.avif",
+          "webp": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w800.avif",
+          "webp": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w1200.avif",
+          "webp": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w1600.avif",
+          "webp": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w2400.avif",
+          "webp": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w5700.avif",
+          "webp": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w5700.webp"
+        }
+      },
+      "dominantColor": "#68acaa",
+      "addedAt": "2026-12-12T15:50:26.792Z"
+    },
+    {
+      "id": "garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9",
+      "category": "garden",
+      "filename": "b2156a8e-d5fb-44fc-bf86-13c3cd3451a9.jpeg",
+      "title": "中庭",
+      "alt": "中庭",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-06",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w400.avif",
+          "webp": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w800.avif",
+          "webp": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w1200.avif",
+          "webp": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w1600.avif",
+          "webp": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w2400.avif",
+          "webp": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w5700.avif",
+          "webp": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w5700.webp"
+        }
+      },
+      "dominantColor": "#525766",
+      "addedAt": "2026-12-12T16:18:36.494Z"
+    },
+    {
+      "id": "garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d",
+      "category": "garden",
+      "filename": "fb101731-9d20-4aa4-8981-c93cdb5f1f5d.jpeg",
+      "title": "室内",
+      "alt": "室内",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-06",
+      "dateSource": "exif",
+      "width": 4284,
+      "height": 5712,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w400.avif",
+          "webp": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w800.avif",
+          "webp": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w1200.avif",
+          "webp": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w1600.avif",
+          "webp": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w2400.avif",
+          "webp": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w2400.webp"
+        },
+        "4200": {
+          "avif": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w4200.avif",
+          "webp": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w4200.webp"
+        }
+      },
+      "dominantColor": "#78624b",
+      "addedAt": "2026-12-12T16:18:59.922Z"
+    },
+    {
+      "id": "garden/c09c8186-8b1b-4840-b0a9-3e006375cad6",
+      "category": "garden",
+      "filename": "c09c8186-8b1b-4840-b0a9-3e006375cad6.png",
+      "title": "古塔借景",
+      "alt": "古塔借景",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-12",
+      "dateSource": "mtime",
+      "width": 2001,
+      "height": 3000,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/c09c8186-8b1b-4840-b0a9-3e006375cad6/w400.avif",
+          "webp": "/photos/garden/c09c8186-8b1b-4840-b0a9-3e006375cad6/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/c09c8186-8b1b-4840-b0a9-3e006375cad6/w800.avif",
+          "webp": "/photos/garden/c09c8186-8b1b-4840-b0a9-3e006375cad6/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/garden/c09c8186-8b1b-4840-b0a9-3e006375cad6/w1200.avif",
+          "webp": "/photos/garden/c09c8186-8b1b-4840-b0a9-3e006375cad6/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/c09c8186-8b1b-4840-b0a9-3e006375cad6/w1600.avif",
+          "webp": "/photos/garden/c09c8186-8b1b-4840-b0a9-3e006375cad6/w1600.webp"
+        }
+      },
+      "dominantColor": "#625d5a",
+      "addedAt": "2026-12-12T16:19:07.145Z"
+    },
+    {
+      "id": "garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6",
+      "category": "garden",
+      "filename": "8ef7782f-eb6c-4b19-9e6c-b704742335f6.jpeg",
+      "title": "庭院",
+      "alt": "庭院",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-06",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w400.avif",
+          "webp": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w800.avif",
+          "webp": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w1200.avif",
+          "webp": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w1600.avif",
+          "webp": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w2400.avif",
+          "webp": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w5700.avif",
+          "webp": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w5700.webp"
+        }
+      },
+      "dominantColor": "#897558",
+      "addedAt": "2026-12-12T16:27:03.546Z"
+    },
+    {
+      "id": "garden/a6183672-dae0-4ad0-ba99-2914e49d5adc",
+      "category": "garden",
+      "filename": "a6183672-dae0-4ad0-ba99-2914e49d5adc.jpeg",
+      "title": "云",
+      "alt": "云",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-06",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w400.avif",
+          "webp": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w800.avif",
+          "webp": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w1200.avif",
+          "webp": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w1600.avif",
+          "webp": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w2400.avif",
+          "webp": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w3000.avif",
+          "webp": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w3000.webp"
+        }
+      },
+      "dominantColor": "#757270",
+      "addedAt": "2026-12-12T16:27:14.671Z"
+    },
+    {
+      "id": "garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0",
+      "category": "garden",
+      "filename": "700e0027-3590-43cb-aadb-a35dfa8f3dd0.jpeg",
+      "title": "内座",
+      "alt": "内座",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-06",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w400.avif",
+          "webp": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w800.avif",
+          "webp": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w1200.avif",
+          "webp": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w1600.avif",
+          "webp": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w2400.avif",
+          "webp": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w5700.avif",
+          "webp": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w5700.webp"
+        }
+      },
+      "dominantColor": "#857269",
+      "addedAt": "2026-12-12T16:27:33.162Z"
+    },
+    {
+      "id": "garden/1227479a-00f5-4b43-893c-3fe979a6fe87",
+      "category": "garden",
+      "filename": "1227479a-00f5-4b43-893c-3fe979a6fe87.jpeg",
+      "title": "内座",
+      "alt": "内座",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-06",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w400.avif",
+          "webp": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w800.avif",
+          "webp": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w1200.avif",
+          "webp": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w1600.avif",
+          "webp": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w2400.avif",
+          "webp": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w5700.avif",
+          "webp": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w5700.webp"
+        }
+      },
+      "dominantColor": "#857269",
+      "addedAt": "2026-12-12T16:28:42.983Z"
+    },
+    {
+      "id": "travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f",
+      "category": "travel",
+      "filename": "c7d5b379-d6a7-436c-a6c5-7889ee6ab06f.jpeg",
+      "title": "俯瞰山顶",
+      "alt": "俯瞰山顶",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-02-14",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w400.avif",
+          "webp": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w800.avif",
+          "webp": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w1200.avif",
+          "webp": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w1600.avif",
+          "webp": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w2400.avif",
+          "webp": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w5700.avif",
+          "webp": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w5700.webp"
+        }
+      },
+      "dominantColor": "#7e8891",
+      "addedAt": "2026-12-12T16:30:17.616Z",
+      "order": 5
+    },
+    {
+      "id": "travel/aa2d4d45-4ee9-479f-802f-476db3c22161",
+      "category": "travel",
+      "filename": "aa2d4d45-4ee9-479f-802f-476db3c22161.jpeg",
+      "title": "玛尼堆",
+      "alt": "玛尼堆",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-02-14",
+      "dateSource": "exif",
+      "width": 4284,
+      "height": 5712,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w400.avif",
+          "webp": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w800.avif",
+          "webp": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w1200.avif",
+          "webp": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w1600.avif",
+          "webp": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w2400.avif",
+          "webp": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w2400.webp"
+        },
+        "4200": {
+          "avif": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w4200.avif",
+          "webp": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w4200.webp"
+        }
+      },
+      "dominantColor": "#8e8c8a",
+      "addedAt": "2026-12-12T16:31:33.988Z",
+      "order": 10
+    },
+    {
+      "id": "travel/fbf53c60-2289-4151-ad23-f6417b656f18",
+      "category": "travel",
+      "filename": "fbf53c60-2289-4151-ad23-f6417b656f18.jpeg",
+      "title": "可见度“超棒”",
+      "alt": "可见度“超棒”",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-02-14",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w400.avif",
+          "webp": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w800.avif",
+          "webp": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w1200.avif",
+          "webp": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w1600.avif",
+          "webp": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w2400.avif",
+          "webp": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w5700.avif",
+          "webp": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w5700.webp"
+        }
+      },
+      "dominantColor": "#a59e98",
+      "addedAt": "2026-12-12T16:32:44.714Z",
+      "order": 12
+    },
+    {
+      "id": "travel/841c220d-d6c7-4144-80a3-66522372ed8e",
+      "category": "travel",
+      "filename": "841c220d-d6c7-4144-80a3-66522372ed8e.jpeg",
+      "title": "命苦",
+      "alt": "命苦",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-02-14",
+      "dateSource": "exif",
+      "width": 4284,
+      "height": 5712,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w400.avif",
+          "webp": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w800.avif",
+          "webp": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w1200.avif",
+          "webp": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w1600.avif",
+          "webp": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w2400.avif",
+          "webp": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w2400.webp"
+        },
+        "4200": {
+          "avif": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w4200.avif",
+          "webp": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w4200.webp"
+        }
+      },
+      "dominantColor": "#857e7d",
+      "addedAt": "2026-12-12T16:33:30.473Z",
+      "order": 8
+    },
+    {
+      "id": "travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43",
+      "category": "travel",
+      "filename": "b1b5fab2-4e59-4fcd-9ac1-3aa902927b43.jpeg",
+      "title": "下雨糟透了",
+      "alt": "下雨糟透了",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-02-13",
+      "dateSource": "exif",
+      "width": 4284,
+      "height": 5712,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w400.avif",
+          "webp": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w800.avif",
+          "webp": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w1200.avif",
+          "webp": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w1600.avif",
+          "webp": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w2400.avif",
+          "webp": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w2400.webp"
+        },
+        "4200": {
+          "avif": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w4200.avif",
+          "webp": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w4200.webp"
+        }
+      },
+      "dominantColor": "#92877a",
+      "addedAt": "2026-12-12T16:34:17.029Z",
+      "order": 7
+    },
+    {
+      "id": "travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc",
+      "category": "travel",
+      "filename": "a9c3fa73-73c3-4e73-82f2-199ef42dcecc.jpeg",
+      "title": "迎客松",
+      "alt": "迎客松",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-02-14",
+      "dateSource": "exif",
+      "width": 4284,
+      "height": 5712,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w400.avif",
+          "webp": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w800.avif",
+          "webp": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w1200.avif",
+          "webp": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w1600.avif",
+          "webp": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w2400.avif",
+          "webp": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w2400.webp"
+        },
+        "4200": {
+          "avif": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w4200.avif",
+          "webp": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w4200.webp"
+        }
+      },
+      "dominantColor": "#979ca1",
+      "addedAt": "2026-12-12T16:34:50.300Z",
+      "order": 9
+    },
+    {
+      "id": "travel/d2fcaabf-8114-4461-ae1c-a85592bf9595",
+      "category": "travel",
+      "filename": "d2fcaabf-8114-4461-ae1c-a85592bf9595.jpeg",
+      "title": "俯瞰山脚",
+      "alt": "俯瞰山脚",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-02-14",
+      "dateSource": "exif",
+      "width": 4284,
+      "height": 5712,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w400.avif",
+          "webp": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w800.avif",
+          "webp": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w1200.avif",
+          "webp": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w1600.avif",
+          "webp": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w2400.avif",
+          "webp": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w2400.webp"
+        },
+        "4200": {
+          "avif": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w4200.avif",
+          "webp": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w4200.webp"
+        }
+      },
+      "dominantColor": "#6e8396",
+      "addedAt": "2026-12-12T16:36:01.384Z",
+      "order": 6
+    },
+    {
+      "id": "garden/327444c8-d425-4c13-a19c-67179a0b2a8c",
+      "category": "garden",
+      "filename": "327444c8-d425-4c13-a19c-67179a0b2a8c.jpeg",
+      "title": "庭院",
+      "alt": "庭院",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-06",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w400.avif",
+          "webp": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w800.avif",
+          "webp": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w1200.avif",
+          "webp": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w1600.avif",
+          "webp": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w2400.avif",
+          "webp": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w5700.avif",
+          "webp": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w5700.webp"
+        }
+      },
+      "dominantColor": "#717076",
+      "addedAt": "2026-12-12T16:38:18.163Z"
     }
   ]
 }

@@ -21,6 +21,9 @@ dist/
 .env
 .env.*
 !.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
 
 # 日志
 npm-debug.log*

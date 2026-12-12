@@ -64,6 +64,7 @@ const CATEGORY_LABELS = {
 };
 
 const args = process.argv.slice(2);
+const avifEffort = args.includes('--editor-upload') ? 3 : 6;
 if (args.includes('--check')) {
   const { validate } = await import('./validate-photos.mjs');
   process.exit(validate());
@@ -266,7 +267,7 @@ for (const slug of subDirs) {
       for (const { fmt, quality } of FORMATS) {
         const fileName = `w${w}.${fmt}`;
         const builder = base.clone().resize({ width: w, height: h });
-        if (fmt === 'avif') await builder.avif({ quality, effort: 6 }).toFile(path.join(assetDir, fileName));
+        if (fmt === 'avif') await builder.avif({ quality, effort: avifEffort }).toFile(path.join(assetDir, fileName));
         else await builder.webp({ quality, effort: 6 }).toFile(path.join(assetDir, fileName));
         entry[fmt] = `/photos/${slug}/${stem}/${fileName}`;
       }

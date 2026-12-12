@@ -64,6 +64,10 @@ img{display:block;width:85px;height:72px;object-fit:cover;border-radius:8px;back
 .card img{width:100%;height:110px}
 .card strong{font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card small{color:var(--muted);font-size:11.5px}
+.photo-card{position:relative}
+.photo-select{position:absolute;top:14px;left:14px;display:grid;place-items:center;width:28px;height:28px;
+  cursor:pointer;background:var(--paper);border-radius:6px;box-shadow:0 1px 4px rgb(0 0 0 / 22%)}
+.photo-select input{width:16px;height:16px;margin:0;padding:0;cursor:pointer;accent-color:var(--blue)}
 .drop{border:1.5px dashed var(--line-strong);border-radius:12px;padding:24px;text-align:center;color:var(--muted);cursor:pointer;
   transition:border-color var(--dur-hover) ease,background-color var(--dur-hover) ease}
 .drop:hover{background:#fafafc}
@@ -89,9 +93,14 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
 .album-item .grow{flex:1;min-width:0}
 .album-item strong{display:block;font-size:13.5px;font-weight:600}
 .album-item small{color:var(--muted);font-size:12px}
+.share-item{padding:14px 0;border-top:1px solid var(--line)}
+.share-item:last-child{padding-bottom:0}
+.share-item h3{margin:0 0 4px;color:var(--ink);overflow-wrap:anywhere}
+.share-item p{margin:0 0 8px}
 .drag{cursor:grab}
 
 @media(max-width:640px){.fields,.editor{grid-template-columns:1fr}.row{grid-template-columns:auto minmax(0,1fr)}.row .actions{grid-column:2;margin-top:0}}
+@media(max-width:390px){nav.tabs button{padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
   nav.tabs .seg__thumb{transition:none}
@@ -106,6 +115,7 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
   <button role="tab" data-tab="photos" aria-selected="true">照片</button>
   <button role="tab" data-tab="albums" aria-selected="false">相册</button>
   <button role="tab" data-tab="posts" aria-selected="false">文章</button>
+  <button role="tab" data-tab="shares" aria-selected="false" id="shares-tab" aria-controls="tab-shares">分享</button>
   <button role="tab" data-tab="trash" aria-selected="false">回收站</button>
   <button role="tab" data-tab="publish" aria-selected="false">发布</button>
 </nav>
@@ -128,6 +138,7 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
     </div>
     <div class="actions" style="margin-top:10px">
       <button id="select-all">全选当前结果</button><button id="select-none">取消选择</button>
+      <button id="batch-share" class="primary" disabled>创建受限分享…</button>
       <button id="batch-move" disabled>移动到相册…</button><button id="batch-group" disabled>修改分组…</button>
       <button id="batch-feature" disabled>设为精选</button><button id="batch-unfeature" disabled>取消精选</button>
       <button id="batch-remove" class="danger" disabled>移除</button>
@@ -204,6 +215,14 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
   </section>
 </section>
 
+<section id="tab-shares" role="tabpanel" aria-labelledby="shares-tab" hidden>
+  <section class="panel"><h2>分享链接</h2>
+    <p class="status">上传本地照片仅用于分享。也可以在「照片」里勾选照片，再点「创建受限分享」。任何持有链接的人都能查看分享中的照片，已经公开发布的照片仍可从公开站点访问。</p>
+    <div class="actions"><button id="share-local" type="button" class="primary">分享本地照片…</button><button id="share-refresh" type="button">刷新列表</button><span id="share-status" role="status" class="status"></span></div>
+    <div id="share-list" style="margin-top:12px"></div>
+  </section>
+</section>
+
 <section id="tab-trash" role="tabpanel" hidden>
   <section class="panel"><h2>回收站</h2><p class="status">删除的照片和文章会先放在这里。恢复会回到原相册；彻底删除不可撤销。</p><div id="trash-list"></div></section>
 </section>
@@ -229,4 +248,22 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
     <label class="wide">单张说明（可选）<textarea name="description"></textarea></label>
     <div class="actions wide"><button class="primary">保存照片</button><button id="photo-cancel" type="button">取消</button></div>
   </form></dialog>
+<dialog id="share-dialog" aria-labelledby="share-title">
+  <h2 id="share-title">创建受限分享</h2>
+  <form id="share-form" class="fields">
+    <p id="share-selection" class="status wide"></p>
+    <label>分享标题（可选）<input name="title" maxlength="100" placeholder="例如：周末徒步" autofocus></label>
+    <label>有效期<select name="expiresIn"><option value="7d">7 天</option><option value="never">永久（可手动撤销）</option></select></label>
+    <label class="wide">添加本地照片
+      <input id="share-files" type="file" accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.heic,.heif" multiple aria-describedby="share-file-limits">
+      <span id="share-file-limits">本地照片只会上传到分享。每个链接最多 12 张，本地文件合计最多 40 MiB。</span>
+    </label>
+    <div class="actions wide"><button id="share-create" class="primary">生成链接</button><button id="share-cancel" type="button">取消</button></div>
+  </form>
+  <div id="share-result" hidden>
+    <label>分享链接<input id="share-url" class="mono" readonly></label>
+    <div class="actions"><button id="share-copy" type="button" class="primary">复制链接</button><button id="share-close" type="button">完成</button></div>
+  </div>
+  <p id="share-dialog-status" role="status" class="status"></p>
+</dialog>
 </main></body></html>

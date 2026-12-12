@@ -10,6 +10,7 @@ import { gitInfo, gitSync } from './git.mjs';
 import { assets, dataPath, groupsPath, now, originals, readJson, root, transaction } from './lib.mjs';
 import { albumAction, groupAction, load, photoAction, trashList, trashPurge, trashRestore } from './actions.mjs';
 import { deletePost, listPosts, photoReferences, readPost, savePost } from './posts.mjs';
+import { changeShares, listShares, maxShareBodyBytes, shareTarget } from './shares.mjs';
 
 const run = promisify(execFile);
 const staging = path.join(root, '.album-editor-staging');
@@ -59,7 +60,7 @@ export async function ingest(request, category, data, groups) {
       await fs.writeFile(source, bytes, { mode: 0o600 });
     }
     await run('exiftool', ['-overwrite_original', '-all=', '-tagsFromFile', '@', '-DateTimeOriginal', '-CreateDate', '-Orientation', '-ICC_Profile', source]);
-    await run(process.execPath, [path.join(scratch, 'scripts/process-photos.mjs')], { timeout: 120000 });
+    await run(process.execPath, [path.join(scratch, 'scripts/process-photos.mjs'), '--editor-upload'], { timeout: 120000 });
     const generated = await readJson(path.join(scratch, 'src/data/photos.json'));
     if (generated.photos.length !== 1) throw new Error('无法读取这张图片。');
     const photo = generated.photos[0];
@@ -158,8 +159,10 @@ async function body(req, limit = 28 * 1024 * 1024) {
 }
 
 async function start() {
+  let sharing = shareTarget(process.env);
   try {
     const local = parseEnv(await fs.readFile(path.join(root, '.env'), 'utf8'));
+    sharing = shareTarget({ ...local, ...process.env });
     const keys = ['ALBUM_PAGES_PROJECT', 'ALBUM_PAGES_BRANCH', 'ALBUM_PUBLIC_URL', 'ALBUM_WRANGLER'];
     publishEnv = { ...Object.fromEntries(keys.map((key) => [key, local[key]])), ...process.env };
     for (const key of keys) if (publishEnv[key] === undefined) delete publishEnv[key];
@@ -179,6 +182,7 @@ async function start() {
       if (req.method === 'GET') {
         if (req.url === '/') return send(200, 'text/html; charset=utf-8', await fs.readFile(new URL('./index.html', import.meta.url)));
         if (req.url === '/client.js') return send(200, 'text/javascript; charset=utf-8', await fs.readFile(new URL('./client.js', import.meta.url)));
+        if (req.url === '/api/shares') return json(200, await listShares(sharing));
         if (req.url === '/api/publish') return json(200, { target, publishing });
         if (req.url === '/api/git') {
           await queue;
@@ -259,6 +263,13 @@ async function start() {
           }
         }
         return json(200, { ok, output: output.join('\n') });
+      }
+      if (req.method === 'POST' && req.url === '/api/shares') {
+        if (req.headers.origin !== origin || req.headers['content-type'] !== 'application/json') return json(403, { error: '请从编辑器页面提交。' });
+        const request = await body(req, maxShareBodyBytes);
+        const work = queue.then(() => changeShares(sharing, request));
+        queue = work.catch(() => {});
+        return json(200, await work);
       }
       if (req.method === 'POST' && req.url === '/api/library') {
         if (req.headers.origin !== origin || req.headers['content-type'] !== 'application/json') return json(403, { error: '请从编辑器页面提交。' });

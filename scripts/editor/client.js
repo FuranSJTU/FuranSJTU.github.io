@@ -10,7 +10,7 @@ let dragMode = false;
 let page = 0;
 let queue = [];
 let busy = false;
-let objectURLs = new Map();
+const objectURLs = new Map();
 
 const groups = () => library.groups[category.value] ?? [];
 const photosIn = (slug) => library.photos.filter((p) => p.category === slug);
@@ -80,6 +80,7 @@ function showTab(name) {
   if (name === 'trash') renderTrash();
   if (name === 'posts') renderPosts();
   if (name === 'albums') renderAlbums();
+  if (name === 'shares') loadShares();
 }
 tabs.forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
 
@@ -114,21 +115,30 @@ function renderPhotos() {
   if (!slice.length) grid.append(el('p', { class: 'status', text: list.length ? '没有更多照片。' : '这个相册还没有照片。' }));
   for (const photo of slice) {
     const refs = postRefs(photo.id);
+    const checkbox = el('input', { type: 'checkbox', checked: selected.has(photo.id), 'aria-label': `选择照片 ${photo.title}` });
     const card = el('article', {
-      class: `card${selected.has(photo.id) ? ' selected' : ''}${dragMode ? ' drag' : ''}`,
+      class: `card photo-card${selected.has(photo.id) ? ' selected' : ''}${dragMode ? ' drag' : ''}`,
       draggable: dragMode ? 'true' : null,
       dataset: {},
     },
       el('img', { src: photo.src[400].webp, alt: photo.alt, loading: 'lazy' }),
+      el('label', { class: 'photo-select', hidden: dragMode, onclick: (e) => e.stopPropagation() }, checkbox),
       el('strong', { text: photo.title }),
       el('small', { text: [photo.takenAt, groupName(groupOf(photo))].filter(Boolean).join(' · ') }),
       refs.length ? el('span', { class: 'badge ref', text: `文章 ×${refs.length}` }) : null,
       photo.featured ? el('span', { class: 'badge feat', text: '精选' }) : null,
     );
     card.dataset.id = photo.id;
+    const selectCard = () => {
+      toggleSelect(photo.id);
+      checkbox.checked = selected.has(photo.id);
+      card.classList.toggle('selected', checkbox.checked);
+      syncControls();
+    };
+    checkbox.addEventListener('change', selectCard);
     card.addEventListener('click', (e) => {
       if (dragMode) return;
-      if (e.shiftKey || e.metaKey || e.ctrlKey) { toggleSelect(photo.id); card.classList.toggle('selected', selected.has(photo.id)); syncControls(); }
+      if (e.shiftKey || e.metaKey || e.ctrlKey) selectCard();
       else openPhoto(photo);
     });
     card.addEventListener('dragstart', (e) => { e.dataTransfer.setData('text/plain', photo.id); card.classList.add('dragging'); });
@@ -156,7 +166,7 @@ function toggleSelect(id) { if (selected.has(id)) selected.delete(id); else sele
 function syncControls() {
   const n = selected.size;
   $('sel-count').textContent = n ? `已选 ${n} 张` : '';
-  for (const id of ['batch-move', 'batch-group', 'batch-feature', 'batch-unfeature', 'batch-remove']) $(id).disabled = !n || busy;
+  for (const id of ['batch-share', 'batch-move', 'batch-group', 'batch-feature', 'batch-unfeature', 'batch-remove']) $(id).disabled = !n || busy;
   $('drag-toggle').textContent = dragMode ? '结束拖拽排序' : '开启拖拽排序';
   $('start-upload').disabled = !queue.some((q) => q.status === 'pending' || q.status === 'failed') || busy;
   $('git-push').disabled = busy;
@@ -190,6 +200,7 @@ $('next-page').addEventListener('click', () => { page++; renderPhotos(); });
 
 $('batch-feature').addEventListener('click', () => submit({ action: 'photo-featured', ids: [...selected], featured: true }).catch(() => {}));
 $('batch-unfeature').addEventListener('click', () => submit({ action: 'photo-featured', ids: [...selected], featured: false }).catch(() => {}));
+$('batch-share').addEventListener('click', () => openShare([...selected]));
 $('batch-move').addEventListener('click', () => pickAlbum('移动到相册', async (slug) => {
   try { await submit({ action: 'photo-move', ids: [...selected], category: category.value, target: slug }, () => { selected.clear(); notice('已移动。'); }); } catch {}
 }));
@@ -202,6 +213,169 @@ $('batch-remove').addEventListener('click', () => {
   const warn = refs.length ? `\n\n注意：其中 ${refs.length} 处被文章引用：\n${[...new Set(refs.map((r) => r.title))].join('、')}\n请先更新引用，再移除照片。` : '';
   if (confirm(`从相册移除 ${ids.length} 张照片？文件会进入回收站。${warn}`)) submit({ action: 'photo-remove', ids }, () => selected.clear()).catch(() => {});
 });
+
+// ---------------------------------------------------------------- 受限分享
+const shareDialog = $('share-dialog');
+const shareForm = $('share-form');
+const shareStatus = $('share-dialog-status');
+const maxSharePhotos = 12;
+const maxShareUploadBytes = 40 * 1024 * 1024;
+let sharePhotoIds = [];
+let creatingShare = false;
+let managingShares = false;
+
+function openShare(ids) {
+  sharePhotoIds = ids;
+  shareForm.reset();
+  shareForm.hidden = false;
+  $('share-result').hidden = true;
+  $('share-url').value = '';
+  $('share-title').textContent = '创建受限分享';
+  $('share-selection').textContent = ids.length
+    ? `已选工作台照片 ${ids.length} 张。已在公开相册发布的照片仍可从公开站点访问。`
+    : '请添加要分享的本地照片。';
+  shareStatus.textContent = '任何持有链接的人都可以查看这次分享的照片。';
+  shareDialog.showModal();
+}
+
+function shareUploadError(files) {
+  const count = sharePhotoIds.length + files.length;
+  if (!count) return '请至少选择一张照片。';
+  if (count > maxSharePhotos) return `每个分享最多 ${maxSharePhotos} 张照片，当前选择了 ${count} 张。`;
+  const unsupported = files.find((file) => !/\.(jpe?g|png|webp|tiff?|heic|heif)$/i.test(file.name));
+  if (unsupported) return `不支持的照片格式：${unsupported.name}。`;
+  if (files.reduce((total, file) => total + file.size, 0) > maxShareUploadBytes) return '选择的本地文件合计超过 40 MiB。';
+  return '';
+}
+
+function readPhotoFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(',')[1]);
+    reader.onerror = reader.onabort = () => reject(new Error(`无法读取 ${file.name}。`));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function copyShare(input, status) {
+  try {
+    await navigator.clipboard.writeText(input.value);
+    status.textContent = '已复制链接。';
+  } catch {
+    input.focus();
+    input.select();
+    status.textContent = '已选中链接，请手动复制。';
+  }
+}
+
+$('share-local').addEventListener('click', () => openShare([]));
+$('share-cancel').addEventListener('click', () => shareDialog.close());
+$('share-close').addEventListener('click', () => shareDialog.close());
+$('share-copy').addEventListener('click', () => copyShare($('share-url'), shareStatus));
+shareDialog.addEventListener('cancel', (event) => { if (creatingShare) event.preventDefault(); });
+$('share-files').addEventListener('change', (event) => {
+  const files = [...event.target.files];
+  shareStatus.textContent = files.length ? shareUploadError(files) || `已选本地照片 ${files.length} 张。` : '';
+});
+shareForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (creatingShare) return;
+  const files = [...$('share-files').files];
+  const error = shareUploadError(files);
+  if (error) { shareStatus.textContent = error; return; }
+  const { title, expiresIn } = Object.fromEntries(new FormData(shareForm));
+  const controls = [...shareForm.elements];
+  creatingShare = true;
+  controls.forEach((control) => { control.disabled = true; });
+  shareStatus.textContent = '正在处理照片并创建分享…';
+  try {
+    const uploads = [];
+    for (const file of files) uploads.push({ name: file.name, image: await readPhotoFile(file) });
+    const share = await api('/api/shares', {
+      action: 'create', ids: sharePhotoIds, title: title.trim(), expiresIn,
+      ...(uploads.length ? { files: uploads } : {}),
+    });
+    $('share-title').textContent = '分享链接已生成';
+    $('share-url').value = share.url;
+    $('share-result').hidden = false;
+    shareForm.hidden = true;
+    shareStatus.textContent = `${share.photoCount} 张照片 · ${shareExpiry(share.expiresAt)}。可在「分享」中撤销链接。`;
+    $('share-copy').focus();
+    if (!$('tab-shares').hidden) loadShares();
+  } catch (err) {
+    shareStatus.textContent = err.message;
+  } finally {
+    creatingShare = false;
+    controls.forEach((control) => { control.disabled = false; });
+  }
+});
+
+function shareExpiry(value) {
+  if (!value) return '永久有效';
+  const date = new Date(value);
+  if (date <= Date.now()) return '已过期';
+  return `${date.toLocaleString('zh-CN', { dateStyle: 'medium', timeStyle: 'short' })}到期`;
+}
+
+function renderShare(share) {
+  const item = el('article', { class: 'share-item' },
+    el('h3', { text: share.title }),
+    el('p', { class: 'status', text: `${share.photoCount} 张照片 · ${shareExpiry(share.expiresAt)}` }),
+  );
+  const actions = el('div', { class: 'actions' });
+  if (!share.expiresAt || new Date(share.expiresAt) > Date.now()) {
+    const input = el('input', { class: 'mono', value: share.url, readonly: true, 'aria-label': `${share.title}的链接` });
+    item.append(input);
+    actions.append(button('复制链接', () => copyShare(input, $('share-status'))));
+  }
+  actions.append(button('撤销', () => revokeShare(share), 'danger'));
+  item.append(actions);
+  return item;
+}
+
+async function loadShares(message = '') {
+  if (managingShares) return;
+  managingShares = true;
+  const list = $('share-list');
+  const status = $('share-status');
+  list.inert = true;
+  $('share-refresh').disabled = true;
+  status.textContent = '正在读取分享…';
+  try {
+    const { configured, shares } = await api('/api/shares');
+    list.replaceChildren(...shares.map(renderShare));
+    const summary = configured ? (shares.length ? '' : '还没有分享链接。') : '分享服务尚未配置。';
+    status.textContent = [message, summary].filter(Boolean).join(' ');
+  } catch (err) {
+    status.textContent = [message, err.message].filter(Boolean).join(' ');
+  } finally {
+    list.inert = false;
+    $('share-refresh').disabled = false;
+    managingShares = false;
+  }
+}
+
+async function revokeShare(share) {
+  if (managingShares || !confirm(`撤销「${share.title}」的分享链接？撤销后，这个链接将立即失效。`)) return;
+  managingShares = true;
+  const list = $('share-list');
+  const status = $('share-status');
+  list.inert = true;
+  $('share-refresh').disabled = true;
+  status.textContent = '正在撤销分享…';
+  try {
+    await api('/api/shares', { action: 'revoke', id: share.id });
+    managingShares = false;
+    await loadShares('已撤销链接。');
+  } catch (err) {
+    status.textContent = err.message;
+  } finally {
+    list.inert = false;
+    $('share-refresh').disabled = false;
+    managingShares = false;
+  }
+}
+$('share-refresh').addEventListener('click', () => loadShares());
 
 // 选择器对话框
 let picker;
@@ -239,18 +413,24 @@ function addFiles(list) {
   }
   renderQueue();
 }
+function releaseUploadPreview(item) {
+  const url = objectURLs.get(item);
+  if (url) URL.revokeObjectURL(url);
+  objectURLs.delete(item);
+}
+
 function renderQueue() {
   const box = $('queue');
   box.replaceChildren();
   for (const [index, item] of queue.entries()) {
     const card = el('article', { class: 'card', style: 'cursor:default' },
-      el('img', { src: objectURLs.get(item), alt: '' }),
+      el('img', { src: item.thumbnail ?? objectURLs.get(item), alt: '' }),
       el('input', { value: item.title, placeholder: '标题', 'aria-label': '标题', oninput: (e) => { item.title = e.target.value; } }),
       el('textarea', { value: item.alt, placeholder: '画面描述（可选）', 'aria-label': '画面描述', oninput: (e) => { item.alt = e.target.value; } }),
       el('textarea', { value: item.description, placeholder: '说明（可选）', 'aria-label': '说明', oninput: (e) => { item.description = e.target.value; } }),
       el('select', { 'aria-label': '分组', onchange: (e) => { item.group = e.target.value; } }, new Option('其他照片', ''), ...groups().map((g) => new Option(g.title, g.id))),
       el('small', { class: item.status === 'failed' ? 'status' : 'status', text: item.status === 'pending' ? `${(item.file.size / 1024 / 1024).toFixed(1)} MB · 等待` : item.status === 'done' ? '已添加' : item.status === 'uploading' ? '处理中…' : `失败：${item.error}` }),
-      button('移除', () => { queue.splice(index, 1); renderQueue(); }, 'danger'),
+      button('移除', () => { releaseUploadPreview(item); queue.splice(index, 1); renderQueue(); }, 'danger'),
     );
     card.querySelector('select').value = item.group;
     if (item.status !== 'pending' && item.status !== 'failed') card.querySelectorAll('input,textarea,select,button').forEach((n) => { n.disabled = true; });
@@ -266,11 +446,12 @@ $('start-upload').addEventListener('click', async () => {
   for (const item of pending) {
     item.status = 'uploading'; renderQueue();
     try {
-      const image = await new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result.split(',')[1]); r.onerror = reject; r.readAsDataURL(item.file); });
+      const image = await readPhotoFile(item.file);
       const result = await api('/api/library', { action: 'upload', category: category.value, filename: item.file.name, image, title: item.title, alt: item.alt, description: item.description, group: item.group });
+      item.thumbnail = `/photos/${result.id}/w400.webp`;
       item.status = 'done'; ok++;
       if (result.warning) warnings.push(item.file.name + '：' + result.warning);
-      objectURLs.get(item) && URL.revokeObjectURL(objectURLs.get(item));
+      releaseUploadPreview(item);
     } catch (error) { item.status = 'failed'; item.error = error.message; fail++; }
     renderQueue();
   }

@@ -2,7 +2,7 @@
 
 本地地址：<http://127.0.0.1:4324/>（`npm run editor` 启动，只监听本机）。
 
-## 五个区域
+## 工作台区域
 
 | 区域 | 用途 |
 | --- | --- |
@@ -10,6 +10,7 @@
 | 相册 | 新建/改名/简介/封面/排序/删除空相册；分组管理 |
 | 文章 | 新建/编辑/复制/删除博客，Markdown 编辑与实时预览，插入相册照片 |
 | 回收站 | 恢复或彻底删除已移除的照片和文章 |
+| 分享 | 生成免登录的选片链接，查看与撤销已有链接 |
 | 发布 | 发布前检查、提交并推送 GitHub、Pages 直发 |
 
 ## 照片
@@ -42,6 +43,26 @@
 - 删除的照片（含原图和产物）和文章移入 `.album-editor-trash/`（不入库）。
 - 恢复照片要求原相册仍存在；原相册已删时先重建同名相册。
 - 「彻底删除」不可恢复。
+
+## 分享照片
+
+1. 在「照片」里勾选照片，然后点「创建受限分享」。也可以在「分享」中直接从本机选图。仅用于分享的本机照片会被转成去除元数据的 WebP 副本并存入私有存储。
+2. 按需填写标题，选择 7 天或永久，再复制链接。任何拿到链接的人都可以查看本次选中的照片，也可以转发链接。
+3. 在「分享」中可复制或撤销链接。撤销会删除分享副本，并关闭链接和图片地址。接收者已经保存的副本仍然可用。图库中已经公开发布的照片仍可从原网站访问。
+
+每条链接可放 12 张照片，本机照片合计最多 40 MB。到期后链接会自动失效，在分享列表撤销可删除云端副本。
+
+### 首次部署
+
+分享副本保存在 Cloudflare Worker 的 SQLite Durable Object 内部。Workers 免费计划可使用此存储。首次部署时，在仓库目录运行以下命令。
+
+```bash
+npx wrangler@4 login --scopes account:read user:read workers_scripts:write
+npx wrangler@4 deploy --config scripts/share/wrangler.toml
+npx wrangler@4 secret put SHARE_ADMIN_TOKEN --config scripts/share/wrangler.toml
+```
+
+用 `openssl rand -hex 32` 生成随机令牌，把同一个值填给上述 Worker secret 和仓库根目录的本机 `.env`。在 `.env` 内将 `ALBUM_SHARE_URL` 设为刚部署的 Worker 的 HTTPS 地址，将 `ALBUM_SHARE_ADMIN_TOKEN` 设为该令牌。保存后重启 `npm run editor`，在「分享」页刷新。发送链接前，可以用浏览器隐私窗口确认接收端只显示选中的照片。
 
 ## 发布
 
