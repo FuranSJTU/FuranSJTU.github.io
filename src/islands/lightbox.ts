@@ -49,7 +49,6 @@ function pickTier(tiers: Record<number, LightboxTier>, need: number): number {
 const SWIPE_THRESHOLD = 48;
 const SWIPE_VELOCITY = 0.42;
 const DRAG_DISMISS = 105;
-const DOTS_MAX = 8;
 /** 灯箱舞台近似宽度表达式：宽屏扣除侧栏 320px + 间距与内边距，窄屏只留边距 */
 const SIZES_EXPR = '(min-width: 1280px) calc(100vw - 440px), calc(100vw - 160px)';
 
@@ -70,24 +69,40 @@ export function initLightbox(root: HTMLElement): void {
   const byId = new Map(photos.map((photo, index) => [photo.id, index]));
   const cards = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-photo-id]'));
   if (cards.length === 0) return;
-  const single = photos.length === 1;
+
+  // 分组作用域：灯箱只在「触发卡片所属分组」内翻页，不跨组。
+  // 卡片用 data-photo-group 标记；同组照片按卡片在 DOM 中的顺序组成作用域。
+  const cardByPhotoId = new Map(cards.map((card) => [card.dataset.photoId ?? '', card]));
+  const groupByPhotoId = new Map(cards.map((card) => [card.dataset.photoId ?? '', card.dataset.photoGroup ?? '']));
+
+  /** 构建作用域：优先按触发卡片所属分组；无 trigger（深链）时按照片反查。
+   *  返回全局下标数组，按卡片 DOM 顺序，翻页/分页只在其内进行。 */
+  function buildScope(index: number, trigger?: HTMLElement | null): number[] {
+    const group = trigger?.dataset.photoGroup ?? groupByPhotoId.get(photos[index]?.id ?? '') ?? '';
+    const scoped = cards
+      .filter((card) => (card.dataset.photoGroup ?? '') === group)
+      .map((card) => byId.get(card.dataset.photoId ?? ''))
+      .filter((idx): idx is number => idx !== undefined);
+    // 无标记 / 找不到分组时退回全部照片，保证始终可浏览
+    return scoped.length ? scoped : photos.map((_, i) => i);
+  }
 
   let dialogEl: HTMLDialogElement | null = null;
   let activeIndex = 0;
+  /** 当前分组作用域：全局下标数组；翻页、分页、hash 均在其内 */
+  let scope: number[] = photos.map((_, i) => i);
   let lastTrigger: HTMLElement | null = null;
   let focusables: HTMLElement[] = [];
   let media: HTMLDivElement;
   let layers: HTMLDivElement;
   let highImage: HTMLImageElement;
-  let stackOne: HTMLImageElement;
-  let stackTwo: HTMLImageElement;
   let dotsWrap: HTMLElement;
   let caption: HTMLElement;
   let opening: Animation | undefined;
   let change: Animation | undefined;
   let retreat: Animation | undefined;
   let closingMotion: Animation | undefined;
-  let stackMotion: Animation[] = [];
+  let infoMotion: Animation | undefined;
   let closeState = 0;
   let closing = false;
   let priorOverflow = '';
@@ -105,7 +120,6 @@ export function initLightbox(root: HTMLElement): void {
     dlg.setAttribute('role', 'dialog');
     dlg.setAttribute('aria-modal', 'true');
     dlg.setAttribute('aria-label', '照片查看器');
-    if (single) dlg.setAttribute('data-single', '');
 
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
@@ -142,21 +156,9 @@ export function initLightbox(root: HTMLElement): void {
     date.className = 'lightbox__date';
     caption.append(eyebrow, title, desc, more, reflection, date);
 
-    // 右侧舞台：两层堆叠缩略图 + 当前照片
+    // 右侧舞台：当前照片
     const stage = document.createElement('div');
     stage.className = 'lightbox__stage';
-    const stacks = document.createElement('div');
-    stacks.className = 'lightbox__stacks';
-    stacks.setAttribute('aria-hidden', 'true');
-    stackTwo = document.createElement('img');
-    stackTwo.className = 'lightbox__stack lightbox__stack--2';
-    stackTwo.alt = '';
-    stackTwo.loading = 'lazy';
-    stackOne = document.createElement('img');
-    stackOne.className = 'lightbox__stack lightbox__stack--1';
-    stackOne.alt = '';
-    stackOne.loading = 'lazy';
-    stacks.append(stackTwo, stackOne);
 
     media = document.createElement('div');
     media.className = 'lightbox__media';
@@ -188,7 +190,7 @@ export function initLightbox(root: HTMLElement): void {
     highImage.setAttribute('aria-hidden', 'true');
     layers.append(picture, highImage);
     media.append(layers);
-    stage.append(stacks, media);
+    stage.append(media);
 
     // 底栏：分页 + 圆形箭头
     const bar = document.createElement('footer');
@@ -310,26 +312,18 @@ export function initLightbox(root: HTMLElement): void {
     media.addEventListener('touchcancel', () => finish(), { passive: true });
   }
 
-  /** 分页：≤ 8 张用圆点，> 8 张用 44px 缩略图条 */
+  /** 分页：始终用圆点（与「闵行紫竹」一致），只展示当前分组作用域内的照片 */
   function buildPager(): void {
-    const useThumbs = photos.length > DOTS_MAX;
     dotsWrap.replaceChildren();
-    dotsWrap.className = useThumbs ? 'lightbox__thumbs' : 'lightbox__dots';
-    dotsWrap.setAttribute('aria-label', useThumbs ? '照片缩略图' : '照片分页');
+    dotsWrap.className = 'lightbox__dots';
+    dotsWrap.setAttribute('aria-label', '照片分页');
 
-    photos.forEach((photo, index) => {
+    scope.forEach((index) => {
       const dot = document.createElement('button');
       dot.type = 'button';
-      dot.className = useThumbs ? 'lightbox__thumb' : 'lightbox__dot';
+      dot.className = 'lightbox__dot';
       dot.dataset.index = String(index);
-      dot.setAttribute('aria-label', `第 ${index + 1} 张：${photo.title}`);
-      if (useThumbs) {
-        const thumb = document.createElement('img');
-        thumb.src = photo.thumb.webp;
-        thumb.alt = '';
-        thumb.loading = 'lazy';
-        dot.append(thumb);
-      }
+      dot.setAttribute('aria-label', `第 ${scope.indexOf(index) + 1} 张：${photos[index].title}`);
       dot.addEventListener('click', () => {
         if (index !== activeIndex) showPhoto(index, { direction: Math.sign(index - activeIndex) || 1 });
       });
@@ -339,30 +333,34 @@ export function initLightbox(root: HTMLElement): void {
 
   function syncPager(): void {
     const items = Array.from(dotsWrap.children) as HTMLElement[];
+    const position = Math.max(0, scope.indexOf(activeIndex));
     items.forEach((item, index) => {
-      if (index === activeIndex) item.setAttribute('aria-current', 'true');
+      if (index === position) item.setAttribute('aria-current', 'true');
       else item.removeAttribute('aria-current');
     });
-    const current = items[activeIndex];
-    if (!current) return;
-    const useThumbs = dotsWrap.classList.contains('lightbox__thumbs');
-    current.scrollIntoView({
-      inline: 'center',
-      block: 'nearest',
-      behavior: useThumbs && motionEnabled() ? 'smooth' : 'auto',
-    });
+    items[position]?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'auto' });
   }
 
-  /** 把照片框限制在真实像素以内：宁可留黑边，也不要把 800 档拉成 910 显示 */
-  function capMedia(width: number, height: number): void {
-    if (!width || !height) return;
-    media.style.maxWidth = `${width}px`;
-    media.style.maxHeight = `${height}px`;
+  /**
+   * 按「舞台可用区 + 图片比例」算出照片显示尺寸（contain），写入 media。
+   * 媒体框恒等于照片可见矩形，圆角因此精确落在照片边缘，且不与相邻照片重叠。
+   */
+  function fitMedia(width: number, height: number): void {
+    if (!width || !height || !dialogEl) return;
+    const stage = dialogEl.querySelector<HTMLElement>('.lightbox__stage');
+    if (!stage) return;
+    // 舞台尚未布局（首次 showModal 前）时退回视口估算，showModal 后会再算一次
+    const availW = stage.clientWidth || Math.min(window.innerWidth - 96, 1200);
+    const availH = stage.clientHeight || Math.min(window.innerHeight - 220, 820);
+    const scale = Math.min(availW / width, availH / height, 1);
+    media.style.width = `${Math.round(width * scale)}px`;
+    media.style.height = `${Math.round(height * scale)}px`;
   }
 
   function showPhoto(index: number, opts: { updateHash?: boolean; direction?: number } = {}): void {
-    const n = photos.length;
-    activeIndex = ((index % n) + n) % n;
+    // index 为全局下标；在作用域内取真实位置，越界时回退到作用域首张
+    const pos = scope.indexOf(index);
+    activeIndex = pos >= 0 ? index : scope[0];
     const photo = photos[activeIndex];
 
     if (!dialogEl) return;
@@ -375,7 +373,7 @@ export function initLightbox(root: HTMLElement): void {
     retreat?.cancel();
     const direction = opts.direction ?? 0;
     if (direction && motionEnabled()) {
-      fanSwitch(direction);
+      switchPhoto(direction);
     }
 
     const webpSrcset = tierSrcset(photo.tiers, 'webp');
@@ -388,15 +386,15 @@ export function initLightbox(root: HTMLElement): void {
     img.alt = photo.alt || photo.title;
     img.width = photo.width;
     img.height = photo.height;
-    // 不放大：显示尺寸不超过实际可用的像素，避免把小图拉大后发虚
-    capMedia(photo.width, photo.height);
+    // 不放大 + 贴合舞台：媒体框尺寸 = 照片可见矩形，圆角落在照片边缘
+    fitMedia(photo.width, photo.height);
     const token = ++sequence;
     if (typeof highImage.decode === 'function') {
       highImage.classList.remove('lightbox__high--ready');
       void highImage.decode().then(() => {
         if (token !== sequence) return;
         highImage.classList.add('lightbox__high--ready');
-        capMedia(highImage.naturalWidth, highImage.naturalHeight);
+        fitMedia(photo.width, photo.height);
         preloadAdjacent(activeIndex);
       }).catch(() => {});
     }
@@ -414,12 +412,6 @@ export function initLightbox(root: HTMLElement): void {
       highImage.src = photo.tiers[tier].webp;
     });
 
-    // 堆叠层：下一张 / 再下一张
-    if (n > 1) {
-      stackOne.src = photos[(activeIndex + 1) % n].thumb.webp;
-      stackTwo.src = photos[(activeIndex + 2) % n].thumb.webp;
-    }
-
     const update = (selector: string, value: string, hideEmpty = false) => {
       const element = dialogEl?.querySelector<HTMLElement>(selector);
       if (element) {
@@ -427,7 +419,10 @@ export function initLightbox(root: HTMLElement): void {
         if (hideEmpty) element.hidden = !value;
       }
     };
-    const counter = n > 1 ? ` · ${String(activeIndex + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}` : '';
+    const scopePos = Math.max(0, scope.indexOf(activeIndex));
+    const counter = scope.length > 1
+      ? ` · ${String(scopePos + 1).padStart(2, '0')} / ${String(scope.length).padStart(2, '0')}`
+      : '';
     update('.lightbox__eyebrow', `精选${counter}${photo.takenAt ? ` · ${photo.takenAt}` : ''}`);
     update('.lightbox__title', photo.title);
     update('.lightbox__desc', photo.description || '', true);
@@ -453,12 +448,11 @@ export function initLightbox(root: HTMLElement): void {
     }
   }
 
-  /** fan 切换：前台图退出 → 堆叠 1 浮到前台 → 堆叠 2 补位 → 堆叠 1 换成新下一张 */
-  function fanSwitch(direction: number): void {
+  /** 切换：前台图滑出淡出 → 新图淡入 → 左栏文字淡入 */
+  function switchPhoto(direction: number): void {
     if (!dialogEl) return;
     const slide = `calc(var(--motion-slide) * ${direction})`;
-    stackMotion.forEach((item) => item.cancel());
-    stackMotion = [];
+    infoMotion?.cancel();
 
     // ① 前台图向切换方向滑出淡出
     const existing = highImage.classList.contains('lightbox__high--ready') ? highImage : layers.querySelector('img');
@@ -477,46 +471,42 @@ export function initLightbox(root: HTMLElement): void {
       else outgoing.remove();
     }
 
-    // ②③ 堆叠层前移：14px/.985/.5 → 0/1/1；28px/.97/.25 → 14px/.985/.5
-    const one = animateLightbox(stackOne, [
-      { transform: 'translateX(var(--lb-stack-offset)) scale(0.985)', opacity: 0.5 },
-      { transform: 'translateX(0) scale(1)', opacity: 1 },
-    ], '--dur-modal', '--ease-out');
-    const two = animateLightbox(stackTwo, [
-      { transform: 'translateX(calc(var(--lb-stack-offset) * 2)) scale(0.97)', opacity: 0.25 },
-      { transform: 'translateX(var(--lb-stack-offset)) scale(0.985)', opacity: 0.5 },
-    ], '--dur-modal', '--ease-out');
-    // ④ 新图从切换方向淡入
+    // ② 新图从切换方向淡入
     change = animateLightbox(layers, [
       { transform: `translateX(${slide})`, opacity: 0.36 },
       { transform: 'none', opacity: 1 },
     ], '--dur-modal', '--ease-out');
-    if (one) stackMotion.push(one);
-    if (two) stackMotion.push(two);
 
     // 左栏文字跟着淡入
     const info = dialogEl.querySelector('.lightbox__info');
     if (info) {
-      const text = animateLightbox(info, [
+      infoMotion = animateLightbox(info, [
         { opacity: 0, transform: `translateX(${direction > 0 ? '10px' : '-10px'})` },
         { opacity: 1, transform: 'none' },
       ], '--dur-ui', '--ease-out');
-      if (text) stackMotion.push(text);
     }
   }
 
+  /** 作用域内按位置翻页（不跨组） */
   function step(delta: number): void {
-    if (!closing && photos.length > 1) showPhoto(activeIndex + delta, { direction: delta });
+    if (closing || scope.length <= 1) return;
+    const pos = Math.max(0, scope.indexOf(activeIndex));
+    const next = (pos + delta + scope.length) % scope.length;
+    showPhoto(scope[next], { direction: delta });
   }
 
   function preloadAdjacent(index: number): void {
-    const n = photos.length;
+    const n = scope.length;
+    const pos = Math.max(0, scope.indexOf(index));
     // 预加载按当前舞台所需的档位取，不直接拉满分辨率档（可能几 MB）
     const w = media.clientWidth || 900;
     const need = Math.round(w * (window.devicePixelRatio || 1));
-    const tierUrl = (i: number) => photos[(i + n) % n].tiers[pickTier(photos[(i + n) % n].tiers, need)]?.webp;
-    const urls = new Set([tierUrl(index + 1), tierUrl(index - 1)].filter(Boolean) as string[]);
-    urls.delete(tierUrl(index) ?? '');
+    const at = (p: number) => {
+      const photo = photos[scope[(p + n) % n]];
+      return photo.tiers[pickTier(photo.tiers, need)]?.webp;
+    };
+    const urls = new Set([at(pos + 1), at(pos - 1)].filter(Boolean) as string[]);
+    urls.delete(at(pos) ?? '');
     for (const url of neighbors.keys()) if (!urls.has(url)) neighbors.delete(url);
     for (const url of urls) {
       if (neighbors.has(url)) continue;
@@ -528,15 +518,24 @@ export function initLightbox(root: HTMLElement): void {
   }
 
   function open(index: number, trigger: HTMLElement | null): void {
-    lastTrigger = trigger ?? cards.find((card) => card.dataset.photoId === photos[index].id) ?? null;
+    const photo = photos[index];
+    // 每次打开都按触发卡片重建分组作用域（深链无 trigger 时按照片反查）
+    scope = buildScope(index, trigger);
+    lastTrigger = trigger ?? cardByPhotoId.get(photo.id) ?? null;
     if (!dialogEl) dialogEl = buildDialog();
+    // 单张分组：隐藏翻页与底栏，走居中单图布局
+    if (scope.length === 1) dialogEl.setAttribute('data-single', '');
+    else dialogEl.removeAttribute('data-single');
+    buildPager(); // 作用域可能已变，重建圆点
     priorOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = 'hidden';
     showPhoto(index, { updateHash: trigger !== null });
     dialogEl.showModal();
+    // showModal 后舞台才有真实布局尺寸，按实际可用区精确贴合一次
+    fitMedia(photo.width, photo.height);
+    requestAnimationFrame(() => fitMedia(photo.width, photo.height));
     updateFocusables();
     dialogEl.querySelector<HTMLButtonElement>('.lightbox__close')?.focus({ preventScroll: true });
-    const photo = photos[index];
     const panel = animatePanel(dialogEl, 'in');
     if (panel) opening = panel;
     const fly = flyPhoto(dialogEl, media, trigger?.querySelector('img'), photo.width, photo.height);
@@ -565,7 +564,7 @@ export function initLightbox(root: HTMLElement): void {
     const closeKey = ++closeState;
     opening?.cancel();
     change?.cancel();
-    stackMotion.forEach((item) => item.cancel());
+    infoMotion?.cancel();
     dialog.setAttribute('data-closing', '');
     const photo = photos[activeIndex];
     const trigger = lastTrigger?.dataset.photoId === photo.id
@@ -623,12 +622,20 @@ export function initLightbox(root: HTMLElement): void {
     } else if (!dialogEl?.open) {
       open(index, null);
     } else if (index !== activeIndex) {
-      showPhoto(index, { updateHash: false });
+      // 深链切到另一分组的照片时，重新打开以切换作用域
+      if (!scope.includes(index)) open(index, null);
+      else showPhoto(index, { updateHash: false });
     }
   }
 
   window.addEventListener('hashchange', syncFromHash);
   window.addEventListener('popstate', syncFromHash);
+  // 舞台可用区随窗口变化：灯箱开着时按当前照片比例重新贴合
+  window.addEventListener('resize', () => {
+    if (dialogEl?.open && photos[activeIndex]) {
+      fitMedia(photos[activeIndex].width, photos[activeIndex].height);
+    }
+  });
 
   // 灯箱开着时按 Tab：若焦点逃逸到背景，拉回对话框（兜底）
   document.addEventListener('keydown', (e) => {

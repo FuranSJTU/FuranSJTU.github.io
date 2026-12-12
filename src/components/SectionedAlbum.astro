@@ -1,7 +1,7 @@
 ---
 import '@/styles/albums.css';
 import CategoryTabs from '@/components/CategoryTabs.astro';
-import PhotoCard from '@/components/PhotoCard.astro';
+import PhotoGrid from '@/components/PhotoGrid.astro';
 import type { AlbumSection } from '@/data/album';
 
 interface Props {
@@ -14,7 +14,13 @@ interface Props {
 const { label, description, current, sections } = Astro.props;
 const total = sections.reduce((count, section) => count + section.photos.length, 0);
 
-let preloadCount = 0;
+// 整页前 6 张立即加载（跨分组累计），其余懒加载；与首页照片墙同一套加载策略
+let preloaded = 0;
+const eagerLimits = sections.map((section) => {
+  const limit = Math.max(0, 6 - preloaded);
+  preloaded += section.photos.length;
+  return limit;
+});
 ---
 
 <div class="container sectioned-album"> 
@@ -41,11 +47,7 @@ let preloadCount = 0;
           {description?.trim() && <p class="album-section__description">{description}</p>}
           {reflection?.trim() && <p class="album-section__reflection">{reflection}</p>}
         </header>
-        <ul class="album-section__photos" role="list">
-          {photos.map((photo) => (
-            <PhotoCard photo={photo} photoOnly priority={preloadCount === 0} eager={preloadCount++ < 6} />
-          ))}
-        </ul>
+        <PhotoGrid photos={photos} photoOnly masonry eagerLimit={eagerLimits[sectionIndex]} group={id} />
       </section>
     ))}
   </div>

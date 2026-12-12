@@ -1,25 +1,58 @@
 ---
 /**
- * 首页（M3/M4）
- * - 顶部分类标签（T4.1），默认「全部」
- * - 精选区：最新 6–12 张精选照片（T4.3）
- * - 照片墙：全部照片，按拍摄日期倒序（T4.4），前 6 张立即加载
- * - 灯箱：点击任意卡片打开大图（M3）
+ * 首页（策展式）
+ * - Hero：单张横向精选大图 + 一句引言（规则 2）
+ * - 相册导览：按分类分组，组内按拍摄日期倒序；每组只展示前若干张预览，
+ *   组间用标题分隔（规则 3 + 呼吸点），并链接到分类页看全量——首页不再平铺全部照片
+ * - 卡片默认只有画面，hover/聚焦浮现标题日期，触屏常显（规则 4）
+ * - 加载：Hero 立即加载做首屏，其余懒加载 + 主色占位（规则 6）
+ * - 灯箱：收录首页实际展示的照片，点击任意卡片/Hero 打开大图
  */
 import Base from '@/layouts/Base.astro';
+import Hero from '@/components/Hero.astro';
 import PhotoGrid from '@/components/PhotoGrid.astro';
 import CategoryTabs from '@/components/CategoryTabs.astro';
 import Lightbox from '@/components/Lightbox.astro';
+import { withBase } from '@/data/urls';
 import { site } from '@/data/site';
 import photosData from '@/data/photos.json';
+import type { PhotoEntry } from '@/data/types';
+
+const PREVIEW_LIMIT = 4;
+// Hero 引言（与页头站点简介区分，避免重复）
+const heroIntro = '把沿途的光，留给值得回望的时刻。';
 
 const all = [...photosData.photos].sort(
   (a, b) => b.takenAt.localeCompare(a.takenAt) || a.id.localeCompare(b.id),
-);
-const featured = all.filter((p) => p.featured).slice(0, 12);
+) as PhotoEntry[];
+
+// 规则 2：Hero 取最新一张横向 featured；无横向 featured 时退回最新 featured，再退回最新横向
+const hero =
+  all.find((p) => p.featured && p.width >= p.height) ??
+  all.find((p) => p.featured) ??
+  all.find((p) => p.width >= p.height) ??
+  all[0];
+
+// 规则 3：按分类分组，组内已按拍摄日期倒序；每组只取前 PREVIEW_LIMIT 张预览
+const groups = photosData.categories
+  .map((category) => {
+    const photos = all.filter((p) => p.category === category.slug);
+    return {
+      ...category,
+      photos,
+      preview: photos.slice(0, PREVIEW_LIMIT),
+    };
+  })
+  .filter((g) => g.photos.length > 0);
+
+// 灯箱只收录首页实际展示的照片（Hero + 各组预览，按 id 去重），前后翻页不与未展示照片混杂
+const shownMap = new Map<string, PhotoEntry>();
+if (hero) shownMap.set(hero.id, hero);
+for (const g of groups) for (const p of g.preview) shownMap.set(p.id, p);
+const shown = [...shownMap.values()];
 ---
 
-<Base title={site.name} current="/"> 
+<Base title={site.name} current="/">
   <div class="container">
     <header class="page-head exhibition-head">
       <p class="exhibition-eyebrow">摄影作品集</p>
@@ -29,36 +62,41 @@ const featured = all.filter((p) => p.featured).slice(0, 12);
     </header>
   </div>
 
-  {
-    featured.length > 0 && (
-      <section class="section exhibition-section" aria-labelledby="featured-heading">
-        <div class="container">
-          <h2 id="featured-heading" class="section-title">精选</h2>
-          <PhotoGrid photos={featured} eagerLimit={6} />
-        </div>
-      </section>
-    )
-  }
+  {hero && <Hero photo={hero} intro={heroIntro} group="hero" />}
 
-  <section class="section exhibition-section" aria-labelledby="wall-heading">
+  <section class="section exhibition-section" aria-labelledby="albums-heading">
     <div class="container">
-      <h2 id="wall-heading" class="section-title">照片墙</h2>
+      <h2 id="albums-heading" class="section-title">相册导览</h2>
       {
-        all.length === 0 ? (
+        groups.length === 0 ? (
           <div class="empty-state" role="status">
-            <p>照片墙即将上线。</p>
+            <p>相册即将上线。</p>
             <p class="empty-state__hint">
               把照片放入 <code>originals/&lt;分类&gt;/</code> 并运行 <code>npm run photos</code>，这里会展示照片。
             </p>
           </div>
         ) : (
-          <PhotoGrid photos={all} eagerLimit={Math.max(0, 6 - featured.length)} />
+          <div class="album-tour">
+            {groups.map((group) => (
+              <section class="tour-group" aria-labelledby={`tour-${group.slug}`}>
+                <header class="tour-group__head">
+                  <h3 id={`tour-${group.slug}`} class="tour-group__title">{group.label}</h3>
+                  <span class="tour-group__count">{group.photos.length} 张</span>
+                  <a class="tour-group__more motion-link" href={withBase(`/category/${group.slug}/`)}>
+                    查看全部 →
+                  </a>
+                </header>
+                {group.description && <p class="tour-group__desc">{group.description}</p>}
+                <PhotoGrid photos={group.preview} photoOnly masonry eagerLimit={0} group={group.slug} />
+              </section>
+            ))}
+          </div>
         )
       }
     </div>
   </section>
 
-  <Lightbox photos={all} />
+  <Lightbox photos={shown} />
 </Base>
 
 <style>
@@ -92,8 +130,57 @@ const featured = all.filter((p) => p.featured).slice(0, 12);
     text-wrap: pretty;
   }
 
-  .exhibition-section { padding-block: var(--space-6) var(--space-5); }
-  .exhibition-section + .exhibition-section { padding-block-start: var(--space-7); }
+  .exhibition-section { padding-block: var(--space-5) var(--space-5); }
+  .exhibition-section + .exhibition-section { padding-block-start: var(--space-6); }
+
+  /* 相册导览：组间用留白 + 细分隔线作呼吸点 */
+  .album-tour {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+  }
+
+  .tour-group + .tour-group {
+    padding-block-start: var(--space-7);
+    border-block-start: var(--stroke) solid var(--color-border);
+  }
+
+  .tour-group__head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    margin-block-end: var(--space-4);
+  }
+
+  .tour-group__title {
+    margin: 0;
+    font-family: var(--font-editorial);
+    font-size: var(--text-xl);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .tour-group__count {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tour-group__more {
+    margin-inline-start: auto;
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
+
+  .tour-group__desc {
+    margin: calc(-1 * var(--space-2)) 0 var(--space-4);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    white-space: pre-line;
+    max-width: var(--measure-hero);
+  }
 
   /* 桌面：站名占主视角，介绍落在右下角，形成非对称的展览版式 */
   @media (min-width: 900px) {
@@ -115,6 +202,12 @@ const featured = all.filter((p) => p.featured).slice(0, 12);
     }
 
     .exhibition-head :global(.cat-tabs-frame) { grid-column: 1 / -1; }
+
+    .tour-group__head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: baseline;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {

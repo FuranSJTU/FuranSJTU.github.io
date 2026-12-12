@@ -62,7 +62,7 @@ const reflections = Object.fromEntries((sections ?? []).flatMap(({ photos, refle
           {photos.length ? (
             <>
               <h2 id="wall-heading" class="section-title">照片</h2>
-              <PhotoGrid photos={photos} />
+              <PhotoGrid photos={photos} photoOnly masonry group={slug} />
             </>
           ) : (
             <div class="empty-state" role="status">

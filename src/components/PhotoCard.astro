@@ -15,9 +15,11 @@ interface Props {
   eager?: boolean;
   priority?: boolean;
   photoOnly?: boolean;
+  /** 灯箱分组标识：同组照片才会在灯箱内互相翻页 */
+  group?: string;
 }
 
-const { photo, eager = false, priority = false, photoOnly = false } = Astro.props;
+const { photo, eager = false, priority = false, photoOnly = false, group = '' } = Astro.props;
 const ratio = photo.width / photo.height;
 const sizes = photoOnly
   ? `(min-width: 640px) min(100vw, calc(11rem * ${ratio})), min(100vw, calc(7rem * ${ratio}))`
@@ -30,7 +32,8 @@ const displayDate = photo.takenAt.replaceAll('-', '.');
     style={photoOnly ? `--photo-ratio: ${ratio}` : undefined}
     data-photo-reveal={!eager ? 'true' : undefined}>
   <button class="photo-card" type="button" data-photo-id={photo.id}
-    data-captioned={!photoOnly ? 'true' : undefined}
+    data-photo-group={group}
+    data-captioned="true"
     aria-haspopup="dialog">
     <span class="visually-hidden">查看大图：</span>
     <span class="photo-card__media">
@@ -52,12 +55,10 @@ const displayDate = photo.takenAt.replaceAll('-', '.');
           decoding="async"
         />
       </picture>
-      {!photoOnly && (
-        <span class="photo-card__caption">
-          <span class="photo-card__title">{photo.title}</span>
-          <time class="photo-card__date" datetime={photo.takenAt}>{displayDate}</time>
-        </span>
-      )}
+      <span class="photo-card__caption">
+        <span class="photo-card__title">{photo.title}</span>
+        <time class="photo-card__date" datetime={photo.takenAt}>{displayDate}</time>
+      </span>
     </span>
   </button>
 </li>

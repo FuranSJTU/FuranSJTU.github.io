@@ -100,17 +100,6 @@
   line-height: var(--leading-reading);
 }
 
-.album-section__photos {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: var(--grid-gap);
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 @media (min-width: 640px) {
   .album-heading {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
