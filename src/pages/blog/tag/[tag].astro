@@ -1,0 +1,40 @@
+---
+import { withBase } from '@/data/urls';
+import Base from '@/layouts/Base.astro';
+import BlogCard from '@/components/BlogCard.astro';
+import { getPublishedPosts } from '@/data/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const tags = new Map<string, typeof posts>();
+  for (const post of posts) for (const tag of post.data.tags ?? []) {
+    if (!tags.has(tag)) tags.set(tag, []);
+    tags.get(tag)!.push(post);
+  }
+  return [...tags.entries()].map(([tag, list]) => ({ params: { tag }, props: { list } }));
+}
+
+const tag = Astro.params.tag ?? '';
+const { list } = Astro.props;
+---
+
+<Base title={`#${tag}`} description={`标签「${tag}」下的 ${list.length} 篇文章`} current="/blog/" canonical={new URL(withBase(`/blog/tag/${encodeURIComponent(tag)}/`), Astro.site).href}>
+  <div class="container blog-index">
+    <header class="page-head">
+      <a class="back-link" href={withBase('/blog/')}>← 博客</a>
+      <h1 class="page-title">#{tag}</h1>
+      <p>{list.length} 篇文章</p>
+    </header>
+    <div class="blog-index__grid">
+      {list.map((post) => <BlogCard post={post} />)}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .blog-index { display: grid; gap: var(--space-5); max-width: var(--blog-max); padding-block-end: var(--space-7); }
+  .page-head { display: grid; gap: var(--space-2); }
+  .back-link { color: var(--color-text-muted); text-decoration: none; font-size: var(--text-sm); }
+  .blog-index__grid { display: grid; gap: var(--space-5); }
+  @media (min-width: 640px) { .blog-index__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

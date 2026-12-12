@@ -1,0 +1,824 @@
+// 内容工作台前端（原生 JS，无依赖）
+const $ = (id) => document.getElementById(id);
+const category = $('category');
+let library;
+let selected = new Set();
+let editingPhoto;
+let editingPost;
+let editingGroup;
+let dragMode = false;
+let page = 0;
+let queue = [];
+let busy = false;
+const objectURLs = new Map();
+
+const groups = () => library.groups[category.value] ?? [];
+const photosIn = (slug) => library.photos.filter((p) => p.category === slug);
+const groupName = (id) => groups().find((g) => g.id === id)?.title ?? '';
+const groupOf = (photo) => groups().find((g) => g.photoIds.includes(photo.id))?.id ?? '';
+const postRefs = (id) => library.refs?.[id] ?? [];
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') node.className = v;
+    else if (k === 'text') node.textContent = v;
+    else if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
+    else if (v !== false && v !== null && v !== undefined) node.setAttribute(k, v === true ? '' : v);
+  }
+  for (const child of children) if (child !== null && child !== undefined) node.append(child);
+  return node;
+}
+const button = (label, onClick, cls = '') => el('button', { type: 'button', class: cls, text: label, onclick: onClick });
+
+function notice(text) { $('notice').textContent = text; }
+
+function options(select, items, placeholder) {
+  select.replaceChildren(new Option(placeholder, ''), ...items.map(([value, label]) => new Option(label, value)));
+}
+
+// ---------------------------------------------------------------- API
+async function api(path, body) {
+  const res = await fetch(path, body === undefined ? {} : {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || '请求失败。');
+  return data;
+}
+
+async function refresh() {
+  library = await api('/api/library');
+}
+
+async function submit(request, done) {
+  if (busy) return;
+  busy = true;
+  notice('正在保存…');
+  document.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+  try {
+    const result = await api('/api/library', request);
+    await refresh();
+    done?.(result);
+    renderAll();
+    notice(result?.warning ? result.warning : '已保存到本地。');
+  } catch (error) {
+    notice(error.message);
+    throw error;
+  } finally {
+    busy = false;
+    document.querySelectorAll('button').forEach((b) => { b.disabled = false; });
+    syncControls();
+  }
+}
+
+// ---------------------------------------------------------------- 标签页
+const tabs = [...document.querySelectorAll('#tabs [role=tab]')];
+function showTab(name) {
+  tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
+  for (const section of document.querySelectorAll('[role=tabpanel]')) section.hidden = section.id !== `tab-${name}`;
+  if (name === 'trash') renderTrash();
+  if (name === 'posts') renderPosts();
+  if (name === 'albums') renderAlbums();
+  if (name === 'shares') loadShares();
+}
+tabs.forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
+
+// ---------------------------------------------------------------- 照片网格
+function filteredPhotos() {
+  const q = $('search').value.trim().toLowerCase();
+  const g = $('filter-group').value;
+  const sort = $('sort').value;
+  let list = photosIn(category.value);
+  if (q) list = list.filter((p) => p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q));
+  if (g === '__none') list = list.filter((p) => !groupOf(p));
+  else if (g) list = list.filter((p) => groupOf(p) === g);
+  const byOrder = (a, b) => (a.order ?? 1e9) - (b.order ?? 1e9);
+  const byTaken = (a, b) => b.takenAt.localeCompare(a.takenAt) || a.id.localeCompare(b.id);
+  const cmp = {
+    default: (a, b) => (a.order !== undefined || b.order !== undefined ? byOrder(a, b) || byTaken(a, b) : byTaken(a, b)),
+    takenAt: byTaken,
+    addedAt: (a, b) => (b.addedAt ?? '').localeCompare(a.addedAt ?? ''),
+    title: (a, b) => a.title.localeCompare(b.title, 'zh'),
+  }[sort];
+  return [...list].sort(cmp);
+}
+
+function renderPhotos() {
+  const list = filteredPhotos();
+  const size = Number($('page-size').value);
+  const pages = Math.max(1, Math.ceil(list.length / size));
+  page = Math.min(page, pages - 1);
+  const slice = list.slice(page * size, page * size + size);
+  const grid = $('photos');
+  grid.replaceChildren();
+  if (!slice.length) grid.append(el('p', { class: 'status', text: list.length ? '没有更多照片。' : '这个相册还没有照片。' }));
+  for (const photo of slice) {
+    const refs = postRefs(photo.id);
+    const checkbox = el('input', { type: 'checkbox', checked: selected.has(photo.id), 'aria-label': `选择照片 ${photo.title}` });
+    const card = el('article', {
+      class: `card photo-card${selected.has(photo.id) ? ' selected' : ''}${dragMode ? ' drag' : ''}`,
+      draggable: dragMode ? 'true' : null,
+      dataset: {},
+    },
+      el('img', { src: photo.src[400].webp, alt: photo.alt, loading: 'lazy' }),
+      el('label', { class: 'photo-select', hidden: dragMode, onclick: (e) => e.stopPropagation() }, checkbox),
+      el('strong', { text: photo.title }),
+      el('small', { text: [photo.takenAt, groupName(groupOf(photo))].filter(Boolean).join(' · ') }),
+      refs.length ? el('span', { class: 'badge ref', text: `文章 ×${refs.length}` }) : null,
+      photo.featured ? el('span', { class: 'badge feat', text: '精选' }) : null,
+    );
+    card.dataset.id = photo.id;
+    const selectCard = () => {
+      toggleSelect(photo.id);
+      checkbox.checked = selected.has(photo.id);
+      card.classList.toggle('selected', checkbox.checked);
+      syncControls();
+    };
+    checkbox.addEventListener('change', selectCard);
+    card.addEventListener('click', (e) => {
+      if (dragMode) return;
+      if (e.shiftKey || e.metaKey || e.ctrlKey) selectCard();
+      else openPhoto(photo);
+    });
+    card.addEventListener('dragstart', (e) => { e.dataTransfer.setData('text/plain', photo.id); card.classList.add('dragging'); });
+    card.addEventListener('dragend', () => card.classList.remove('dragging'));
+    card.addEventListener('dragover', (e) => { if (dragMode) e.preventDefault(); });
+    card.addEventListener('drop', async (e) => {
+      if (!dragMode) return;
+      e.preventDefault();
+      const from = e.dataTransfer.getData('text/plain');
+      if (from === photo.id) return;
+      const ordered = filteredPhotos().map((p) => p.id);
+      ordered.splice(ordered.indexOf(photo.id), 0, ...ordered.splice(ordered.indexOf(from), 1));
+      try { await submit({ action: 'photo-reorder', category: category.value, order: ordered }); } catch {}
+    });
+    grid.append(card);
+  }
+  $('page-info').textContent = `${list.length} 张 · 第 ${page + 1}/${pages} 页`;
+  $('prev-page').disabled = page === 0;
+  $('next-page').disabled = page >= pages - 1;
+  syncControls();
+}
+
+function toggleSelect(id) { if (selected.has(id)) selected.delete(id); else selected.add(id); }
+
+function syncControls() {
+  const n = selected.size;
+  $('sel-count').textContent = n ? `已选 ${n} 张` : '';
+  for (const id of ['batch-share', 'batch-move', 'batch-group', 'batch-feature', 'batch-unfeature', 'batch-remove']) $(id).disabled = !n || busy;
+  $('drag-toggle').textContent = dragMode ? '结束拖拽排序' : '开启拖拽排序';
+  $('start-upload').disabled = !queue.some((q) => q.status === 'pending' || q.status === 'failed') || busy;
+  $('git-push').disabled = busy;
+}
+
+function openPhoto(photo) {
+  editingPhoto = photo.id;
+  $('photo-notice').textContent = '';
+  const form = $('photo-form');
+  options(form.elements.group, groups().map((g) => [g.id, g.title]), '其他照片');
+  form.elements.group.value = groupOf(photo);
+  for (const name of ['title', 'description', 'alt']) form.elements.namedItem(name).value = photo[name] ?? '';
+  $('photo-dialog').showModal();
+}
+
+$('photo-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    await submit({ action: 'photo-edit', id: editingPhoto, ...Object.fromEntries(new FormData(e.target)) }, () => $('photo-dialog').close());
+  } catch (error) { $('photo-notice').textContent = error.message; }
+});
+$('photo-cancel').addEventListener('click', () => $('photo-dialog').close());
+
+// 批量操作
+$('select-all').addEventListener('click', () => { filteredPhotos().forEach((p) => selected.add(p.id)); renderPhotos(); });
+$('select-none').addEventListener('click', () => { selected.clear(); renderPhotos(); });
+$('drag-toggle').addEventListener('click', () => { dragMode = !dragMode; notice(dragMode ? '拖动照片卡片即可调整顺序。' : ''); renderPhotos(); });
+for (const id of ['search', 'filter-group', 'sort', 'page-size']) $(id).addEventListener(id === 'search' ? 'input' : 'change', () => { page = 0; renderPhotos(); });
+$('prev-page').addEventListener('click', () => { page--; renderPhotos(); });
+$('next-page').addEventListener('click', () => { page++; renderPhotos(); });
+
+$('batch-feature').addEventListener('click', () => submit({ action: 'photo-featured', ids: [...selected], featured: true }).catch(() => {}));
+$('batch-unfeature').addEventListener('click', () => submit({ action: 'photo-featured', ids: [...selected], featured: false }).catch(() => {}));
+$('batch-share').addEventListener('click', () => openShare([...selected]));
+$('batch-move').addEventListener('click', () => pickAlbum('移动到相册', async (slug) => {
+  try { await submit({ action: 'photo-move', ids: [...selected], category: category.value, target: slug }, () => { selected.clear(); notice('已移动。'); }); } catch {}
+}));
+$('batch-group').addEventListener('click', () => pickOption('修改分组', [['', '其他照片（不分组）'], ...groups().map((g) => [g.id, g.title])], async (id) => {
+  try { await submit({ action: 'photo-group', ids: [...selected], group: id }, () => selected.clear()); } catch {}
+}));
+$('batch-remove').addEventListener('click', () => {
+  const ids = [...selected];
+  const refs = ids.flatMap((id) => postRefs(id));
+  const warn = refs.length ? `\n\n注意：其中 ${refs.length} 处被文章引用：\n${[...new Set(refs.map((r) => r.title))].join('、')}\n请先更新引用，再移除照片。` : '';
+  if (confirm(`从相册移除 ${ids.length} 张照片？文件会进入回收站。${warn}`)) submit({ action: 'photo-remove', ids }, () => selected.clear()).catch(() => {});
+});
+
+// ---------------------------------------------------------------- 受限分享
+const shareDialog = $('share-dialog');
+const shareForm = $('share-form');
+const shareStatus = $('share-dialog-status');
+const maxSharePhotos = 12;
+const maxShareUploadBytes = 40 * 1024 * 1024;
+let sharePhotoIds = [];
+let creatingShare = false;
+let managingShares = false;
+
+function openShare(ids) {
+  sharePhotoIds = ids;
+  shareForm.reset();
+  shareForm.hidden = false;
+  $('share-result').hidden = true;
+  $('share-url').value = '';
+  $('share-title').textContent = '创建受限分享';
+  $('share-selection').textContent = ids.length
+    ? `已选工作台照片 ${ids.length} 张。已在公开相册发布的照片仍可从公开站点访问。`
+    : '请添加要分享的本地照片。';
+  shareStatus.textContent = '任何持有链接的人都可以查看这次分享的照片。';
+  shareDialog.showModal();
+}
+
+function shareUploadError(files) {
+  const count = sharePhotoIds.length + files.length;
+  if (!count) return '请至少选择一张照片。';
+  if (count > maxSharePhotos) return `每个分享最多 ${maxSharePhotos} 张照片，当前选择了 ${count} 张。`;
+  const unsupported = files.find((file) => !/\.(jpe?g|png|webp|tiff?|heic|heif)$/i.test(file.name));
+  if (unsupported) return `不支持的照片格式：${unsupported.name}。`;
+  if (files.reduce((total, file) => total + file.size, 0) > maxShareUploadBytes) return '选择的本地文件合计超过 40 MiB。';
+  return '';
+}
+
+function readPhotoFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(',')[1]);
+    reader.onerror = reader.onabort = () => reject(new Error(`无法读取 ${file.name}。`));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function copyShare(input, status) {
+  try {
+    await navigator.clipboard.writeText(input.value);
+    status.textContent = '已复制链接。';
+  } catch {
+    input.focus();
+    input.select();
+    status.textContent = '已选中链接，请手动复制。';
+  }
+}
+
+$('share-local').addEventListener('click', () => openShare([]));
+$('share-cancel').addEventListener('click', () => shareDialog.close());
+$('share-close').addEventListener('click', () => shareDialog.close());
+$('share-copy').addEventListener('click', () => copyShare($('share-url'), shareStatus));
+shareDialog.addEventListener('cancel', (event) => { if (creatingShare) event.preventDefault(); });
+$('share-files').addEventListener('change', (event) => {
+  const files = [...event.target.files];
+  shareStatus.textContent = files.length ? shareUploadError(files) || `已选本地照片 ${files.length} 张。` : '';
+});
+shareForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (creatingShare) return;
+  const files = [...$('share-files').files];
+  const error = shareUploadError(files);
+  if (error) { shareStatus.textContent = error; return; }
+  const { title, expiresIn } = Object.fromEntries(new FormData(shareForm));
+  const controls = [...shareForm.elements];
+  creatingShare = true;
+  controls.forEach((control) => { control.disabled = true; });
+  shareStatus.textContent = '正在处理照片并创建分享…';
+  try {
+    const uploads = [];
+    for (const file of files) uploads.push({ name: file.name, image: await readPhotoFile(file) });
+    const share = await api('/api/shares', {
+      action: 'create', ids: sharePhotoIds, title: title.trim(), expiresIn,
+      ...(uploads.length ? { files: uploads } : {}),
+    });
+    $('share-title').textContent = '分享链接已生成';
+    $('share-url').value = share.url;
+    $('share-result').hidden = false;
+    shareForm.hidden = true;
+    shareStatus.textContent = `${share.photoCount} 张照片 · ${shareExpiry(share.expiresAt)}。可在「分享」中撤销链接。`;
+    $('share-copy').focus();
+    if (!$('tab-shares').hidden) loadShares();
+  } catch (err) {
+    shareStatus.textContent = err.message;
+  } finally {
+    creatingShare = false;
+    controls.forEach((control) => { control.disabled = false; });
+  }
+});
+
+function shareExpiry(value) {
+  if (!value) return '永久有效';
+  const date = new Date(value);
+  if (date <= Date.now()) return '已过期';
+  return `${date.toLocaleString('zh-CN', { dateStyle: 'medium', timeStyle: 'short' })}到期`;
+}
+
+function renderShare(share) {
+  const item = el('article', { class: 'share-item' },
+    el('h3', { text: share.title }),
+    el('p', { class: 'status', text: `${share.photoCount} 张照片 · ${shareExpiry(share.expiresAt)}` }),
+  );
+  const actions = el('div', { class: 'actions' });
+  if (!share.expiresAt || new Date(share.expiresAt) > Date.now()) {
+    const input = el('input', { class: 'mono', value: share.url, readonly: true, 'aria-label': `${share.title}的链接` });
+    item.append(input);
+    actions.append(button('复制链接', () => copyShare(input, $('share-status'))));
+  }
+  actions.append(button('撤销', () => revokeShare(share), 'danger'));
+  item.append(actions);
+  return item;
+}
+
+async function loadShares(message = '') {
+  if (managingShares) return;
+  managingShares = true;
+  const list = $('share-list');
+  const status = $('share-status');
+  list.inert = true;
+  $('share-refresh').disabled = true;
+  status.textContent = '正在读取分享…';
+  try {
+    const { configured, shares } = await api('/api/shares');
+    list.replaceChildren(...shares.map(renderShare));
+    const summary = configured ? (shares.length ? '' : '还没有分享链接。') : '分享服务尚未配置。';
+    status.textContent = [message, summary].filter(Boolean).join(' ');
+  } catch (err) {
+    status.textContent = [message, err.message].filter(Boolean).join(' ');
+  } finally {
+    list.inert = false;
+    $('share-refresh').disabled = false;
+    managingShares = false;
+  }
+}
+
+async function revokeShare(share) {
+  if (managingShares || !confirm(`撤销「${share.title}」的分享链接？撤销后，这个链接将立即失效。`)) return;
+  managingShares = true;
+  const list = $('share-list');
+  const status = $('share-status');
+  list.inert = true;
+  $('share-refresh').disabled = true;
+  status.textContent = '正在撤销分享…';
+  try {
+    await api('/api/shares', { action: 'revoke', id: share.id });
+    managingShares = false;
+    await loadShares('已撤销链接。');
+  } catch (err) {
+    status.textContent = err.message;
+  } finally {
+    list.inert = false;
+    $('share-refresh').disabled = false;
+    managingShares = false;
+  }
+}
+$('share-refresh').addEventListener('click', () => loadShares());
+
+// 选择器对话框
+let picker;
+function openPicker(title, body, onPick) {
+  picker = onPick;
+  $('pick-title').textContent = title;
+  $('pick-body').replaceChildren(...body);
+  $('pick-dialog').showModal();
+}
+$('pick-cancel').addEventListener('click', () => $('pick-dialog').close());
+function pickAlbum(title, onPick) {
+  const items = library.categories.map((c) => el('button', { type: 'button', class: 'card', onclick: () => { $('pick-dialog').close(); onPick(c.slug); } },
+    el('strong', { text: c.label }), el('small', { text: `${photosIn(c.slug).length} 张照片 · /${c.slug}` })));
+  openPicker(title, items, onPick);
+}
+function pickOption(title, list, onPick) {
+  openPicker(title, list.map(([v, l]) => button(l, () => { $('pick-dialog').close(); onPick(v); })), onPick);
+}
+
+// ---------------------------------------------------------------- 批量上传
+const fileInput = $('file-input');
+$('drop').addEventListener('click', () => fileInput.click());
+$('drop').addEventListener('dragover', (e) => { e.preventDefault(); $('drop').classList.add('over'); });
+$('drop').addEventListener('dragleave', () => $('drop').classList.remove('over'));
+$('drop').addEventListener('drop', (e) => {
+  e.preventDefault();
+  $('drop').classList.remove('over');
+  if (!e.dataTransfer.files.length) {
+    notice('拖入的内容没有提供图片文件。可以先从照片相册导出原图，再选取文件。');
+    return;
+  }
+  addFiles(e.dataTransfer.files);
+});
+fileInput.addEventListener('change', () => { addFiles(fileInput.files); fileInput.value = ''; });
+
+function addFiles(list) {
+  for (const file of list) {
+    const item = { file, title: file.name.replace(/\.[^.]+$/, ''), alt: '', description: '', group: $('upload-group').value, status: 'pending', error: '' };
+    if (!/\.(jpe?g|png|webp|tiff?|heic|heif)$/i.test(file.name)) { item.status = 'failed'; item.error = '不支持的格式（可用 JPG / PNG / WebP / TIFF / HEIC）'; }
+    if (file.size > 40 * 1024 * 1024) { item.status = 'failed'; item.error = '超过 40 MB'; }
+    objectURLs.set(item, URL.createObjectURL(file));
+    queue.push(item);
+  }
+  renderQueue();
+}
+function releaseUploadPreview(item) {
+  const url = objectURLs.get(item);
+  if (url) URL.revokeObjectURL(url);
+  objectURLs.delete(item);
+}
+
+function renderQueue() {
+  const box = $('queue');
+  box.replaceChildren();
+  for (const [index, item] of queue.entries()) {
+    const photo = item.photoId && library.photos.find(({ id }) => id === item.photoId);
+    const dimensions = el('small', {
+      text: photo ? `${photo.width} × ${photo.height} px` : '',
+    });
+    const preview = el('img', {
+      src: item.thumbnail ?? objectURLs.get(item), alt: item.title,
+      onload: (event) => {
+        if (item.photoId) return;
+        const { naturalWidth, naturalHeight } = event.currentTarget;
+        dimensions.textContent = `${naturalWidth} × ${naturalHeight} px`;
+      },
+      onerror: () => {
+        if (!item.photoId) dimensions.textContent = '浏览器无法预览此格式，导入后可查看尺寸。';
+      },
+    });
+    const size = item.file.size < 1024 * 1024
+      ? `${Math.max(1, Math.round(item.file.size / 1024))} KB`
+      : `${(item.file.size / 1024 / 1024).toFixed(1)} MB`;
+    const card = el('article', { class: 'card', style: 'cursor:default' },
+      preview, dimensions,
+      el('input', { value: item.title, placeholder: '标题', 'aria-label': '标题', oninput: (e) => { item.title = e.target.value; } }),
+      el('textarea', { value: item.alt, placeholder: '画面描述（可选）', 'aria-label': '画面描述', oninput: (e) => { item.alt = e.target.value; } }),
+      el('textarea', { value: item.description, placeholder: '说明（可选）', 'aria-label': '说明', oninput: (e) => { item.description = e.target.value; } }),
+      el('select', { 'aria-label': '分组', onchange: (e) => { item.group = e.target.value; } }, new Option('其他照片', ''), ...groups().map((g) => new Option(g.title, g.id))),
+      el('small', { class: item.status === 'failed' ? 'status' : 'status', text: item.status === 'pending' ? `${size} · 等待` : item.status === 'done' ? '已添加' : item.status === 'uploading' ? '处理中…' : `失败：${item.error}` }),
+      button('移除', () => { releaseUploadPreview(item); queue.splice(index, 1); renderQueue(); }, 'danger'),
+    );
+    card.querySelector('select').value = item.group;
+    if (item.status !== 'pending' && item.status !== 'failed') card.querySelectorAll('input,textarea,select,button').forEach((n) => { n.disabled = true; });
+    box.append(card);
+  }
+  syncControls();
+}
+
+$('start-upload').addEventListener('click', async () => {
+  const pending = queue.filter((q) => q.status === 'pending' || q.status === 'failed');
+  let ok = 0, fail = 0;
+  const warnings = [];
+  for (const item of pending) {
+    item.status = 'uploading'; renderQueue();
+    try {
+      const image = await readPhotoFile(item.file);
+      const result = await api('/api/library', { action: 'upload', category: category.value, filename: item.file.name, image, title: item.title, alt: item.alt, description: item.description, group: item.group });
+      item.photoId = result.id;
+      item.thumbnail = `/photos/${result.id}/w400.webp`;
+      item.status = 'done'; ok++;
+      if (result.warning) warnings.push(item.file.name + '：' + result.warning);
+      releaseUploadPreview(item);
+    } catch (error) { item.status = 'failed'; item.error = error.message; fail++; }
+    renderQueue();
+  }
+  await refresh(); renderAll();
+  $('upload-status').textContent = [`完成：成功 ${ok} 张，失败 ${fail} 张。`, ...warnings].join(' ');
+});
+
+// ---------------------------------------------------------------- 相册页
+function renderAlbums() {
+  const list = $('albums');
+  list.replaceChildren();
+  library.categories.forEach((c, index) => {
+    const row = el('div', { class: 'album-item drag', draggable: 'true' },
+      el('img', { src: coverOf(c)?.src[400].webp ?? '', alt: '' }),
+      el('div', { class: 'grow' }, el('strong', { text: c.label }), el('small', { text: `/${c.slug} · ${photosIn(c.slug).length} 张 · ${(library.groups[c.slug] ?? []).length} 个分组` })),
+      button('↑', () => moveAlbum(index, -1)), button('↓', () => moveAlbum(index, 1)),
+      button('编辑', () => { category.value = c.slug; category.dispatchEvent(new Event('change')); showTab('albums'); }),
+    );
+    row.addEventListener('dragstart', (e) => e.dataTransfer.setData('text/plain', c.slug));
+    row.addEventListener('dragover', (e) => e.preventDefault());
+    row.addEventListener('drop', async (e) => {
+      e.preventDefault();
+      const from = library.categories.findIndex((x) => x.slug === e.dataTransfer.getData('text/plain'));
+      const to = index;
+      if (from < 0 || from === to) return;
+      const order = library.categories.map((x) => x.slug);
+      order.splice(to, 0, order.splice(from, 1)[0]);
+      submit({ action: 'album-reorder', order }).catch(() => {});
+    });
+    list.append(row);
+  });
+  // 当前相册表单
+  const current = library.categories.find((c) => c.slug === category.value);
+  if (current) {
+    const form = $('album-form');
+    form.elements.label.value = current.label;
+    form.elements.description.value = current.description ?? '';
+    options(form.elements.coverPhoto, photosIn(current.slug).map((p) => [p.id, p.title]), '不设置（使用最新照片）');
+    form.elements.coverPhoto.value = current.coverPhoto ?? '';
+    $('album-delete').hidden = false;
+  }
+  renderGroups();
+}
+const coverOf = (c) => c.coverPhoto ? library.photos.find((p) => p.id === c.coverPhoto) : photosIn(c.slug)[0];
+async function moveAlbum(index, delta) {
+  const order = library.categories.map((c) => c.slug);
+  const to = index + delta;
+  if (to < 0 || to >= order.length) return;
+  order.splice(to, 0, order.splice(index, 1)[0]);
+  submit({ action: 'album-reorder', order }).catch(() => {});
+}
+for (const button of document.querySelectorAll('[data-album-line-break]')) {
+  button.addEventListener('click', () => {
+    const field = button.form.elements.namedItem('description');
+    const start = field.selectionStart;
+    const end = field.selectionEnd;
+    field.focus();
+    if (field.value.length - (end - start) < field.maxLength) {
+      field.setRangeText('\n', start, end, 'end');
+    }
+  });
+}
+$('album-create').addEventListener('submit', (e) => {
+  e.preventDefault();
+  submit({ action: 'album-create', ...Object.fromEntries(new FormData(e.target)) }, (r) => { e.target.reset(); category.value = r.slug; category.dispatchEvent(new Event('change')); }).catch(() => {});
+});
+$('album-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  submit({ action: 'album-update', slug: category.value, ...Object.fromEntries(new FormData(e.target)) }).catch(() => {});
+});
+$('album-delete').addEventListener('click', () => {
+  if (confirm(`删除相册「${library.categories.find((c) => c.slug === category.value)?.label}」？只有空相册才能删除。`)) {
+    submit({ action: 'album-delete', slug: category.value }, async () => { await refresh(); category.value = library.categories[0]?.slug ?? ''; category.dispatchEvent(new Event('change')); }).catch(() => {});
+  }
+});
+
+function renderGroups() {
+  const list = $('groups');
+  list.replaceChildren();
+  groups().forEach((g, index) => {
+    const row = el('div', { class: 'album-item drag', draggable: 'true' },
+      el('div', { class: 'grow' }, el('strong', { text: g.title }), el('small', { text: `${g.photoIds.length} 张照片` })),
+      button('↑', () => moveGroup(index, -1)), button('↓', () => moveGroup(index, 1)),
+      button('编辑', () => editGroup(g)), button('删除', () => { if (confirm(`删除分组「${g.title}」？组内照片会回到「其他照片」。`)) submit({ action: 'group-delete', category: category.value, id: g.id }).catch(() => {}); }, 'danger'),
+    );
+    row.addEventListener('dragstart', (e) => e.dataTransfer.setData('text/plain', g.id));
+    row.addEventListener('dragover', (e) => e.preventDefault());
+    row.addEventListener('drop', (e) => {
+      e.preventDefault();
+      const from = groups().findIndex((x) => x.id === e.dataTransfer.getData('text/plain'));
+      if (from < 0 || from === index) return;
+      const order = groups().map((x) => x.id);
+      order.splice(index, 0, order.splice(from, 1)[0]);
+      submit({ action: 'group-reorder', category: category.value, order }).catch(() => {});
+    });
+    list.append(row);
+  });
+}
+async function moveGroup(index, delta) {
+  const order = groups().map((g) => g.id);
+  const to = index + delta;
+  if (to < 0 || to >= order.length) return;
+  order.splice(to, 0, order.splice(index, 1)[0]);
+  submit({ action: 'group-reorder', category: category.value, order }).catch(() => {});
+}
+function editGroup(g) {
+  editingGroup = g.id;
+  const form = $('group-form');
+  form.elements.title.value = g.title;
+  form.elements.description.value = g.description ?? '';
+  form.elements.reflection.value = g.reflection ?? '';
+  $('group-form-title').textContent = '编辑分组';
+  $('group-cancel').hidden = false;
+}
+$('group-cancel').addEventListener('click', () => { editingGroup = undefined; $('group-form').reset(); $('group-form-title').textContent = '新增分组'; $('group-cancel').hidden = true; });
+$('group-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  submit({ action: 'group-save', category: category.value, id: editingGroup, ...Object.fromEntries(new FormData(e.target)) }, () => $('group-cancel').click()).catch(() => {});
+});
+
+// ---------------------------------------------------------------- 文章页
+function renderPosts() {
+  const list = $('posts');
+  list.replaceChildren();
+  if (!library.posts.length) list.append(el('p', { class: 'status', text: '还没有文章。' }));
+  for (const post of library.posts) {
+    const cover = library.photos.find((p) => p.id === post.coverPhoto);
+    list.append(el('div', { class: 'album-item' },
+      cover ? el('img', { src: cover.src[400].webp, alt: '' }) : null,
+      el('div', { class: 'grow' }, el('strong', { text: post.title }), el('small', { text: `${post.published} · ${post.id}${post.draft ? ' · 草稿' : ''}${post.tags.length ? ' · ' + post.tags.join(' / ') : ''}` })),
+      button('编辑', () => openPost(post.id)), button('删除', () => { if (confirm(`删除文章「${post.title}」？会进入回收站。`)) submit({ action: 'post-delete', id: post.id }).catch(() => {}); }, 'danger'),
+    ));
+  }
+}
+$('post-new').addEventListener('click', () => openPost(null));
+let postOpenSeq = 0;
+async function openPost(id) {
+  const form = $('post-form');
+  const seq = ++postOpenSeq;
+  editingPost = id ?? '';
+  $('post-editor').hidden = false;
+  $('post-editor-title').textContent = id ? '编辑文章' : '新建文章';
+  form.elements.id.value = id ?? '';
+  form.elements.id.readOnly = Boolean(id);
+  form.elements.published.value = new Date().toISOString().slice(0, 10);
+  form.elements.title.value = '';
+  form.elements.description.value = '';
+  form.elements.tags.value = '';
+  form.elements.draft.checked = false;
+  form.elements.body.value = '';
+  options(form.elements.coverPhoto, library.photos.map((p) => [p.id, `${p.title}（${library.categories.find((c) => c.slug === p.category)?.label}）`]), '不设置封面');
+  form.elements.coverPhoto.value = '';
+  renderPreview();
+  $('post-editor').scrollIntoView({ behavior: 'smooth' });
+  if (id) {
+    try {
+      const post = await api(`/api/post?id=${encodeURIComponent(id)}`);
+      if (seq !== postOpenSeq) return; // 期间又打开了别的文章，丢弃过期结果
+      form.elements.title.value = post.meta.title ?? '';
+      form.elements.description.value = post.meta.description ?? '';
+      form.elements.published.value = post.meta.published ?? '';
+      form.elements.coverPhoto.value = post.meta.coverPhoto ?? '';
+      form.elements.tags.value = (post.meta.tags ?? []).join(', ');
+      form.elements.draft.checked = post.meta.draft === 'true';
+      form.elements.body.value = post.body;
+    } catch (error) { notice(error.message); }
+    renderPreview();
+  }
+}
+function renderPreview() {
+  const body = $('post-form').elements.body.value;
+  const html = body
+    .replace(/^### (.*)$/gm, '<h3>$1</h3>').replace(/^## (.*)$/gm, '<h2>$1</h2>').replace(/^# (.*)$/gm, '<h1>$1</h1>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/^&gt; (.*)$/gm, '<blockquote>$1</blockquote>').replace(/^- (.*)$/gm, '<li>$1</li>')
+    .replace(/^---$/gm, '<hr>')
+    .replace(/\[\[photo:([^\]]+)\]\]/g, (_, pid) => { const p = library.photos.find((x) => x.id === pid); return p ? `<figure><img src="${(p.src[800] ?? p.src[400]).webp}" alt="${p.alt}"><figcaption>${p.title}</figcaption></figure>` : `<p style="color:#b23a3a">缺失照片：${pid}</p>`; })
+    .replace(/\[\[group:([^\]]+)\/([^\]]+)\]\]/g, (_, slug, gid) => { const g = (library.groups[slug] ?? []).find((x) => x.id === gid); if (!g) return `<p style="color:#b23a3a">缺失分组：${slug}/${gid}</p>`; return g.photoIds.map((pid) => library.photos.find((p) => p.id === pid)).filter(Boolean).map((p) => `<figure><img src="${(p.src[800] ?? p.src[400]).webp}" alt="${p.alt}"><figcaption>${p.title}</figcaption></figure>`).join(''); })
+    .replace(/\n\n+/g, '</p><p>').replace(/\n/g, '<br>');
+  $('post-preview').innerHTML = `<p>${html}</p>`;
+}
+$('post-form').elements.body.addEventListener('input', renderPreview);
+document.querySelectorAll('.toolbar [data-insert]').forEach((b) => b.addEventListener('click', () => {
+  const ta = $('post-form').elements.body;
+  const { selectionStart: s, selectionEnd: e, value } = ta;
+  const marker = b.dataset.insert;
+  if (b.hasAttribute('data-wrap')) ta.setRangeText(`${marker}${value.slice(s, e) || '文字'}${marker}`, s, e, 'end');
+  else ta.setRangeText(marker + value.slice(s, e), s, e, 'end');
+  ta.focus(); renderPreview();
+}));
+$('insert-photo').addEventListener('click', () => {
+  const items = library.photos.map((p) => el('button', { type: 'button', class: 'card', onclick: () => { insertAtCursor(`[[photo:${p.id}]]`); $('pick-dialog').close(); } }, el('img', { src: p.src[400].webp, alt: p.alt }), el('strong', { text: p.title })));
+  openPicker('插入照片', items, null);
+});
+$('insert-group').addEventListener('click', () => {
+  const items = Object.entries(library.groups).flatMap(([slug, list]) => list.map((g) => button(`${library.categories.find((c) => c.slug === slug)?.label} / ${g.title}（${g.photoIds.length}）`, () => { insertAtCursor(`[[group:${slug}/${g.id}]]`); $('pick-dialog').close(); })));
+  openPicker('插入分组', items, null);
+});
+function insertAtCursor(text) {
+  const ta = $('post-form').elements.body;
+  ta.setRangeText(`\n\n${text}\n\n`, ta.selectionStart, ta.selectionEnd, 'end');
+  ta.focus(); renderPreview();
+}
+$('post-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  try {
+    await submit({ action: 'post-save', ...data, draft: data.draft === 'on' }, (r) => { if (!editingPost) { editingPost = r.id; e.target.elements.id.value = r.id; e.target.elements.id.readOnly = true; } });
+    $('post-status').textContent = '已保存。草稿不会出现在公开站点。';
+  } catch (error) { $('post-status').textContent = error.message; }
+});
+$('post-duplicate').addEventListener('click', () => {
+  const form = $('post-form');
+  editingPost = '';
+  form.elements.id.value = ''; form.elements.id.readOnly = false;
+  form.elements.title.value += '（副本）';
+  form.elements.draft.checked = true;
+  $('post-editor-title').textContent = '新建文章';
+  notice('已复制内容为新文章，保存后生成新文件。');
+});
+$('post-delete').addEventListener('click', () => {
+  if (editingPost && confirm('删除当前文章？会进入回收站。')) submit({ action: 'post-delete', id: editingPost }, () => { $('post-editor').hidden = true; }).catch(() => {});
+});
+
+// ---------------------------------------------------------------- 回收站
+async function renderTrash() {
+  const res = await fetch('/api/trash');
+  const { items } = await res.json();
+  const list = $('trash-list');
+  list.replaceChildren();
+  if (!items.length) list.append(el('p', { class: 'status', text: '回收站是空的。' }));
+  for (const item of items) {
+    list.append(el('div', { class: 'album-item' },
+      el('div', { class: 'grow' }, el('strong', { text: item.title }), el('small', { text: `${item.type === 'photo' ? '照片' : '文章'} · ${item.id ?? ''} · ${(item.removedAt ?? '').slice(0, 16).replace('T', ' ')}` })),
+      button('恢复', () => submit({ action: 'trash-restore', key: item.key }, () => notice('已恢复。')).catch((e) => notice(e.message))),
+      button('彻底删除', () => { if (confirm(`彻底删除「${item.title}」？不可恢复。`)) submit({ action: 'trash-purge', key: item.key }).catch(() => {}); }, 'danger'),
+    ));
+  }
+}
+
+// ---------------------------------------------------------------- 发布
+$('run-check').addEventListener('click', async () => {
+  $('check-summary').textContent = '正在检查…';
+  $('check-output').textContent = '';
+  try {
+    const res = await fetch('/api/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    const data = await res.json();
+    $('check-summary').textContent = data.ok ? '✓ 检查通过' : '✗ 检查发现问题';
+    $('check-output').textContent = data.output;
+  } catch (error) { $('check-summary').textContent = error.message; }
+});
+
+async function loadGit() {
+  const response = await fetch('/api/git');
+  const info = await response.json();
+  const control = $('git-push');
+  if (!response.ok || !info.ok) { $('git-summary').textContent = info.error || info.reason || '无法读取仓库状态。'; control.disabled = true; return; }
+  const state = [];
+  if (info.changeCount) state.push(`${info.changeCount} 个文件待提交`);
+  if (info.ahead) state.push(`${info.ahead} 个提交待推送`);
+  if (info.behind) state.push(`落后远端 ${info.behind} 个提交`);
+  $('git-summary').textContent = `分支 ${info.branch} · ${state.length ? state.join('，') : '已与 GitHub 同步'}${info.lastCommit ? ' · 最近提交 ' + info.lastCommit : ''}`;
+  if (!$('git-message').value && info.changeCount) $('git-message').placeholder = `更新相册内容（${info.changeCount} 个文件）`;
+  control.disabled = Boolean(info.pushing) || (!info.changeCount && !info.ahead) || info.behind > 0;
+}
+$('git-push').addEventListener('click', async () => {
+  const control = $('git-push');
+  control.disabled = true;
+  $('git-status').textContent = '正在提交并推送…';
+  try {
+    const data = await api('/api/git', { message: $('git-message').value });
+    $('git-status').textContent = data.noop ? '没有需要推送的改动。' : `已推送到 ${data.branch}${data.commit ? '（' + data.commit + '）' : ''}，Cloudflare 会在 1–2 分钟后重新构建。`;
+    $('git-message').value = '';
+  } catch (error) { $('git-status').textContent = error.message; }
+  finally { await loadGit().catch(() => {}); }
+});
+
+async function loadPublish() {
+  const response = await fetch('/api/publish');
+  const { target, publishing } = await response.json();
+  $('publish-target').textContent = target ? `${target.project} · ${target.branch} · ${target.site}` : '未配置 Pages 项目（当前通过 GitHub 自动部署即可发布）。';
+  if (!target) return;
+  if (publishing) { $('publish-status').textContent = '已有发布任务正在执行。'; setTimeout(loadPublish, 3000); return; }
+  $('publish').disabled = false;
+  $('publish').onclick = async () => {
+    if (!confirm(`把当前已保存的整个站点发布到 ${target.site}？`)) return;
+    $('publish').disabled = true;
+    $('publish-status').textContent = '正在验收、构建并上传，可能需要几分钟…';
+    try {
+      const result = await api('/api/publish', { confirm: target.project });
+      $('publish-status').textContent = 'Cloudflare Pages 已接收部署。';
+      $('published-link').href = result.deployment || result.site;
+      $('published-link').hidden = false;
+    } catch (error) { $('publish-status').textContent = error.message; }
+    finally { $('publish').disabled = false; }
+  };
+}
+
+// ---------------------------------------------------------------- 初始化
+function renderAll() {
+  const current = category.value;
+  category.replaceChildren(...library.categories.map((c) => new Option(c.label, c.slug)));
+  if (library.categories.some((c) => c.slug === current)) category.value = current;
+  const groupItems = groups().map((g) => [g.id, g.title]);
+  options($('upload-group'), groupItems, '其他照片');
+  options($('filter-group'), [['__none', '未分组'], ...groupItems], '全部分组');
+  renderPhotos();
+  renderQueue();
+  if (!$('tab-albums').hidden) renderAlbums();
+  if (!$('tab-posts').hidden) renderPosts();
+  loadGit().catch(() => {});
+}
+category.addEventListener('change', () => { selected.clear(); page = 0; renderAll(); if (!$('tab-albums').hidden) renderAlbums(); });
+
+try {
+  await refresh();
+  if (library.categories.some((c) => c.slug === 'disney')) category.value = 'disney';
+  renderAll();
+  loadPublish().catch(() => {});
+} catch (error) { notice(error.message); }
+
+// ---------------------------------------------------------------- 分段控件滑块（纯视觉）
+// CSP 禁止内联脚本，故放在外部模块中；只读取 DOM 状态定位白色选中块，不影响业务逻辑。
+(() => {
+  const track = document.getElementById('tabs');
+  const thumb = track?.querySelector('.seg__thumb');
+  if (!track || !thumb) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) thumb.style.transition = 'none';
+  const place = () => {
+    const active = track.querySelector('button[aria-selected="true"]');
+    if (!active) return;
+    const r = active.getBoundingClientRect();
+    const t = track.getBoundingClientRect();
+    if (!r.width) return;
+    thumb.style.width = `${r.width}px`;
+    thumb.style.transform = `translateX(${r.left - t.left - 3}px)`;
+  };
+  new MutationObserver(place).observe(track, {
+    subtree: true, attributes: true, attributeFilter: ['aria-selected'],
+  });
+  addEventListener('resize', place);
+  place();
+})();

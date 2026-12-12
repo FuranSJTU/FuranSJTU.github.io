@@ -1,0 +1,79 @@
+---
+import { withBase } from '@/data/urls';
+import Base from '@/layouts/Base.astro';
+import { site } from '@/data/site';
+---
+
+<Base title="关于我" current="/about"> 
+  <div class="container">
+    <article class="about page-head">
+      <header class="about__heading">
+        <img
+          class="about__avatar"
+          src={withBase('/avatar.jpg')}
+          alt="光隙照片集头像"
+          width="96"
+          height="96"
+        />
+        <h1 class="page-title">关于我</h1>
+      </header>
+      <p>你好，我是 Furan，现在在上海交通大学读研，学的是控制，平时做一些和人工智能、电池材料有关的研究。</p>
+      <p>闲下来，我喜欢徒步、骑车，也喜欢带着相机到处走走。有时骑车没什么目的地，就找一家一尺花园坐一坐。有时走到山上，山下还是晴天，云已经从身边飘过去了。</p>
+      <p>「光隙照片集」是我放照片和随笔的地方。更新没有固定时间，遇到想记下来的事，就往这里放一点。过些日子再翻回来，一张照片有时就能让我想起那天的风、走过的路，还有当时在想什么。</p>
+      <p class="about__contact">
+        想交流或合作，欢迎写信到
+        <a href={`mailto:${site.email}`}>{site.email}</a>。
+      </p>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .about {
+    max-width: var(--blog-reading-max);
+    margin-inline: auto;
+    display: grid;
+    gap: var(--space-4);
+    line-height: var(--leading-reading);
+  }
+
+  .about__heading {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+    margin-block-end: var(--space-2);
+    padding-block-end: var(--space-5);
+    border-block-end: var(--stroke) solid var(--color-border);
+  }
+
+  .about__avatar {
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    box-shadow: var(--shadow-md);
+  }
+
+  .about > p:not(.about__contact) {
+    font-family: var(--font-editorial);
+    font-size: var(--text-md);
+    color: var(--color-text);
+    max-width: var(--measure-about);
+  }
+
+  .about__contact {
+    padding-block-start: var(--space-4);
+    border-block-start: var(--stroke) solid var(--color-border);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 768px) {
+    .about__heading {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-5);
+    }
+  }
+</style>

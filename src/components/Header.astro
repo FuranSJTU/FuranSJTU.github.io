@@ -1,0 +1,149 @@
+---
+import { withBase } from '@/data/urls';
+import { site } from '@/data/site';
+
+// 通过 prop 高亮当前导航项
+const { current = '/' } = Astro.props;
+---
+
+<header class="site-header" data-site-header>
+  <div class="container site-header__inner">
+    <a class="site-header__brand" href={withBase('/')}>{site.name}</a>
+    <nav class="site-header__nav" aria-label="主导航">
+      {
+        site.nav.map((item) => (
+          <a
+            href={withBase(item.href)}
+            aria-current={item.href === current ? 'page' : undefined}
+            class:list={[
+              'site-header__link',
+              { 'site-header__link--active': item.href === current },
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  let queued = false;
+  function reflectScroll() {
+    header?.toggleAttribute('data-scrolled', window.scrollY > 8);
+    queued = false;
+  }
+  reflectScroll();
+  window.addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(reflectScroll);
+  }, { passive: true });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    isolation: isolate;
+    background: var(--color-bg);
+  }
+
+  .site-header[data-scrolled] {
+    background: color-mix(in srgb, var(--color-bg) 88%, var(--color-clear));
+    backdrop-filter: blur(var(--header-blur));
+  }
+
+  .site-header::after {
+    position: absolute;
+    inset: auto 0 0;
+    border-block-end: var(--stroke) solid var(--color-border);
+    content: '';
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+
+  .site-header[data-scrolled]::after { opacity: 1; }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-height: var(--header-height);
+  }
+
+  .site-header__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font: var(--font-weight-semibold) var(--text-md)/var(--leading-tight) var(--font-editorial);
+    letter-spacing: var(--tracking-editorial);
+    color: var(--color-text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .site-header__brand::before {
+    content: '';
+    inline-size: var(--brand-mark);
+    block-size: var(--brand-mark);
+    border-radius: var(--radius-full);
+    background: var(--color-text);
+    transition: transform var(--dur-hover) var(--ease-out);
+  }
+
+  .site-header__brand:is(:hover, :focus-visible)::before { transform: scale(1.25); }
+
+  .site-header__nav { display: flex; gap: var(--space-1); }
+
+  .site-header__link {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    min-block-size: var(--tap-size);
+    padding-inline: var(--space-2);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--tracking-caption);
+    white-space: nowrap;
+    transition: color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+  }
+
+  /* 悬停/当前页：下划线从中间展开 */
+  .site-header__link::after {
+    content: '';
+    position: absolute;
+    inset: auto var(--space-2) var(--space-2);
+    block-size: var(--stroke-accent);
+    border-radius: var(--radius-full);
+    background: var(--color-text);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--dur-hover) var(--ease-out);
+  }
+
+  .site-header__link:hover { color: var(--color-text); }
+  .site-header__link:active { transform: scale(var(--scale-press)); }
+  .site-header__link:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+
+  .site-header__link--active { color: var(--color-text); }
+  .site-header__link--active::after { transform: scaleX(1); }
+
+  @media (min-width: 768px) {
+    .site-header__inner { gap: var(--space-4); }
+    .site-header__nav { gap: var(--space-3); }
+    .site-header__link { padding-inline: var(--space-2); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header__brand::before { transition: none; }
+    .site-header__link::after { transition: none; }
+  }
+</style>

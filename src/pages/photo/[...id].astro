@@ -1,0 +1,151 @@
+---
+/**
+ * 照片深链页（M5 / T5.2 + T5.4）
+ * 路由 /photo/<category>/<slug> 重定向到首页照片 hash（#photoId）。
+ * 价值：
+ *   - 可分享/可索引的「单张照片」URL（搜索引擎与社交卡片都认这个路径，
+ *     不依赖客户端 hash）
+ *   - 每张照片独立的 title / description / og:url（带 hash）/ twitter 卡片
+ *   - ImageGallery 结构化数据（T5.4 可选）
+ * 浏览器访问会跳转回首页并自动打开灯箱（由 M3 的 hash 深链逻辑完成）。
+ */
+import { withBase } from '@/data/urls';
+import Base from '@/layouts/Base.astro';
+import photosData from '@/data/photos.json';
+import { getPublishedPosts, postsForPhoto, blogHref } from '@/data/blog';
+import { site } from '@/data/site';
+
+export function getStaticPaths() {
+  return photosData.photos.map((p) => ({
+    params: { id: p.id }, // 如 "travel/20261126-01" → /photo/travel/20261126-01
+  }));
+}
+
+const { id } = Astro.params;
+const photo = photosData.photos.find((p) => p.id === id);
+const catLabel =
+  photosData.categories.find((c) => c.slug === photo?.category)?.label ??
+  photo?.category ??
+  '';
+const title = photo?.title ?? '照片';
+const namesakes = photosData.photos.filter((item) => item.title === title);
+const sharesPageTitle = title === site.name || title === '关于我'
+  || photosData.categories.some((category) => category.label === title);
+const photoTitle = photo && (namesakes.length > 1 || sharesPageTitle)
+  ? `${title}（照片${namesakes.length > 1 ? ` ${namesakes.indexOf(photo) + 1}` : ''}）`
+  : title;
+const sources = photo ? postsForPhoto(photo.id, await getPublishedPosts()) : [];
+
+// 重定向脚本：跳到首页对应照片 hash，自动打开灯箱
+const redirectTarget = withBase(`/#${id}`);
+
+const ogUrl = new URL(redirectTarget, Astro.site).href;
+
+// ImageGallery 结构化数据（T5.4）
+const ld = photo
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'ImageGallery',
+      name: `${photoTitle} · ${site.name}`,
+      url: ogUrl,
+      image: photo.src[1600]?.webp
+        ? new URL(withBase(photo.src[1600].webp), Astro.site).href
+        : undefined,
+      description: photo.description || photo.alt,
+      dateCreated: photo.takenAt,
+      contentLocation: catLabel ? { '@type': 'Place', name: catLabel } : undefined,
+    }
+  : null;
+---
+
+<Base
+  title={photoTitle}
+  description={photo ? `${photo.title}（${catLabel}）· ${site.description}` : site.description}
+  current="/"
+  noindex={false}
+  canonical={ogUrl}
+>
+  <div class="container photo-link">
+    {photo ? (
+      <>
+        <p class="photo-link__meta">{catLabel} · {photo.takenAt}</p>
+        <h1 class="page-title">{photo.title}</h1>
+        {photo.description && <p class="page-intro">{photo.description}</p>}
+        {sources.length > 0 && (
+          <p class="photo-link__sources">
+            出自文章：
+            {sources.map((post, index) => (
+              <>
+                {index > 0 && '、'}
+                <a href={blogHref(post.id)}>{post.data.title}</a>
+              </>
+            ))}
+          </p>
+        )}
+        <a class="photo-link__cta" href={redirectTarget}>在照片墙中查看 →</a>
+        <noscript>
+          <p class="photo-link__noscript">
+            请启用 JavaScript，或
+            <a href={withBase('/')}>直接浏览照片墙</a>。
+          </p>
+        </noscript>
+      </>
+    ) : (
+      <p class="page-intro">照片不存在。</p>
+    )}
+  </div>
+
+  {ld && (
+    <script type="application/ld+json" set:html={JSON.stringify(ld)}></script>
+  )}
+
+  <script define:vars={{ redirectTarget: photo ? redirectTarget : null }}>
+    // 服务端已生成该页；浏览器加载后跳转到首页对应照片（自动打开灯箱）
+    if (redirectTarget) location.replace(redirectTarget);
+  </script>
+</Base>
+
+<style>
+  .photo-link {
+    padding-block: var(--space-hero);
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+
+  .photo-link__meta {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-meta);
+  }
+
+  .photo-link__sources {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .photo-link__sources a {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .photo-link__sources a:hover {
+    text-decoration: underline;
+  }
+
+  .photo-link__cta {
+    margin-top: var(--space-4);
+    color: var(--color-accent);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+  }
+
+  .photo-link__cta:hover {
+    text-decoration: underline;
+  }
+
+  .photo-link__noscript {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+</style>

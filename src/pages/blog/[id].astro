@@ -1,0 +1,152 @@
+---
+import { withBase } from '@/data/urls';
+import type { CollectionEntry } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import BlogCover from '@/components/BlogCover.astro';
+import BlogCard from '@/components/BlogCard.astro';
+import { blogCover, blogDate, blogHref, getPublishedPosts, relatedPosts, tableOfContents, tagHref } from '@/data/blog';
+import { renderMarkdown } from '@/data/markdown';
+import photosData from '@/data/photos.json';
+import '@/styles/article.css';
+
+export async function getStaticPaths() {
+  return (await getPublishedPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+interface Props { post: CollectionEntry<'blog'>; }
+
+const { post } = Astro.props;
+const { title, description, published, coverPhoto, tags = [] } = post.data;
+const cover = blogCover(coverPhoto);
+const ogImagePath = cover ? (cover.src[1600] ?? cover.src[800] ?? cover.src[400]).webp : undefined;
+const posts = await getPublishedPosts();
+const toc = tableOfContents(post.body);
+const related = relatedPosts(post, posts);
+const referenced = [...new Set([coverPhoto, ...[...(post.body ?? '').matchAll(/\[\[photo:([^\]]+)\]\]/g)].map((m) => m[1])].filter((id): id is string => Boolean(id)))]
+  .map((id) => photosData.photos.find((p) => p.id === id)).filter((p): p is NonNullable<typeof p> => Boolean(p));
+const index = posts.findIndex((p) => p.id === post.id);
+const newer = posts[index - 1];
+const older = posts[index + 1];
+const readingMinutes = Math.max(1, Math.round((post.body ?? '').replace(/\[\[[^\]]+\]\]/g, '').length / 400));
+const bodyHtml = renderMarkdown(post.body ?? '');
+---
+
+<Base
+  title={title}
+  description={description}
+  current="/blog/"
+  canonical={new URL(blogHref(post.id), Astro.site).href}
+  ogType="article"
+  ogImagePath={ogImagePath}
+>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  <article class="container blog-post">
+    <header class="blog-post__intro">
+      <a class="blog-post__back motion-link" href={withBase('/blog/')}>← 博客</a>
+      <h1>{title}</h1>
+      <p>{description}</p>
+      <p class="blog-post__meta">
+        <time datetime={published}>{blogDate(published)}</time>
+        <span aria-hidden="true">·</span>
+        <span>约 {readingMinutes} 分钟</span>
+      </p>
+      {tags.length > 0 && (
+        <ul class="blog-post__tags" role="list" aria-label="标签">
+          {tags.map((tag) => <li><a href={tagHref(tag)}>#{tag}</a></li>)}        </ul>
+      )}
+    </header>
+    {cover && (
+      <figure class="blog-post__cover">
+        <BlogCover photo={cover} eager sizes="(min-width: 768px) 672px, 100vw" />
+        <figcaption><a href={withBase(`/photo/${cover.id}/`)}>{cover.title}</a></figcaption>
+      </figure>
+    )}
+    {toc.length >= 2 && (
+      <nav class="blog-post__toc" aria-labelledby="toc-title">
+        <p id="toc-title">目录</p>
+        <ol>
+          {toc.map(({ text, id }) => <li><a href={`#${id}`}>{text}</a></li>)}
+        </ol>
+      </nav>
+    )}
+    <div class="blog-post__prose">
+      <Fragment set:html={bodyHtml} />
+    </div>
+    {referenced.length > 0 && (
+      <aside class="blog-post__photos" aria-labelledby="ref-title">
+        <p id="ref-title">本文照片</p>
+        <ul role="list">
+          {referenced.map((photo) => (
+            <li><a href={withBase(`/photo/${photo.id}/`)} title={photo.title}><img src={withBase(photo.src[400].webp)} alt={photo.alt} loading="lazy" width={photo.width} height={photo.height} /></a></li>
+          ))}
+        </ul>
+      </aside>
+    )}
+    {(newer || older) && (
+      <nav class="blog-post__pager" aria-label="文章导航">
+        {older ? <a class="blog-post__pager-link" href={blogHref(older.id)}><small>上一篇</small><span>{older.data.title}</span></a> : <span />}
+        {newer ? <a class="blog-post__pager-link blog-post__pager-link--next" href={blogHref(newer.id)}><small>下一篇</small><span>{newer.data.title}</span></a> : <span />}
+      </nav>
+    )}
+  </article>
+  {related.length > 0 && (
+    <section class="container blog-post__related" aria-labelledby="related-title">
+      <h2 id="related-title">相关文章</h2>
+      <div class="blog-post__related-grid">
+        {related.map((p) => <BlogCard post={p} />)}
+      </div>
+    </section>
+  )}
+</Base>
+
+<script>
+  const post = document.querySelector('.blog-post');
+  const bar = document.querySelector<HTMLElement>('.reading-progress span');
+  let frame = 0;
+  function paintProgress() {
+    frame = 0;
+    if (!post || !bar) return;
+    const rect = post.getBoundingClientRect();
+    const distance = Math.max(1, rect.height - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, -rect.top / distance));
+    bar.style.transform = `scaleX(${progress})`;
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(paintProgress);
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  schedule();
+</script>
+
+<style>
+  .blog-post__meta, .blog-post__tags { color: var(--color-text-muted); font-size: var(--text-sm); display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin: 0; padding: 0; list-style: none; }
+  .blog-post__tags a { display: inline-block; padding: 0.1rem 0.55rem; border-radius: var(--radius-full); background: var(--color-surface-muted); color: var(--color-text); text-decoration: none; }
+  .blog-post__tags a:hover { background: var(--color-border); }
+  .blog-post__toc { margin-block: var(--space-5); padding: var(--space-4) var(--space-5); border: var(--stroke) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+  .blog-post__toc p { margin: 0 0 var(--space-2); font-size: var(--text-xs); letter-spacing: var(--tracking-meta); color: var(--color-text-muted); }
+  .blog-post__toc ol { margin: 0; padding-inline-start: 1.2em; display: grid; gap: var(--space-1); }
+  .blog-post__toc a { color: var(--color-text); text-decoration: none; font-size: var(--text-sm); }
+  .blog-post__toc a:hover { color: var(--color-accent); }
+  .blog-post__photos { margin-block-start: var(--space-6); padding-top: var(--space-5); border-top: var(--stroke) solid var(--color-border); }
+  .blog-post__photos p { margin: 0 0 var(--space-3); font-size: var(--text-xs); letter-spacing: var(--tracking-meta); color: var(--color-text-muted); }
+  .blog-post__photos ul { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
+  .blog-post__photos img { width: 72px; height: 72px; object-fit: cover; border-radius: var(--radius-photo); display: block; }
+  .blog-post__pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-block-start: var(--space-7); padding-top: var(--space-5); border-top: var(--stroke) solid var(--color-border); }
+  .blog-post__pager-link { display: grid; gap: var(--space-1); color: var(--color-text); text-decoration: none; padding: var(--space-3); border-radius: var(--radius-md); }
+  .blog-post__pager-link:hover { background: var(--color-surface); color: var(--color-accent); }
+  .blog-post__pager-link small { color: var(--color-text-muted); font-size: var(--text-xs); letter-spacing: var(--tracking-meta); }
+  .blog-post__pager-link--next { text-align: end; }
+  .blog-post__related { padding-block-end: var(--space-7); }
+  .blog-post__related h2 { font-family: var(--font-editorial); font-size: var(--text-section); margin: 0 0 var(--space-4); }
+  .blog-post__related-grid { display: grid; gap: var(--space-4); }
+  @media (min-width: 768px) { .blog-post__related-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .blog-post__pager { grid-template-columns: 1fr; } .blog-post__pager-link--next { text-align: start; } }
+  :global(.post-photo) { margin: var(--space-5) 0; }
+  :global(.post-photo picture) { display: block; border-radius: var(--radius-photo); overflow: hidden; background: var(--color-surface-muted); }
+  :global(.post-photo img) { display: block; width: 100%; height: auto; }
+  :global(.post-photo figcaption) { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); font-size: var(--text-sm); color: var(--color-text-muted); }
+  :global(.post-photo figcaption a) { color: var(--color-text); text-decoration: none; }
+  :global(.post-photo figcaption a:hover) { color: var(--color-accent); }
+  :global(.post-missing) { color: var(--color-danger); font-size: var(--text-sm); border: var(--stroke) dashed currentColor; padding: var(--space-3); border-radius: var(--radius-md); }
+</style>

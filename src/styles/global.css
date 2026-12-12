@@ -1,0 +1,227 @@
+/* 基础样式：重置 + 布局原语。只允许引用 tokens.css 中的变量。 */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light dark;
+  scrollbar-color: var(--color-border) var(--color-bg);
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+  scroll-padding-block-start: calc(var(--header-height) + var(--space-3));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: var(--leading-tight);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--color-link);
+  text-underline-offset: var(--underline-offset);
+}
+
+a:hover {
+  text-decoration-thickness: var(--stroke-accent);
+}
+
+/* 清晰可见的焦点样式（A3） */
+:focus-visible {
+  outline: var(--stroke-focus) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--radius-sm);
+}
+
+/* 屏幕阅读器专用 */
+.visually-hidden {
+  position: absolute !important;
+  width: var(--stroke);
+  height: var(--stroke);
+  padding: 0;
+  margin: calc(-1 * var(--stroke));
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* “跳到主内容”链接：平时隐藏，键盘聚焦时出现 */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: var(--stroke) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* 页面骨架：页脚贴底 */
+.site-main {
+  flex: 1;
+  width: 100%;
+}
+
+/* 内容容器 */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-inline);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--space-5);
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    padding-inline: var(--space-6);
+  }
+}
+
+/* 区块纵向节奏 */
+.section {
+  padding-block: var(--space-7);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: var(--space-8);
+  }
+}
+
+.section-title {
+  font: var(--font-weight-semibold) var(--text-section)/var(--leading-editorial) var(--font-editorial);
+  margin-bottom: var(--space-5);
+}
+
+/* 页首标题块 */
+.page-head {
+  padding-block: var(--space-hero) var(--space-5);
+}
+
+.page-title {
+  font-family: var(--font-editorial);
+  font-size: var(--text-display);
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--leading-editorial);
+}
+
+.page-intro {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  max-width: var(--measure-empty);
+  white-space: pre-line;
+}
+
+::selection {
+  color: var(--color-text);
+  background: var(--color-tint);
+}
+
+@keyframes editorial-enter {
+  from { opacity: 0; transform: translateY(var(--motion-enter)); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) {
+    animation: var(--dur-ui) var(--ease-out) both editorial-fade-out;
+  }
+  ::view-transition-new(root) {
+    animation: var(--dur-page) var(--ease-out) both editorial-fade-in;
+  }
+}
+
+@keyframes editorial-fade-in { from { opacity: 0; } }
+@keyframes editorial-fade-out { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(category-current) {
+    animation-duration: var(--duration-base);
+    animation-timing-function: var(--ease-in-out);
+  }
+}
+
+.motion-link {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.motion-link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  pointer-events: none;
+  border-block-end: var(--stroke) solid currentColor;
+  opacity: 0.55;
+  transform: scaleX(0.55);
+  transform-origin: left;
+  transition: transform var(--duration-fast) var(--ease-out), opacity var(--duration-fast) var(--ease-out);
+}
+
+.motion-link:is(:hover, :focus-visible)::after { opacity: 1; transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-link::after { transform: none; }
+}

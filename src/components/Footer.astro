@@ -1,0 +1,83 @@
+---
+import { withBase } from '@/data/urls';
+import { site } from '@/data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brandline">
+      <a class="site-footer__brand" href={withBase('/')}>{site.name}</a>
+      <p class="site-footer__note">{site.description}</p>
+    </div>
+    <div class="site-footer__links">
+      <a class="site-footer__link motion-link" href={`mailto:${site.email}`}>{site.email}</a>
+      <a class="site-footer__link motion-link" href={withBase('/rss.xml')}>RSS 订阅</a>
+      <small class="site-footer__copy">© {year}</small>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-8);
+    border-top: var(--stroke) solid var(--color-border);
+    padding-block: var(--space-6) var(--space-6);
+  }
+
+  .site-footer__inner {
+    display: grid;
+    gap: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .site-footer__brandline {
+    display: grid;
+    gap: var(--space-1);
+    justify-items: start;
+  }
+
+  .site-footer__brand {
+    color: var(--color-text);
+    font: var(--font-weight-semibold) var(--text-md)/var(--leading-tight) var(--font-editorial);
+    letter-spacing: var(--tracking-editorial);
+    text-decoration: none;
+  }
+
+  .site-footer__note {
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-caption);
+  }
+
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-4);
+    overflow-wrap: anywhere;
+  }
+
+  .site-footer__link {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .site-footer__link:is(:hover, :focus-visible) { color: var(--color-text); }
+
+  .site-footer__copy {
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-caption);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 768px) {
+    .site-footer__inner {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: var(--space-4);
+    }
+
+    .site-footer__links { justify-content: flex-end; }
+  }
+</style>

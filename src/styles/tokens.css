@@ -1,0 +1,236 @@
+/* ============================================================
+   Design tokens — 全站颜色 / 字号 / 间距 / 圆角 / 断点 唯一来源
+   任何组件不得使用字面量颜色、间距、字号，一律引用这里的变量。
+   浅色为默认，深色模式通过 prefers-color-scheme 切换。
+   ============================================================ */
+
+:root {
+  /* 颜色 — 浅色模式（默认）：Apple 中性灰舞台，色彩只来自照片 */
+  --color-bg: #f5f5f7;
+  --color-surface: #ffffff;
+  --color-text: #1d1d1f;
+  /* 次要文字：对 #f5f5f7 约 4.8:1，满足小字 AA；#86868b 仅用于大字号/装饰 */
+  --color-text-muted: #66666b;
+  --color-text-faint: #86868b;
+  --color-accent: #0066cc;
+  --color-accent-contrast: #ffffff;
+  /* 正文内链接：白底/灰底均 ≥4.5:1 */
+  --color-link: #0066cc;
+  --color-border: #d2d2d7;
+  --color-success: #34c759;
+  --color-danger: #ff3b30;
+
+  /* 焦点环 */
+  --color-focus: #0066cc;
+
+  /* 字号阶梯 */
+  --text-xs: 0.75rem; /* 12px 辅助说明 */
+  --text-sm: 0.875rem; /* 14px 次要正文 */
+  --text-base: 1rem; /* 16px 正文 */
+  --text-md: 1.125rem; /* 18px 卡片标题 */
+  --text-lg: 1.375rem; /* 22px 区块标题 */
+  --text-xl: 1.75rem; /* 28px 页首标题 */
+  --text-2xl: 2.25rem; /* 36px 大标题 */
+
+  /* 字重 */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* 行高 */
+  --leading-tight: 1.25;
+  --leading-normal: 1.6;
+  --leading-reading: 1.9;
+
+  /* 间距（4px 基数） */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* 圆角 */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* 布局 */
+  --container-max: 1400px;
+  --blog-max: 1200px;
+  --album-max: 1200px;
+  --blog-reading-max: 42rem;
+  /* 文字行宽（measure）：按各自字号换算的字符数 */
+  --measure-hero: 30ch;
+  --measure-intro: 46ch;
+  --measure-about: 42ch;
+  --measure-empty: 60ch;
+  /* 长文节奏：以 em 计，随字号缩放 */
+  --prose-gap: 1.15em;
+  --prose-heading-gap: 1.9em;
+  --prose-heading-after: 0.55em;
+  --prose-list-indent: 1.3em;
+  --prose-list-gap: 0.4em;
+  --prose-code-pad-block: 0.1em;
+  --prose-code-pad-inline: 0.35em;
+  --prose-code-scale: 0.9em;
+  --space-inline: 1rem; /* 容器左右留白，按断点覆盖 */
+  --grid-gap: 0.75rem; /* 照片网格间距，按断点覆盖 */
+  --header-height: 4rem;
+
+  /* 字体栈（系统字体，零网络请求） */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC',
+    'Helvetica Neue', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  /* 标题：同族无衬线（原衬线栈保留为注释，回滚即恢复）
+     旧值：'Songti SC', 'Noto Serif CJK SC', 'Noto Serif SC', Georgia, serif */
+  --font-editorial: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC',
+    'Helvetica Neue', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --color-surface-muted: #e8e8ed;
+  --color-tint: #f5f5f7;
+  --color-darkroom: #000000;
+  --color-overlay: rgb(0 0 0 / 82%);
+  --color-clear: transparent;
+  --shadow-lg: 0 22px 72px rgb(0 0 0 / 18%);
+  --text-hero: clamp(2.65rem, 7vw, 6rem);
+  --text-section: clamp(1.45rem, 3vw, 2.15rem);
+  --text-display: clamp(2rem, 5.2vw, 4rem);
+  --tracking-heading: -0.035em;
+  --tracking-editorial: -0.018em;
+  --tracking-meta: 0.07em;
+  --leading-editorial: 1.34;
+  --space-9: 5.5rem;
+  --space-hero: clamp(2.75rem, 7vw, 6.5rem);
+  --stroke: 1px;
+  --stroke-accent: 2px;
+  --stroke-focus: 3px;
+  --focus-offset: 3px;
+  --underline-offset: 0.23em;
+  --tap-size: 2.75rem;
+  --avatar-size: 6rem;
+  --brand-mark: 0.64rem;
+  --fade-edge: 1.6rem;
+  --header-blur: 12px;
+  --lightbox-max: 76rem;
+  --lightbox-min-width: 20rem;
+  --lightbox-media-height: min(66dvh, 52rem);
+  --lightbox-ratio-default: 1.5;
+  --caption-width: 62ch;
+
+  /* 灯箱：Apple 官网 Photo Spotlight 组图面板（固定深色，不随浅/深模式变化） */
+  --lb-overlay: rgb(0 0 0 / 72%);
+  --lb-overlay-blur: 24px;
+  --lb-panel: #000000;
+  --lb-panel-radius: 28px;
+  --lb-panel-pad: 56px;
+  --lb-column: 320px;
+  --lb-photo-radius: 32px;
+  --lb-ink: #f5f5f7;
+  --lb-muted: #86868b;
+  --lb-soft: #a1a1a6;
+  --lb-dim: #48484a;
+  --lb-btn: #1d1d1f;
+  --lb-btn-hover: #2c2c2e;
+  --lb-bar-gap: 32px;
+  --radius-photo: 0.75rem;
+  --radius-card: 1.125rem;
+
+  /* 动效：时长 */
+  --duration-fast: 150ms;
+  --duration-base: 280ms;
+  --duration-slow: 420ms;
+  --duration-stagger: 40ms;
+  --duration-controls: 2400ms;
+  --dur-press: 120ms;
+  --dur-hover: 180ms;
+  --dur-ui: 220ms;
+  --dur-modal: 280ms;
+  --dur-page: 320ms;
+
+  /* 动效：曲线（进入/退出用 ease-out；屏内移动用 ease-in-out；UI 永不 ease-in 起步） */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: linear(0, 0.398 8.7%, 0.75 17.4%, 0.98 26.1%, 1.08 34.8%, 1.1 43.5%,
+      1.05 60.9%, 1.01 78.3%, 1);
+  --motion-enter: 12px;
+  --motion-lift: -3px;
+  --motion-slide: 16px;
+  --scale-photo-hover: 1.035;
+  --scale-press: 0.985;
+  --indicator-width: 1.4rem;
+  --photo-thumb-height-mobile: 7rem;
+  --photo-thumb-height: 11rem;
+  --story-cover-ratio: 3 / 2;
+  --article-cover-ratio: 2 / 1;
+  /* 照片上的文字：叠在遮罩上，两套主题都用浅色字 */
+  --color-on-photo: #f5f5f7;
+  --color-scrim: rgb(0 0 0 / 66%);
+  --shadow-text-photo: 0 1px 2px rgb(0 0 0 / 45%);
+  --color-scrim-soft: rgb(0 0 0 / 30%);
+  /* 照片说明浮现时的位移与字距 */
+  --motion-caption: 0.5rem;
+  --tracking-caption: 0.045em;
+  /* 阴影 */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 6%);
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 10%);
+}
+
+/* 深色模式：跟随系统 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #000000;
+    --color-surface: #1d1d1f;
+    --color-text: #f5f5f7;
+    --color-text-muted: #a1a1a6;
+    --color-text-faint: #86868b;
+    --color-accent: #2997ff;
+    --color-accent-contrast: #000000;
+    --color-link: #2997ff;
+    --color-border: #424245;
+    --color-focus: #2997ff;
+    --color-success: #30d158;
+    --color-danger: #ff453a;
+    --color-surface-muted: #2c2c2e;
+    --color-tint: #1d1d1f;
+    --shadow-lg: 0 22px 72px rgb(0 0 0 / 60%);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+    --shadow-md: 0 6px 22px rgb(0 0 0 / 55%);
+    --color-scrim: rgb(0 0 0 / 74%);
+    --color-scrim-soft: rgb(0 0 0 / 38%);
+  }
+}
+
+/* 断点辅助：断点本身无法做成变量，统一约定
+   sm: 360px 起（手机基准）
+   md: 768px 起（平板）
+   lg: 1280px 起（桌面）
+   组件中用 @media (min-width: 768px) / (min-width: 1280px) */
+
+@media (min-width: 768px) {
+  :root { --grid-gap: var(--space-4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-stagger: 0ms;
+    --dur-press: 0ms;
+    --dur-hover: 0ms;
+    --dur-ui: 0ms;
+    --dur-modal: 0ms;
+    --dur-page: 0ms;
+    --motion-enter: 0px;
+    --motion-lift: 0px;
+    --motion-slide: 0px;
+    --scale-photo-hover: 1;
+    --scale-press: 1;
+  }
+}

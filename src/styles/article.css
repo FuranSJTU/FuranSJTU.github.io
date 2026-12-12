@@ -1,0 +1,226 @@
+/* 文章页：封面、标题区与长文排版 */
+
+.reading-progress {
+  position: fixed;
+  inset: var(--header-height) 0 auto;
+  z-index: 11;
+  block-size: var(--stroke-accent);
+  pointer-events: none;
+  background: var(--color-clear);
+}
+
+.reading-progress span {
+  display: block;
+  block-size: 100%;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.blog-post {
+  display: grid;
+  gap: var(--space-6);
+  max-width: var(--blog-reading-max);
+  padding-block: var(--space-6);
+}
+
+.blog-post__intro,
+.blog-post__prose {
+  width: 100%;
+  min-width: 0;
+}
+
+.blog-post__intro {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding-block-end: var(--space-5);
+  border-block-end: var(--stroke) solid var(--color-border);
+}
+
+.blog-post h1 {
+  font: var(--font-weight-semibold) var(--text-display)/var(--leading-editorial) var(--font-editorial);
+  letter-spacing: var(--tracking-editorial);
+  text-wrap: balance;
+}
+
+.blog-post__intro p {
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  color: var(--color-text-muted);
+  max-width: var(--measure-intro);
+}
+
+.blog-post__intro time,
+.blog-post__cover figcaption,
+.blog-post__back {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-meta);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.blog-post__back {
+  text-decoration: none;
+  letter-spacing: var(--tracking-caption);
+}
+
+.blog-post__back:hover { color: var(--color-text); }
+
+.blog-post__cover {
+  margin: 0;
+  width: 100%;
+}
+
+.blog-post__cover .blog-cover {
+  aspect-ratio: var(--article-cover-ratio);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.blog-post__cover figcaption {
+  padding-block-start: var(--space-2);
+  text-align: start;
+}
+
+.blog-post__cover a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.blog-post__cover a:hover { color: var(--color-accent); }
+
+.blog-post__prose {
+  min-width: 0;
+  font-family: var(--font-editorial);
+  font-size: var(--text-md);
+  line-height: var(--leading-reading);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.blog-post__prose > * + * {
+  margin-block-start: var(--prose-gap);
+}
+
+.blog-post__prose h2,
+.blog-post__prose h3 {
+  margin-block-start: var(--prose-heading-gap);
+  margin-block-end: var(--prose-heading-after);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-editorial);
+}
+
+.blog-post__prose h2 {
+  font-size: var(--text-section);
+}
+
+.blog-post__prose h3 {
+  font-size: var(--text-lg);
+}
+
+.blog-post__prose h2::after {
+  content: '';
+  display: block;
+  inline-size: var(--indicator-width);
+  margin-block-start: var(--space-2);
+  border-block-end: var(--stroke-accent) solid var(--color-accent);
+}
+
+.blog-post__prose a {
+  color: var(--color-accent);
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 55%, var(--color-clear));
+  text-decoration-thickness: var(--stroke);
+  text-underline-offset: var(--underline-offset);
+  transition: text-decoration-color var(--duration-fast) var(--ease-out);
+}
+
+.blog-post__prose a:hover { text-decoration-color: var(--color-accent); }
+
+.blog-post__prose blockquote {
+  margin-block: var(--space-6);
+  padding: var(--space-2) 0 var(--space-2) var(--space-5);
+  border-inline-start: var(--stroke-accent) solid var(--color-accent);
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+  line-height: var(--leading-normal);
+}
+
+.blog-post__prose blockquote p + p { margin-block-start: 0.6em; }
+
+.blog-post__prose ul,
+.blog-post__prose ol {
+  padding-inline-start: var(--prose-list-indent);
+}
+
+.blog-post__prose li + li { margin-block-start: var(--prose-list-gap); }
+
+.blog-post__prose li::marker { color: var(--color-accent); }
+
+.blog-post__prose code {
+  padding: var(--prose-code-pad-block) var(--prose-code-pad-inline);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
+  font-size: var(--prose-code-scale);
+}
+
+.blog-post__prose pre {
+  padding: var(--space-4);
+  border: var(--stroke) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.blog-post__prose pre code {
+  padding: 0;
+  background: none;
+  font-size: 1em;
+}
+
+.blog-post__prose hr {
+  margin-block: var(--space-7);
+  border: 0;
+  border-block-start: var(--stroke) solid var(--color-border);
+}
+
+.blog-post__prose img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.blog-post__prose figure {
+  margin: 0;
+}
+
+.blog-post__prose figcaption {
+  margin-block-start: var(--space-2);
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caption);
+  text-align: center;
+}
+
+.blog-post__prose pre,
+.blog-post__prose table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.blog-post__prose table {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 768px) {
+  .blog-post {
+    padding-block: var(--space-7);
+    gap: var(--space-7);
+  }
+}

@@ -1,0 +1,133 @@
+---
+/**
+ * 分类标签导航（M4 / T4.1）
+ * 纯链接实现：默认「全部」指向首页照片墙，各分类指向独立静态页。
+ * 关闭 JavaScript 时仍可正常跳转；当前项通过 aria-current 标记。
+ */
+import { withBase } from '@/data/urls';
+import photosData from '@/data/photos.json';
+
+const { current = '/' } = Astro.props as { current?: string };
+
+/** 归一化路径比较：去掉末尾斜杠与查询，避免 /category/x/ 与 /category/x 不一致 */
+const norm = (p: string) => p.split('?')[0].replace(/\/+$/, '') || '/';
+const currentNorm = norm(current);
+const counts: Record<string, number> = {};
+for (const p of photosData.photos) counts[p.category] = (counts[p.category] || 0) + 1;
+---
+
+<div class="cat-tabs-frame">
+<nav class="cat-tabs" aria-label="照片分类">
+  <a
+    class:list={['cat-tabs__item', { 'cat-tabs__item--active': currentNorm === '/' }]}
+    href={withBase('/')}
+    aria-current={currentNorm === '/' ? 'page' : undefined}
+  >
+    {currentNorm === '/' && <span class="cat-tabs__indicator" aria-hidden="true" />}
+    全部<span class="cat-tabs__count" aria-hidden="true">{photosData.photos.length}</span>
+  </a>
+  {photosData.categories.map((c) => {
+    const href = `/category/${c.slug}/`;
+    const active = currentNorm === norm(href);
+    return (
+      <a
+        class:list={['cat-tabs__item', { 'cat-tabs__item--active': active }]}
+        href={withBase(href)}
+        aria-current={active ? 'page' : undefined}
+      >
+        {active && <span class="cat-tabs__indicator" aria-hidden="true" />}
+        {c.label}<span class="cat-tabs__count" aria-hidden="true">{counts[c.slug] || 0}</span>
+      </a>
+    );
+  })}
+</nav>
+</div>
+
+<script>
+  for (const track of document.querySelectorAll<HTMLElement>('.cat-tabs')) {
+    const frame = track.parentElement;
+    const active = track.querySelector<HTMLElement>('[aria-current="page"]');
+    if (active) {
+      const trackRect = track.getBoundingClientRect();
+      const activeRect = active.getBoundingClientRect();
+      if (activeRect.right > trackRect.right) {
+        track.scrollLeft = activeRect.left - trackRect.left - (trackRect.width - activeRect.width) / 2;
+      }
+    }
+    const reflectEdges = () => {
+      frame?.toggleAttribute('data-left', track.scrollLeft > 1);
+      frame?.toggleAttribute('data-right', track.scrollLeft + track.clientWidth < track.scrollWidth - 1);
+    };
+    reflectEdges();
+    track.addEventListener('scroll', reflectEdges, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(reflectEdges).observe(track);
+  }
+</script>
+
+<style>
+  .cat-tabs-frame { position: relative; }
+  .cat-tabs-frame::before,
+  .cat-tabs-frame::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset-block: var(--space-2);
+    inline-size: var(--fade-edge);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+  .cat-tabs-frame::before {
+    inset-inline-start: 0;
+    background: linear-gradient(to right, var(--color-bg), var(--color-clear));
+  }
+  .cat-tabs-frame::after {
+    inset-inline-end: 0;
+    background: linear-gradient(to left, var(--color-bg), var(--color-clear));
+  }
+  .cat-tabs-frame[data-left]::before,
+  .cat-tabs-frame[data-right]::after { opacity: 1; }
+
+  .cat-tabs {
+    display: flex;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-2);
+    margin-inline: calc(-1 * var(--space-2));
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+
+  .cat-tabs__item {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-1);
+    min-block-size: var(--tap-size);
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-full);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    transition: transform var(--dur-press) var(--ease-out),
+      background-color var(--dur-hover) ease, color var(--dur-hover) ease;
+  }
+  .cat-tabs__item:hover { color: var(--color-text); background: var(--color-surface-muted); }
+  .cat-tabs__item:active { transform: scale(var(--scale-press)); }
+  /* 选中：黑底白字（Apple 式中性，蓝色只留给链接） */
+  .cat-tabs__item--active,
+  .cat-tabs__item--active:hover {
+    color: var(--color-bg);
+    background: var(--color-text);
+  }
+  .cat-tabs__indicator { display: none; }
+  .cat-tabs__count { font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cat-tabs__indicator { view-transition-name: category-current; }
+  }
+</style>

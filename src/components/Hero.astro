@@ -1,0 +1,101 @@
+---
+/**
+ * 首页 Hero（照片墙规则 2）：单张通栏精选大图 + 一句引言，取代原来的一排小图。
+ * 取最新的横向 featured 照片；点击图片可打开灯箱。
+ * 图片按原比例通栏显示，不裁切构图。
+ */
+import { withBase } from '@/data/urls';
+import { photoSrcset } from '@/data/photo-srcset';
+import type { PhotoEntry } from '@/data/types';
+
+interface Props {
+  photo: PhotoEntry;
+  intro: string;
+  /** 灯箱分组标识：Hero 独立成组，翻页不混入相册导览 */
+  group?: string;
+}
+
+const { photo, intro, group = '' } = Astro.props;
+const displayDate = photo.takenAt.replaceAll('-', '.');
+---
+
+<section class="hero" aria-label="本期精选">
+  <div class="container">
+    <figure class="hero__figure">
+      <button
+        class="hero__media"
+        type="button"
+        data-photo-id={photo.id}
+        data-photo-group={group}
+        aria-haspopup="dialog"
+        aria-label={`查看大图：${photo.title}`}
+      >
+        <picture>
+          <source type="image/avif" srcset={photoSrcset(photo, 'avif')} sizes="100vw" />
+          <img
+            src={withBase(photo.src[400].webp)}
+            srcset={photoSrcset(photo, 'webp')}
+            sizes="100vw"
+            width={photo.width}
+            height={photo.height}
+            alt={photo.alt}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+        <span class="hero__tag">本期精选 · {displayDate}</span>
+      </button>
+      <figcaption class="hero__intro">{intro}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--space-3) var(--space-2);
+  }
+
+  .hero__figure {
+    margin: 0;
+  }
+
+  .hero__media {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--color-surface-muted);
+    cursor: zoom-in;
+  }
+
+  .hero__media picture,
+  .hero__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .hero__tag {
+    position: absolute;
+    inset: auto 0 0;
+    padding: var(--space-6) var(--space-4) var(--space-4);
+    color: var(--color-on-photo);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-caption);
+    background: linear-gradient(to top, var(--color-scrim), var(--color-clear));
+    text-shadow: var(--shadow-text-photo);
+  }
+
+  .hero__intro {
+    max-width: var(--measure-hero);
+    margin-block: var(--space-5) 0;
+    font-family: var(--font-editorial);
+    font-size: var(--text-lg);
+    line-height: var(--leading-reading);
+    text-wrap: pretty;
+  }
+</style>

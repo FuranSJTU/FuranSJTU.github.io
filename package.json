@@ -1,0 +1,29 @@
+{
+  "name": "photo-wall",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "个人兴趣爱好照片墙：Astro + TypeScript + 原生 CSS",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "node ./scripts/run-astro.mjs dev",
+    "build": "node ./scripts/run-astro.mjs build",
+    "preview": "node ./scripts/run-astro.mjs preview",
+    "astro": "node ./scripts/run-astro.mjs",
+    "check": "node ./scripts/run-astro.mjs check",
+    "editor": "node scripts/editor/server.mjs",
+    "content": "node scripts/validate-content.mjs",
+    "photos": "node scripts/process-photos.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "astro": "^7.4.13",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.5"
+  }
+}

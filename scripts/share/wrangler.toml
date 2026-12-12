@@ -1,0 +1,13 @@
+name = "furan-photo-share"
+main = "cloudflare.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[[durable_objects.bindings]]
+name = "SHARE_STORAGE"
+class_name = "ShareStorage"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ShareStorage"]

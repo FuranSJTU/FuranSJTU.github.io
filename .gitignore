@@ -1,0 +1,45 @@
+# 原图：绝不进入 Git（体积大，且可能含隐私）
+# 注意：必须保留 originals/.gitkeep 入库，否则全新克隆时目录与备份提示会丢失
+originals/*
+!originals/.gitkeep
+!originals/*/
+# 分类目录里的原图同样不入库，只保留占位文件
+originals/*/*
+!originals/*/.gitkeep
+
+# 依赖
+node_modules/
+
+# 本机沙箱用的临时 npm 缓存（正常环境不需要）
+.npmcache/
+
+# Astro 构建产物
+dist/
+.astro/
+
+# 环境配置（令牌只放在托管平台的环境变量里）
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+
+# 日志
+npm-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# 编辑器与系统文件
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Lighthouse / 报告中间产物（docs/reports 下的正式报告要提交）
+*.tmp
+
+# 本地相册编辑器的回收目录
+.album-editor-trash/
+.album-editor-staging/

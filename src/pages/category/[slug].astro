@@ -1,0 +1,110 @@
+---
+/**
+ * 分类静态页（M4 / T4.2）
+ * 每个分类生成独立 URL（/category/<slug>），对搜索引擎与分享友好，
+ * 直接访问、刷新、前进后退均正常，关闭 JS 也能正常跳转与浏览。
+ */
+import { withBase } from '@/data/urls';
+import Base from '@/layouts/Base.astro';
+import PhotoGrid from '@/components/PhotoGrid.astro';
+import CategoryTabs from '@/components/CategoryTabs.astro';
+import Lightbox from '@/components/Lightbox.astro';
+import SectionedAlbum from '@/components/SectionedAlbum.astro';
+import { getAlbumSections } from '@/data/album';
+import { site } from '@/data/site';
+import type { PhotoEntry } from '@/data/types';
+import photosData from '@/data/photos.json';
+
+export function getStaticPaths() {
+  const slugs = new Set(photosData.categories.map((c) => c.slug));
+  // 数据中出现过、但未登记为分类的 slug 也兜底生成（防御）
+  for (const p of photosData.photos) slugs.add(p.category);
+  return [...slugs].map((slug) => ({ params: { slug } }));
+}
+
+const slug = Astro.params.slug;
+const category = photosData.categories.find((c) => c.slug === slug);
+const label = category?.label ?? slug;
+const description = category?.description?.trim() ? category.description : undefined;
+const photos = (photosData.photos as unknown as PhotoEntry[])
+  .filter((p) => p.category === slug)
+  .sort((a, b) => b.takenAt.localeCompare(a.takenAt) || a.id.localeCompare(b.id));
+const current = `/category/${slug}/`;
+const sections = getAlbumSections(slug, photos);
+const reflections = Object.fromEntries((sections ?? []).flatMap(({ photos, reflection }) =>
+  reflection?.trim() ? photos.map(({ id }) => [id, reflection]) : [],
+));
+---
+
+<Base
+  title={label}
+  description={description?.replace(/\s+/g, ' ').trim() || `${label}分类下的照片（${photos.length} 张）· ${site.name}`}
+  current={current}
+>
+  {sections?.length ? (
+    <SectionedAlbum label={label} description={description} current={current} sections={sections} />
+  ) : (
+    <>
+      <div class="container">
+        <header class="page-head">
+          <h1 class="page-title">{label}</h1>
+          <p class="page-intro">
+            {photos.length > 0
+              ? `「${label}」共 ${photos.length} 张照片，按拍摄日期倒序排列。`
+              : `「${label}」分类下暂时没有照片。`}
+          </p>
+          {description && <p class="page-intro album-description">{description}</p>}
+          <CategoryTabs current={current} />
+        </header>
+      </div>
+      <section class="section" aria-labelledby={photos.length ? 'wall-heading' : undefined}>
+        <div class="container">
+          {photos.length ? (
+            <>
+              <h2 id="wall-heading" class="section-title">照片</h2>
+              <PhotoGrid photos={photos} photoOnly masonry group={slug} />
+            </>
+          ) : (
+            <div class="empty-state" role="status">
+              <p>这个分类下还没有照片。</p>
+              <p class="empty-state__hint">
+                把照片放入 <code>originals/{slug}/</code> 并运行 <code>npm run photos</code>，刷新即可看到。
+              </p>
+              <a class="empty-state__link" href={withBase('/')}>返回首页 →</a>
+            </div>
+          )}
+        </div>
+      </section>
+    </>
+  )}
+  <Lightbox photos={sections?.flatMap((section) => section.photos) ?? photos} reflections={reflections} />
+</Base>
+
+<style>
+  .album-description { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  .empty-state {
+    max-width: 60ch;
+    border: var(--stroke) dashed var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-6);
+    color: var(--color-text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .empty-state__hint {
+    font-size: var(--text-sm);
+  }
+
+  .empty-state__link {
+    color: var(--color-accent);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+  }
+
+  .empty-state__link:hover {
+    text-decoration: underline;
+  }
+</style>

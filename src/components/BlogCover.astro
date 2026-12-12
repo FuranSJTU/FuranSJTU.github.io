@@ -1,0 +1,43 @@
+---
+import { withBase } from '@/data/urls';
+import type { PhotoEntry } from '@/data/types';
+import { photoSrcset } from '@/data/photo-srcset';
+
+interface Props {
+  photo: PhotoEntry;
+  sizes: string;
+  eager?: boolean;
+}
+
+const { photo, sizes, eager = false } = Astro.props;
+const fallback = photo.src[800] ?? photo.src[400];
+---
+
+<picture class="blog-cover" style={`--cover-color: ${photo.dominantColor}`}>
+  <source type="image/avif" srcset={photoSrcset(photo, 'avif')} sizes={sizes} />
+  <img
+    src={withBase(fallback.webp)}
+    srcset={photoSrcset(photo, 'webp')}
+    sizes={sizes}
+    width={photo.width}
+    height={photo.height}
+    alt={photo.alt}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    decoding="async"
+  />
+</picture>
+
+<style>
+  .blog-cover {
+    display: block;
+    overflow: hidden;
+    background-color: var(--cover-color, var(--color-surface-muted));
+  }
+
+  .blog-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

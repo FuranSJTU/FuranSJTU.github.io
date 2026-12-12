@@ -1,0 +1,86 @@
+---
+/**
+ * 照片墙网格（M3 / T3.1）
+ * 等高列 + 已知宽高按比例预留空间：手机 2 列、平板 3 列、桌面 4 列。
+ * 前 EAGER_LIMIT 张立即加载（首屏优先），其余懒加载。
+ * 灯箱由 Lightbox 组件挂载，本组件只负责渲染卡片。
+ */
+import type { PhotoEntry } from '@/data/types';
+import PhotoCard from '@/components/PhotoCard.astro';
+
+const { photos, eagerLimit = 6, photoOnly = false, masonry = false, group = '' } = Astro.props as {
+  photos: PhotoEntry[];
+  eagerLimit?: number;
+  /** 自然比例大图模式：宽度按原图比例、不显示标题日期叠层 */
+  photoOnly?: boolean;
+  /** 等宽瀑布流：卡片等宽、高度按原图比例自适应，不留白不裁切（配合 photoOnly 使用） */
+  masonry?: boolean;
+  /** 灯箱分组标识：同组照片才会在灯箱内互相翻页 */
+  group?: string;
+};
+---
+
+<ul class:list={['photo-grid', { 'photo-grid--natural': photoOnly, 'photo-grid--masonry': masonry }]} role="list">
+  {photos.map((p, i) => (
+    <PhotoCard photo={p} photoOnly={photoOnly} eager={i < eagerLimit} priority={i === 0 && eagerLimit > 0} group={group} />
+  ))}
+</ul>
+
+<style>
+  .photo-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--grid-gap);
+  }
+
+  @media (min-width: 768px) {
+    .photo-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .photo-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  /* 自然比例模式（未启用瀑布流时）：flex 横排兜底，卡片比例由 PhotoCard 负责 */
+  .photo-grid--natural {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  /* 等宽瀑布流：列数响应式，卡片等宽、高度随原图比例自适应。
+     纯 CSS、零 JS，阅读顺序为列优先。 */
+  .photo-grid--masonry {
+    display: block;
+    column-count: 2;
+    column-gap: var(--grid-gap);
+  }
+
+  @media (min-width: 768px) {
+    .photo-grid--masonry { column-count: 3; }
+  }
+
+  @media (min-width: 1280px) {
+    .photo-grid--masonry { column-count: 4; }
+  }
+
+  /* 卡片占满所在列宽；覆盖 PhotoCard 里 photoOnly 的固定宽度计算 */
+  .photo-grid--masonry > :global(.photo-grid__item) {
+    display: block;
+    width: 100%;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    margin-bottom: var(--grid-gap);
+  }
+
+  .photo-grid__item {
+    min-width: 0;
+  }
+</style>

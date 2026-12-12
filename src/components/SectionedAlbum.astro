@@ -1,0 +1,54 @@
+---
+import '@/styles/albums.css';
+import CategoryTabs from '@/components/CategoryTabs.astro';
+import PhotoGrid from '@/components/PhotoGrid.astro';
+import type { AlbumSection } from '@/data/album';
+
+interface Props {
+  label: string;
+  description?: string;
+  current: string;
+  sections: AlbumSection[];
+}
+
+const { label, description, current, sections } = Astro.props;
+const total = sections.reduce((count, section) => count + section.photos.length, 0);
+
+// 整页前 6 张立即加载（跨分组累计），其余懒加载；与首页照片墙同一套加载策略
+let preloaded = 0;
+const eagerLimits = sections.map((section) => {
+  const limit = Math.max(0, 6 - preloaded);
+  preloaded += section.photos.length;
+  return limit;
+});
+---
+
+<div class="container sectioned-album"> 
+  <header class="album-heading">
+    <div>
+      <h1>{label}</h1>
+      <p class="album-heading__summary">{sections.length} 组 · {total} 张照片</p>
+      {description && <p class="page-intro album-heading__description">{description}</p>}
+    </div>
+    {sections.length > 1 && (
+      <nav class="album-heading__links" aria-label="本页相册分组">
+        {sections.map(({ id, title }) => <a class="motion-link" href={`#album-${id}`}>{title}</a>)}
+      </nav>
+    )}
+  </header>
+  <CategoryTabs current={current} />
+  <div class="album-sections">
+    {sections.map(({ id, title, description, reflection, photos }, sectionIndex) => (
+      <section class="album-section" id={`album-${id}`} aria-labelledby={`album-title-${id}`}>
+        <header class="album-section__intro">
+          <p class="album-section__index" aria-hidden="true">{String(sectionIndex + 1).padStart(2, '0')}</p>
+          <h2 id={`album-title-${id}`}>{title}</h2>
+          <p class="album-section__count">{photos.length} 张照片</p>
+          {description?.trim() && <p class="album-section__description">{description}</p>}
+          {reflection?.trim() && <p class="album-section__reflection">{reflection}</p>}
+        </header>
+        <PhotoGrid photos={photos} photoOnly masonry eagerLimit={eagerLimits[sectionIndex]} group={id} />
+      </section>
+    ))}
+  </div>
+</div>

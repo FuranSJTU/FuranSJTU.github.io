@@ -1,0 +1,73 @@
+---
+import { withBase } from '@/data/urls';
+import '@/styles/tokens.css';
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { site } from '@/data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  current?: string;
+  noindex?: boolean;
+  /** 覆盖 canonical/og:url（如照片深链需要带 hash）；默认用当前路径 */
+  canonical?: string;
+  /** 是否渲染 og:image / twitter:image（默认开；占位分享图已就位） */
+  ogImage?: boolean;
+  ogType?: 'website' | 'article';
+  ogImagePath?: string;
+}
+
+const {
+  title = site.name,
+  description = site.description,
+  current = '/',
+  noindex = false,
+  canonical: canonicalProp,
+  ogImage = true,
+  ogType = 'website',
+  ogImagePath = '/og-image.jpg',
+} = Astro.props;
+
+// 完整页面标题：子页面显示为 “子页面 · 站名”
+const pageTitle = title === site.name ? title : `${title} · ${site.name}`;
+// canonical：默认当前路径（不带 hash）；照片深链可传入带 hash 的完整地址
+const canonical =
+  canonicalProp ??
+  new URL(Astro.url.pathname + Astro.url.search, Astro.site).href;
+const shareImage = ogImage ? new URL(withBase(ogImagePath), Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href={new URL(withBase('/rss.xml'), Astro.site).href} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+    <meta name="generator" content={Astro.generator} />
+    <!-- Open Graph / Twitter Card -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {shareImage && <meta property="og:image" content={shareImage} />}
+    <meta name="twitter:card" content="summary" />
+    {shareImage && <meta name="twitter:image" content={shareImage} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到主内容</a>
+    <Header current={current} />
+    <main id="main-content" class="site-main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

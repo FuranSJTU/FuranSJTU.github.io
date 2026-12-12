@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>内容工作台 · 光隙照片集</title>
+<style>
+:root{
+  --bg:#f5f5f7;--paper:#ffffff;--line:#e5e5ea;--line-strong:#d2d2d7;--ink:#1d1d1f;--muted:#6e6e73;
+  --blue:#0071e3;--blue-hover:#0077ed;--red:#ff3b30;--green:#34c759;--chip:#e8e8ed;
+  --ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);
+  --dur-press:120ms;--dur-hover:180ms;--dur-ui:220ms;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",sans-serif;
+  color:var(--ink);background:var(--bg);color-scheme:light;
+}
+*{box-sizing:border-box}body{margin:0;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+main{width:min(100% - 32px,1080px);margin:0 auto;padding:32px 0 72px}
+header{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+h1{font-size:clamp(26px,4.5vw,34px);font-weight:700;letter-spacing:-.022em;line-height:1.1;margin:0}
+h2{font-size:15px;font-weight:600;letter-spacing:-.01em;margin:0 0 12px}
+h3{font-size:13px;font-weight:600;color:var(--muted);margin:18px 0 8px}
+
+/* 分段控件：灰槽 + 白色选中块滑动 */
+nav.tabs{position:relative;display:inline-flex;gap:2px;padding:3px;margin-bottom:20px;background:var(--chip);border-radius:11px}
+nav.tabs .seg__thumb{position:absolute;top:3px;left:3px;height:calc(100% - 6px);border-radius:9px;background:var(--paper);
+  box-shadow:0 1px 3px rgb(0 0 0 / 12%),0 0 0 .5px rgb(0 0 0 / 5%);z-index:0;
+  transition:transform var(--dur-ui) var(--ease-in-out),width var(--dur-ui) var(--ease-in-out)}
+nav.tabs button{position:relative;z-index:1;flex:none;padding:6px 14px;border:0;border-radius:9px;background:transparent;
+  color:#3a3a3c;font-size:13px;font-weight:500;cursor:pointer;transition:color var(--dur-hover) ease,background-color var(--dur-hover) ease}
+nav.tabs button:hover{background:rgb(0 0 0 / 4%)}
+nav.tabs button[aria-selected=true]{color:var(--ink);font-weight:600;background:transparent}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:12px}
+label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:500;color:var(--muted)}
+input,textarea,select{width:100%;padding:8px 10px;border:1px solid var(--line-strong);border-radius:8px;background:var(--paper);color:var(--ink);
+  transition:border-color var(--dur-hover) ease,box-shadow var(--dur-hover) ease}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3.5px rgb(0 113 227 / 15%)}
+textarea{resize:vertical;min-height:90px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide{grid-column:1/-1}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+
+/* 按钮：矩形圆角，主次分明 */
+button{border:1px solid var(--line-strong);border-radius:8px;background:var(--paper);color:var(--ink);
+  padding:7px 13px;font-size:13px;font-weight:500;cursor:pointer;
+  transition:background-color var(--dur-hover) ease,border-color var(--dur-hover) ease,color var(--dur-hover) ease,transform var(--dur-press) var(--ease-out)}
+button:hover:not(:disabled){background:#f5f5f7}
+button:active:not(:disabled){transform:scale(.97)}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+button.primary:hover:not(:disabled){background:var(--blue-hover);border-color:var(--blue-hover)}
+button.danger{color:var(--red);border-color:#f0c9c6}
+button.danger:hover:not(:disabled){background:#fff2f1}
+button:disabled{opacity:.42;cursor:not-allowed}
+:focus-visible{outline:3px solid rgb(0 113 227 / 45%);outline-offset:2px}
+
+img{display:block;width:85px;height:72px;object-fit:cover;border-radius:8px;background:var(--chip)}
+[hidden]{display:none!important}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.row p{margin:2px 0;color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--paper);display:flex;flex-direction:column;gap:6px;cursor:pointer;
+  transition:box-shadow var(--dur-hover) ease,transform var(--dur-hover) var(--ease-out)}
+.card:hover{box-shadow:0 4px 16px rgb(0 0 0 / 8%)}
+.card.selected{box-shadow:0 0 0 2px var(--blue)}
+.card img{width:100%;height:110px}
+#queue{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+#queue .card img{height:190px;object-fit:contain}
+#queue small:empty{display:none}
+.card strong{font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card small{color:var(--muted);font-size:11.5px}
+.photo-card{position:relative}
+.photo-select{position:absolute;top:14px;left:14px;display:grid;place-items:center;width:28px;height:28px;
+  cursor:pointer;background:var(--paper);border-radius:6px;box-shadow:0 1px 4px rgb(0 0 0 / 22%)}
+.photo-select input{width:16px;height:16px;margin:0;padding:0;cursor:pointer;accent-color:var(--blue)}
+.drop{border:1.5px dashed var(--line-strong);border-radius:12px;padding:24px;text-align:center;color:var(--muted);cursor:pointer;
+  transition:border-color var(--dur-hover) ease,background-color var(--dur-hover) ease}
+.drop:hover{background:#fafafc}
+.drop.over{border-color:var(--blue);background:rgb(0 113 227 / 5%)}
+.badge{display:inline-block;align-self:flex-start;font-size:11px;font-weight:500;padding:2px 7px;border-radius:999px;background:var(--chip);color:var(--muted);margin-left:6px}
+.badge.ref{background:#e8f0fe;color:#0b57c4}
+.badge.feat{background:#fff3e0;color:#a35b00}
+#notice{position:sticky;bottom:12px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;
+  padding:10px 14px;margin-top:12px;font-size:13px;box-shadow:0 6px 22px rgb(0 0 0 / 10%)}
+#notice:empty{display:none}
+dialog{width:min(100% - 24px,640px);padding:22px;border:1px solid var(--line);border-radius:16px;color:inherit;background:var(--paper);
+  box-shadow:0 22px 72px rgb(0 0 0 / 18%)}
+dialog::backdrop{background:rgb(0 0 0 / 32%)}
+.status{font-size:12.5px;color:var(--muted);white-space:pre-wrap}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px}
+.editor{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.editor textarea{min-height:420px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px}
+.preview{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--paper);min-height:420px;overflow:auto;line-height:1.7}
+.preview img{width:100%;height:auto;margin:8px 0}
+.toolbar{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.toolbar button{padding:4px 10px;font-size:12px;border-radius:7px}
+.album-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.album-item .grow{flex:1;min-width:0}
+.album-item strong{display:block;font-size:13.5px;font-weight:600}
+.album-item small{color:var(--muted);font-size:12px}
+.share-item{padding:14px 0;border-top:1px solid var(--line)}
+.share-item:last-child{padding-bottom:0}
+.share-item h3{margin:0 0 4px;color:var(--ink);overflow-wrap:anywhere}
+.share-item p{margin:0 0 8px}
+.drag{cursor:grab}
+
+@media(max-width:640px){.fields,.editor{grid-template-columns:1fr}.row{grid-template-columns:auto minmax(0,1fr)}.row .actions{grid-column:2;margin-top:0}}
+@media(max-width:390px){nav.tabs button{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  nav.tabs .seg__thumb{transition:none}
+}
+</style>
+<script type="module" src="/client.js"></script>
+</head>
+<body><main>
+<header><h1>内容工作台</h1><label>当前相册<select id="category"></select></label></header>
+<nav class="tabs" role="tablist" id="tabs">
+  <span class="seg__thumb" aria-hidden="true"></span>
+  <button role="tab" data-tab="photos" aria-selected="true">照片</button>
+  <button role="tab" data-tab="albums" aria-selected="false">相册</button>
+  <button role="tab" data-tab="posts" aria-selected="false">文章</button>
+  <button role="tab" data-tab="shares" aria-selected="false" id="shares-tab" aria-controls="tab-shares">分享</button>
+  <button role="tab" data-tab="trash" aria-selected="false">回收站</button>
+  <button role="tab" data-tab="publish" aria-selected="false">发布</button>
+</nav>
+
+<section id="tab-photos" role="tabpanel">
+  <section class="panel"><h2>添加照片</h2>
+    <div class="fields" style="margin-bottom:12px">
+      <label>加入分组<select id="upload-group"></select></label>
+      <label class="wide drop" id="drop">点击选择或多张拖到这里（JPG / PNG / WebP / TIFF / HEIC，单张 ≤ 40 MB）<input id="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.heic,.heif" multiple hidden></label>
+    </div>
+    <div id="queue" class="grid"></div>
+    <div class="actions"><button id="start-upload" class="primary" disabled>开始添加</button><span id="upload-status" class="status"></span></div>
+  </section>
+  <section class="panel"><h2>已有照片</h2>
+    <div class="fields">
+      <label>搜索标题<input id="search" type="search" placeholder="输入关键词"></label>
+      <label>筛选分组<select id="filter-group"></select></label>
+      <label>排序<select id="sort"><option value="default">默认（自定义顺序 → 拍摄日期）</option><option value="takenAt">拍摄日期</option><option value="addedAt">添加时间</option><option value="title">标题</option></select></label>
+      <label>每页<select id="page-size"><option>24</option><option>48</option><option>96</option></select></label>
+    </div>
+    <div class="actions" style="margin-top:10px">
+      <button id="select-all">全选当前结果</button><button id="select-none">取消选择</button>
+      <button id="batch-share" class="primary" disabled>创建受限分享…</button>
+      <button id="batch-move" disabled>移动到相册…</button><button id="batch-group" disabled>修改分组…</button>
+      <button id="batch-feature" disabled>设为精选</button><button id="batch-unfeature" disabled>取消精选</button>
+      <button id="batch-remove" class="danger" disabled>移除</button>
+      <button id="drag-toggle">开启拖拽排序</button><span id="sel-count" class="status"></span>
+    </div>
+    <div id="photos" class="grid" style="margin-top:12px"></div>
+    <div class="actions"><button id="prev-page">上一页</button><span id="page-info" class="status"></span><button id="next-page">下一页</button></div>
+  </section>
+</section>
+
+<section id="tab-albums" role="tabpanel" hidden>
+  <section class="panel"><h2>新建相册</h2>
+    <form id="album-create" class="fields">
+      <label>相册名称<input name="label" maxlength="40" required placeholder="例如：城市漫步"></label>
+      <label>英文标识（可选，留空自动生成）<input name="slug" pattern="[a-z0-9][a-z0-9-]*" placeholder="例如：city-walk"></label>
+      <div class="wide">
+        <label>简介<textarea name="description" rows="4" maxlength="300"></textarea></label>
+        <button type="button" data-album-line-break>插入换行</button>
+      </div>
+      <div class="actions wide"><button class="primary">新建相册</button></div>
+    </form>
+  </section>
+  <section class="panel"><h2>所有相册（拖动或用箭头排序）</h2><div id="albums"></div></section>
+  <section class="panel"><h2>当前相册设置</h2>
+    <form id="album-form" class="fields">
+      <label>相册名称<input name="label" maxlength="40" required></label>
+      <label>封面照片<select name="coverPhoto"></select></label>
+      <div class="wide">
+        <label>简介<textarea name="description" rows="4" maxlength="300"></textarea></label>
+        <button type="button" data-album-line-break>插入换行</button>
+      </div>
+      <div class="actions wide"><button class="primary">保存相册</button><button id="album-delete" type="button" class="danger">删除相册</button></div>
+    </form>
+  </section>
+  <section class="panel"><h2>分组（拖动或用箭头排序）</h2><div id="groups"></div>
+    <h3 id="group-form-title">新增分组</h3>
+    <form id="group-form" class="fields">
+      <label class="wide">分组标题<input name="title" maxlength="120" required placeholder="例如「城堡附近 · 傍晚」"></label>
+      <label>组说明<textarea name="description" maxlength="5000"></textarea></label>
+      <label>感悟<textarea name="reflection" maxlength="5000"></textarea></label>
+      <div class="actions wide"><button class="primary">保存分组</button><button id="group-cancel" type="button" hidden>取消编辑</button></div>
+    </form>
+  </section>
+</section>
+
+<section id="tab-posts" role="tabpanel" hidden>
+  <section class="panel"><h2>文章列表</h2><div id="posts"></div>
+    <div class="actions"><button id="post-new" class="primary">新建文章</button></div>
+  </section>
+  <section class="panel" id="post-editor" hidden><h2 id="post-editor-title">编辑文章</h2>
+    <form id="post-form">
+      <div class="fields">
+        <label>文件名标识<input name="id" class="mono" pattern="[A-Za-z0-9][A-Za-z0-9-_]*" placeholder="例如：shanghai-walk（留空自动生成）"></label>
+        <label>发布日期<input name="published" type="date" required></label>
+        <label>标题<input name="title" maxlength="120" required></label>
+        <label>封面照片<select name="coverPhoto"></select></label>
+        <label class="wide">摘要<input name="description" maxlength="300" required></label>
+        <label class="wide">标签（逗号分隔）<input name="tags" placeholder="上海, 夜景"></label>
+        <label class="wide" style="flex-direction:row;align-items:center"><input name="draft" type="checkbox" style="width:auto"> 保存为草稿（不公开）</label>
+      </div>
+      <h3>正文（Markdown；用工具栏插入已有照片或分组）</h3>
+      <div class="toolbar">
+        <button type="button" data-insert="## ">H2</button><button type="button" data-insert="**" data-wrap>粗体</button>
+        <button type="button" data-insert="> ">引用</button><button type="button" data-insert="- ">列表</button>
+        <button type="button" data-insert="[链接文字](https://)">链接</button><button type="button" data-insert="\n---\n">分隔线</button>
+        <button type="button" id="insert-photo">插入照片…</button><button type="button" id="insert-group">插入分组…</button>
+      </div>
+      <div class="editor">
+        <textarea name="body" class="mono" required></textarea>
+        <div class="preview" id="post-preview"></div>
+      </div>
+      <div class="actions"><button class="primary">保存文章</button><button id="post-duplicate" type="button">复制为新文章</button><button id="post-delete" type="button" class="danger">删除文章</button><span id="post-status" class="status"></span></div>
+    </form>
+  </section>
+</section>
+
+<section id="tab-shares" role="tabpanel" aria-labelledby="shares-tab" hidden>
+  <section class="panel"><h2>分享链接</h2>
+    <p class="status">上传本地照片仅用于分享。也可以在「照片」里勾选照片，再点「创建受限分享」。任何持有链接的人都能查看分享中的照片，已经公开发布的照片仍可从公开站点访问。</p>
+    <div class="actions"><button id="share-local" type="button" class="primary">分享本地照片…</button><button id="share-refresh" type="button">刷新列表</button><span id="share-status" role="status" class="status"></span></div>
+    <div id="share-list" style="margin-top:12px"></div>
+  </section>
+</section>
+
+<section id="tab-trash" role="tabpanel" hidden>
+  <section class="panel"><h2>回收站</h2><p class="status">删除的照片和文章会先放在这里。恢复会回到原相册；彻底删除不可撤销。</p><div id="trash-list"></div></section>
+</section>
+
+<section id="tab-publish" role="tabpanel" hidden>
+  <section class="panel"><h2>发布前检查</h2><p id="check-summary" class="status">尚未检查</p><pre id="check-output" class="status mono" style="white-space:pre-wrap;max-height:240px;overflow:auto"></pre>
+    <div class="actions"><button id="run-check" class="primary">运行数据与构建检查</button></div></section>
+  <section class="panel"><h2>同步到 GitHub</h2><p id="git-summary">正在读取仓库状态…</p>
+    <label>提交信息<input id="git-message" maxlength="200" placeholder="例如：新增 8 张迪士尼巡游照片（留空自动生成）"></label>
+    <div class="actions"><button id="git-push" class="primary" type="button" disabled>提交并推送</button><span id="git-status" role="status" class="status"></span></div></section>
+  <section class="panel"><h2>公网发布</h2><p id="publish-target" class="status">正在读取 Cloudflare Pages 配置…</p><p id="publish-status" role="status" class="status"></p>
+    <div class="actions"><button id="publish" class="primary" type="button" disabled>检查并发布</button><a id="published-link" target="_blank" rel="noopener" hidden>打开公网网站</a></div></section>
+</section>
+
+<p role="status" id="notice"></p>
+<dialog id="pick-dialog"><h2 id="pick-title">选择</h2><div id="pick-body" class="grid"></div>
+  <div class="actions"><button id="pick-cancel">取消</button></div></dialog>
+<dialog id="photo-dialog"><h2>编辑照片</h2><p id="photo-notice" role="status" class="status"></p>
+  <form id="photo-form" class="fields">
+    <label>标题<input name="title" maxlength="120" required></label>
+    <label>分组<select name="group"></select></label>
+    <label class="wide">画面描述（可选）<textarea name="alt"></textarea></label>
+    <label class="wide">单张说明（可选）<textarea name="description"></textarea></label>
+    <div class="actions wide"><button class="primary">保存照片</button><button id="photo-cancel" type="button">取消</button></div>
+  </form></dialog>
+<dialog id="share-dialog" aria-labelledby="share-title">
+  <h2 id="share-title">创建受限分享</h2>
+  <form id="share-form" class="fields">
+    <p id="share-selection" class="status wide"></p>
+    <label>分享标题（可选）<input name="title" maxlength="100" placeholder="例如：周末徒步" autofocus></label>
+    <label>有效期<select name="expiresIn"><option value="7d">7 天</option><option value="never">永久（可手动撤销）</option></select></label>
+    <label class="wide">添加本地照片
+      <input id="share-files" type="file" accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.heic,.heif" multiple aria-describedby="share-file-limits">
+      <span id="share-file-limits">本地照片只会上传到分享。每个链接最多 12 张，本地文件合计最多 40 MiB。</span>
+    </label>
+    <div class="actions wide"><button id="share-create" class="primary">生成链接</button><button id="share-cancel" type="button">取消</button></div>
+  </form>
+  <div id="share-result" hidden>
+    <label>分享链接<input id="share-url" class="mono" readonly></label>
+    <div class="actions"><button id="share-copy" type="button" class="primary">复制链接</button><button id="share-close" type="button">完成</button></div>
+  </div>
+  <p id="share-dialog-status" role="status" class="status"></p>
+</dialog>
+</main></body></html>

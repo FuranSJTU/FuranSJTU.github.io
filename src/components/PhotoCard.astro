@@ -1,0 +1,195 @@
+---
+/**
+ * 单张照片卡片（M3 / T3.1–T3.2）
+ * - 固定卡片高度，在图片加载前预留空间
+ * - 圆角底框为完整画幅留白，解码完成后图片淡入
+ * - 整卡为可聚焦的灯箱入口（Enter/Space 打开），hash 深链由 Lightbox 处理
+ * - 说明文字叠在照片底部，鼠标悬停或键盘聚焦时浮现；触屏设备常显
+ */
+import { withBase } from '@/data/urls';
+import type { PhotoEntry } from '@/data/types';
+import { photoSrcset } from '@/data/photo-srcset';
+
+interface Props {
+  photo: PhotoEntry;
+  eager?: boolean;
+  priority?: boolean;
+  photoOnly?: boolean;
+  /** 灯箱分组标识：同组照片才会在灯箱内互相翻页 */
+  group?: string;
+}
+
+const { photo, eager = false, priority = false, photoOnly = false, group = '' } = Astro.props;
+const ratio = photo.width / photo.height;
+const sizes = photoOnly
+  ? `(min-width: 640px) min(100vw, calc(11rem * ${ratio})), min(100vw, calc(7rem * ${ratio}))`
+  : '(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw';
+
+const displayDate = photo.takenAt.replaceAll('-', '.');
+---
+
+<li class:list={['photo-grid__item', { 'photo-grid__item--natural': photoOnly }]}
+    style={photoOnly ? `--photo-ratio: ${ratio}` : undefined}
+    data-photo-reveal={!eager ? 'true' : undefined}>
+  <button class="photo-card" type="button" data-photo-id={photo.id}
+    data-photo-group={group}
+    data-captioned="true"
+    aria-haspopup="dialog">
+    <span class="visually-hidden">查看大图：</span>
+    <span class="photo-card__media">
+      <picture>
+        <source
+          type="image/avif"
+          srcset={photoSrcset(photo, 'avif')}
+          sizes={sizes}
+        />
+        <img
+          src={withBase(photo.src[400].webp)}
+          srcset={photoSrcset(photo, 'webp')}
+          sizes={sizes}
+          width={photo.width}
+          height={photo.height}
+          alt={photo.alt}
+          loading={eager ? 'eager' : 'lazy'}
+          fetchpriority={priority ? 'high' : undefined}
+          decoding="async"
+        />
+      </picture>
+      <span class="photo-card__caption">
+        <span class="photo-card__title">{photo.title}</span>
+        <time class="photo-card__date" datetime={photo.takenAt}>{displayDate}</time>
+      </span>
+    </span>
+  </button>
+</li>
+
+<script>
+  import { enhancePhotoCards } from '@/islands/photo-cards';
+  enhancePhotoCards();
+</script>
+
+<style>
+  .photo-grid__item { min-width: 0; }
+
+  .photo-card {
+    display: block;
+    width: 100%;
+    height: var(--photo-thumb-height-mobile);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: start;
+    cursor: zoom-in;
+    transition: transform var(--dur-hover) var(--ease-out);
+  }
+
+  @media (min-width: 640px) {
+    .photo-card { height: var(--photo-thumb-height); }
+  }
+
+  .photo-card__media {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: var(--space-2);
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface-muted);
+    transition: box-shadow var(--dur-hover) var(--ease-out);
+  }
+
+  .photo-card__media picture,
+  .photo-card__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .photo-card__media img { object-fit: contain; }
+
+  .photo-grid__item--natural {
+    flex: none;
+    width: min(100%, calc(var(--photo-thumb-height-mobile) * var(--photo-ratio)));
+  }
+
+  @media (min-width: 640px) {
+    .photo-grid__item--natural {
+      width: min(100%, calc(var(--photo-thumb-height) * var(--photo-ratio)));
+    }
+  }
+
+  .photo-grid__item--natural .photo-card,
+  .photo-grid__item--natural .photo-card__media,
+  .photo-grid__item--natural picture,
+  .photo-grid__item--natural img {
+    height: auto;
+  }
+
+  .photo-grid__item--natural .photo-card__media { padding: 0; }
+
+  .photo-grid__item[data-revealed] {
+    animation: var(--duration-base) var(--ease-out) both editorial-fade-in;
+    animation-delay: calc(var(--reveal-index, 0) * var(--duration-stagger));
+  }
+
+  /* 说明：叠在照片底部，靠遮罩保证文字对比度 */
+  .photo-card__caption {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-6) var(--space-3) var(--space-3);
+    color: var(--color-on-photo);
+    background: linear-gradient(
+      to top,
+      var(--color-scrim),
+      var(--color-scrim-soft) 62%,
+      var(--color-clear)
+    );
+    text-shadow: var(--shadow-text-photo);
+  }
+
+  .photo-card__title {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-tight);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .photo-card__date {
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-caption);
+    font-variant-numeric: tabular-nums;
+    opacity: 0.78;
+  }
+
+  .photo-card:active { transform: scale(var(--scale-press)); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .photo-card:hover:not(:active) { transform: translateY(var(--motion-lift)); }
+    .photo-card:hover .photo-card__media,
+    .photo-card:focus-visible .photo-card__media { box-shadow: var(--shadow-md); }
+
+    /* 说明默认收起，悬停/聚焦时从底部柔和浮现 */
+    .photo-card[data-captioned] .photo-card__caption {
+      opacity: 0;
+      transform: translateY(var(--motion-caption));
+      transition:
+        opacity var(--duration-base) var(--ease-out),
+        transform var(--duration-base) var(--ease-out);
+    }
+    .photo-card[data-captioned]:is(:hover, :focus-visible) .photo-card__caption {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .photo-card[data-captioned] .photo-card__caption { opacity: 1; transform: none; }
+  }
+</style>

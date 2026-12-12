@@ -1,0 +1,72 @@
+---
+import { withBase } from '@/data/urls';
+import Base from '@/layouts/Base.astro';
+---
+
+<Base title="页面不存在" noindex>
+  <div class="container notfound">
+    <p class="notfound__eyebrow">这里没有照片</p>
+    <p class="notfound__code" aria-hidden="true">404</p>
+    <h1 class="page-title">页面不存在</h1>
+    <p class="page-intro">你访问的页面可能已被移除，或从未存在。</p>
+    <nav class="notfound__links" aria-label="继续浏览">
+      <a class="notfound__link" href={withBase('/')}>返回照片墙</a>
+      <a class="notfound__link" href={withBase('/blog/')}>浏览博客</a>
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .notfound {
+    display: grid;
+    justify-items: start;
+    align-content: center;
+    gap: var(--space-3);
+    min-block-size: 60dvh;
+    padding-block: var(--space-hero) var(--space-8);
+  }
+
+  .notfound__eyebrow {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-meta);
+  }
+
+  .notfound__code {
+    color: var(--color-accent);
+    font: var(--font-weight-semibold) var(--text-hero)/var(--leading-tight) var(--font-editorial);
+    letter-spacing: var(--tracking-heading);
+    font-variant-numeric: lining-nums;
+  }
+
+  .notfound h1 {
+    font-size: var(--text-xl);
+    letter-spacing: var(--tracking-editorial);
+  }
+
+  .notfound .page-intro { margin-block-start: 0; }
+
+  .notfound__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block-start: var(--space-5);
+  }
+
+  .notfound__link {
+    display: inline-grid;
+    place-items: center;
+    min-block-size: var(--tap-size);
+    padding-inline: var(--space-4);
+    border: var(--stroke) solid var(--color-border);
+    border-radius: var(--radius-full);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    transition: transform var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+
+  .notfound__link:hover { border-color: var(--color-accent); color: var(--color-accent); }
+  .notfound__link:active { transform: scale(var(--scale-press)); }
+</style>

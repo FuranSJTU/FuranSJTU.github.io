@@ -1,0 +1,4628 @@
+{
+  "categories": [
+    {
+      "slug": "photography",
+      "label": "身边景色",
+      "description": "何处无竹柏，但少闲人耳。\n慢下来，美景自现。"
+    },
+    {
+      "slug": "travel",
+      "label": "徒步",
+      "description": "山川之美，古来共谈。\n高峰入云，清流见底。\n——陶弘景《答谢中书书》",
+      "coverPhoto": "travel/8f870b86-ce99-4be7-b1f0-6a1123f76969"
+    },
+    {
+      "slug": "crafts",
+      "label": "兴趣爱好"
+    },
+    {
+      "slug": "album-mx76yy20",
+      "label": "美酒佳肴",
+      "description": "五花马，千金裘，\n呼儿将出换美酒，\n与尔同消万古愁！"
+    },
+    {
+      "slug": "cycling",
+      "label": "骑行"
+    },
+    {
+      "slug": "disney",
+      "label": "游乐园"
+    },
+    {
+      "slug": "garden",
+      "label": "一尺花园",
+      "description": "给了我漫无目的骑行的一个目的地"
+    },
+    {
+      "slug": "album-mxknyh93",
+      "label": "旅行"
+    }
+  ],
+  "photos": [
+    {
+      "id": "album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea",
+      "category": "album-mx76yy20",
+      "filename": "4ab0f690-ed86-428b-a6ee-5db4d90c6fea.jpeg",
+      "title": "薄荷乌鸡",
+      "alt": "薄荷紫苏乌鸡",
+      "description": "",
+      "featured": false,
+      "addedAt": "2026-12-03T07:02:26.887Z",
+      "takenAt": "2026-12-02",
+      "dateSource": "exif",
+      "width": 4284,
+      "height": 5712,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w400.avif",
+          "webp": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w800.avif",
+          "webp": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w1200.avif",
+          "webp": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w1600.avif",
+          "webp": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w2400.avif",
+          "webp": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w2400.webp"
+        },
+        "4200": {
+          "avif": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w4200.avif",
+          "webp": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w4200.webp"
+        }
+      },
+      "dominantColor": "#816e48"
+    },
+    {
+      "id": "disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1",
+      "category": "disney",
+      "filename": "d59ddcb5-4068-42a8-8c74-620c0f9882b1.jpeg",
+      "title": "七个小矮人过山车",
+      "alt": "排队30min",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-02",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w400.avif",
+          "webp": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w800.avif",
+          "webp": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w1200.avif",
+          "webp": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w1600.avif",
+          "webp": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w2400.avif",
+          "webp": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w5700.avif",
+          "webp": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w5700.webp"
+        }
+      },
+      "dominantColor": "#815344"
+    },
+    {
+      "id": "garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac",
+      "category": "garden",
+      "filename": "3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac.jpeg",
+      "title": "大零号湾标题",
+      "alt": "大零号湾 画面描述",
+      "description": "大零号湾说明",
+      "featured": true,
+      "takenAt": "2026-11-25",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w400.avif",
+          "webp": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w800.avif",
+          "webp": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w800.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w1600.avif",
+          "webp": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w1600.webp"
+        }
+      },
+      "dominantColor": "#6d5847"
+    },
+    {
+      "id": "garden/d3d10bd9-3e54-4022-be12-586b4552a0a5",
+      "category": "garden",
+      "filename": "d3d10bd9-3e54-4022-be12-586b4552a0a5.jpeg",
+      "title": "帐篷",
+      "alt": "一尺花园店内的帐篷",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-11-25",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w400.avif",
+          "webp": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w800.avif",
+          "webp": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w1200.avif",
+          "webp": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w1600.avif",
+          "webp": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w2400.avif",
+          "webp": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w5700.avif",
+          "webp": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w5700.webp"
+        }
+      },
+      "dominantColor": "#8e735f"
+    },
+    {
+      "id": "garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601",
+      "category": "garden",
+      "filename": "eb5e8f12-0b8c-43f5-922f-cd1ce116f601.jpeg",
+      "title": "拉花拿铁",
+      "alt": "一杯咖啡从早坐到晚",
+      "description": "",
+      "featured": true,
+      "takenAt": "2026-11-25",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w400.avif",
+          "webp": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w800.avif",
+          "webp": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w1200.avif",
+          "webp": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w1600.avif",
+          "webp": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w2400.avif",
+          "webp": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w5700.avif",
+          "webp": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w5700.webp"
+        }
+      },
+      "dominantColor": "#a87c5f"
+    },
+    {
+      "id": "disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0",
+      "category": "disney",
+      "filename": "fe3e1a00-289b-4d82-9d71-c7c1fe0015f0.jpeg",
+      "title": "12.2",
+      "alt": "创极速光轮",
+      "description": "排队30min",
+      "featured": false,
+      "takenAt": "2026-12-02",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w400.avif",
+          "webp": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w800.avif",
+          "webp": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w1200.avif",
+          "webp": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w1600.avif",
+          "webp": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w2400.avif",
+          "webp": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w5700.avif",
+          "webp": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w5700.webp"
+        }
+      },
+      "dominantColor": "#032655",
+      "addedAt": "2026-12-03T13:34:59.918Z"
+    },
+    {
+      "id": "disney/872c7143-9d58-4db2-9481-5f199a2179cb",
+      "category": "disney",
+      "filename": "872c7143-9d58-4db2-9481-5f199a2179cb.jpeg",
+      "title": "12.2",
+      "alt": "创极速光轮",
+      "description": "排队30min",
+      "featured": false,
+      "takenAt": "2026-12-02",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w400.avif",
+          "webp": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w800.avif",
+          "webp": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w1200.avif",
+          "webp": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w1600.avif",
+          "webp": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w2400.avif",
+          "webp": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w5700.avif",
+          "webp": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w5700.webp"
+        }
+      },
+      "dominantColor": "#02184f",
+      "addedAt": "2026-12-03T13:35:26.685Z"
+    },
+    {
+      "id": "disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2",
+      "category": "disney",
+      "filename": "91838a68-c07e-437c-8d0c-ba9b00f7bfe2.jpeg",
+      "title": "12.2",
+      "alt": "花园广场",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-11-27",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w400.avif",
+          "webp": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w800.avif",
+          "webp": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w1200.avif",
+          "webp": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w1600.avif",
+          "webp": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w2400.avif",
+          "webp": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w5700.avif",
+          "webp": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w5700.webp"
+        }
+      },
+      "dominantColor": "#7b8495",
+      "addedAt": "2026-12-03T17:15:21.540Z"
+    },
+    {
+      "id": "disney/719a12ca-aebd-4ded-a51c-a8b1255b35e3",
+      "category": "disney",
+      "filename": "719a12ca-aebd-4ded-a51c-a8b1255b35e3.jpeg",
+      "title": "12.2",
+      "alt": "唐老鸭气球",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-03",
+      "dateSource": "mtime",
+      "width": 1080,
+      "height": 1920,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/719a12ca-aebd-4ded-a51c-a8b1255b35e3/w400.avif",
+          "webp": "/photos/disney/719a12ca-aebd-4ded-a51c-a8b1255b35e3/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/719a12ca-aebd-4ded-a51c-a8b1255b35e3/w800.avif",
+          "webp": "/photos/disney/719a12ca-aebd-4ded-a51c-a8b1255b35e3/w800.webp"
+        }
+      },
+      "dominantColor": "#758a9a",
+      "addedAt": "2026-12-03T17:15:36.472Z"
+    },
+    {
+      "id": "disney/8f261fac-fdf6-4b9d-96a1-294618cc7530",
+      "category": "disney",
+      "filename": "8f261fac-fdf6-4b9d-96a1-294618cc7530.jpeg",
+      "title": "12.2",
+      "alt": "花车巡游",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-11-27",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w400.avif",
+          "webp": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w800.avif",
+          "webp": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w1200.avif",
+          "webp": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w1600.avif",
+          "webp": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w2400.avif",
+          "webp": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w3000.avif",
+          "webp": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w3000.webp"
+        }
+      },
+      "dominantColor": "#a5a9ae",
+      "addedAt": "2026-12-03T17:15:49.770Z"
+    },
+    {
+      "id": "disney/e6d938b8-7b8f-46b6-8e09-cc8deec3a916",
+      "category": "disney",
+      "filename": "e6d938b8-7b8f-46b6-8e09-cc8deec3a916.jpeg",
+      "title": "12.2",
+      "alt": "花车巡游",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-11-27",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/e6d938b8-7b8f-46b6-8e09-cc8deec3a916/w400.avif",
+          "webp": "/photos/disney/e6d938b8-7b8f-46b6-8e09-cc8deec3a916/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/e6d938b8-7b8f-46b6-8e09-cc8deec3a916/w800.avif",
+          "webp": "/photos/disney/e6d938b8-7b8f-46b6-8e09-cc8deec3a916/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/disney/e6d938b8-7b8f-46b6-8e09-cc8deec3a916/w1200.avif",
+          "webp": "/photos/disney/e6d938b8-7b8f-46b6-8e09-cc8deec3a916/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/disney/e6d938b8-7b8f-46b6-8e09-cc8deec3a916/w1600.avif",
+          "webp": "/photos/disney/e6d938b8-7b8f-46b6-8e09-cc8deec3a916/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/disney/e6d938b8-7b8f-46b6-8e09-cc8deec3a916/w2400.avif",
+          "webp": "/photos/disney/e6d938b8-7b8f-46b6-8e09-cc8deec3a916/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/disney/e6d938b8-7b8f-46b6-8e09-cc8deec3a916/w5700.avif",
+          "webp": "/photos/disney/e6d938b8-7b8f-46b6-8e09-cc8deec3a916/w5700.webp"
+        }
+      },
+      "dominantColor": "#89868b",
+      "addedAt": "2026-12-03T17:16:35.633Z"
+    },
+    {
+      "id": "disney/2c54c07b-b971-422f-8f03-03baa613b44a",
+      "category": "disney",
+      "filename": "2c54c07b-b971-422f-8f03-03baa613b44a.jpeg",
+      "title": "12.2",
+      "alt": "星愿湖外景",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-11-27",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/2c54c07b-b971-422f-8f03-03baa613b44a/w400.avif",
+          "webp": "/photos/disney/2c54c07b-b971-422f-8f03-03baa613b44a/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/2c54c07b-b971-422f-8f03-03baa613b44a/w800.avif",
+          "webp": "/photos/disney/2c54c07b-b971-422f-8f03-03baa613b44a/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/disney/2c54c07b-b971-422f-8f03-03baa613b44a/w1200.avif",
+          "webp": "/photos/disney/2c54c07b-b971-422f-8f03-03baa613b44a/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/disney/2c54c07b-b971-422f-8f03-03baa613b44a/w1600.avif",
+          "webp": "/photos/disney/2c54c07b-b971-422f-8f03-03baa613b44a/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/disney/2c54c07b-b971-422f-8f03-03baa613b44a/w2400.avif",
+          "webp": "/photos/disney/2c54c07b-b971-422f-8f03-03baa613b44a/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/disney/2c54c07b-b971-422f-8f03-03baa613b44a/w5700.avif",
+          "webp": "/photos/disney/2c54c07b-b971-422f-8f03-03baa613b44a/w5700.webp"
+        }
+      },
+      "dominantColor": "#908b89",
+      "addedAt": "2026-12-03T17:17:00.534Z"
+    },
+    {
+      "id": "album-mx76yy20/dedd0e63-e470-43e0-83a1-8f38556e1d38",
+      "category": "album-mx76yy20",
+      "filename": "dedd0e63-e470-43e0-83a1-8f38556e1d38.jpeg",
+      "title": "松茸虾球",
+      "alt": "浅色餐盘里盛着浅金色块状食材，搭配红绿椒和深色配菜。",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-02",
+      "dateSource": "exif",
+      "width": 4284,
+      "height": 5712,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mx76yy20/dedd0e63-e470-43e0-83a1-8f38556e1d38/w400.avif",
+          "webp": "/photos/album-mx76yy20/dedd0e63-e470-43e0-83a1-8f38556e1d38/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mx76yy20/dedd0e63-e470-43e0-83a1-8f38556e1d38/w800.avif",
+          "webp": "/photos/album-mx76yy20/dedd0e63-e470-43e0-83a1-8f38556e1d38/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mx76yy20/dedd0e63-e470-43e0-83a1-8f38556e1d38/w1200.avif",
+          "webp": "/photos/album-mx76yy20/dedd0e63-e470-43e0-83a1-8f38556e1d38/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mx76yy20/dedd0e63-e470-43e0-83a1-8f38556e1d38/w1600.avif",
+          "webp": "/photos/album-mx76yy20/dedd0e63-e470-43e0-83a1-8f38556e1d38/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mx76yy20/dedd0e63-e470-43e0-83a1-8f38556e1d38/w2400.avif",
+          "webp": "/photos/album-mx76yy20/dedd0e63-e470-43e0-83a1-8f38556e1d38/w2400.webp"
+        },
+        "4200": {
+          "avif": "/photos/album-mx76yy20/dedd0e63-e470-43e0-83a1-8f38556e1d38/w4200.avif",
+          "webp": "/photos/album-mx76yy20/dedd0e63-e470-43e0-83a1-8f38556e1d38/w4200.webp"
+        }
+      },
+      "dominantColor": "#a28672",
+      "addedAt": "2026-12-03T17:19:42.490Z"
+    },
+    {
+      "id": "album-mx76yy20/63159301-d81a-4ab2-b79b-aebbc9514c1f",
+      "category": "album-mx76yy20",
+      "filename": "63159301-d81a-4ab2-b79b-aebbc9514c1f.jpeg",
+      "title": "扇子肉",
+      "alt": "深色圆盘里的炒菜铺着红椒碎和绿色香草，放在深色餐桌上。",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-02",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mx76yy20/63159301-d81a-4ab2-b79b-aebbc9514c1f/w400.avif",
+          "webp": "/photos/album-mx76yy20/63159301-d81a-4ab2-b79b-aebbc9514c1f/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mx76yy20/63159301-d81a-4ab2-b79b-aebbc9514c1f/w800.avif",
+          "webp": "/photos/album-mx76yy20/63159301-d81a-4ab2-b79b-aebbc9514c1f/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mx76yy20/63159301-d81a-4ab2-b79b-aebbc9514c1f/w1200.avif",
+          "webp": "/photos/album-mx76yy20/63159301-d81a-4ab2-b79b-aebbc9514c1f/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mx76yy20/63159301-d81a-4ab2-b79b-aebbc9514c1f/w1600.avif",
+          "webp": "/photos/album-mx76yy20/63159301-d81a-4ab2-b79b-aebbc9514c1f/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mx76yy20/63159301-d81a-4ab2-b79b-aebbc9514c1f/w2400.avif",
+          "webp": "/photos/album-mx76yy20/63159301-d81a-4ab2-b79b-aebbc9514c1f/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/album-mx76yy20/63159301-d81a-4ab2-b79b-aebbc9514c1f/w5700.avif",
+          "webp": "/photos/album-mx76yy20/63159301-d81a-4ab2-b79b-aebbc9514c1f/w5700.webp"
+        }
+      },
+      "dominantColor": "#8f613e",
+      "addedAt": "2026-12-03T17:20:01.349Z"
+    },
+    {
+      "id": "album-mx76yy20/767f32ab-c0fc-4885-8a2c-1926213582c2",
+      "category": "album-mx76yy20",
+      "filename": "767f32ab-c0fc-4885-8a2c-1926213582c2.jpeg",
+      "title": "舂鸡蛋",
+      "alt": "浅色碗里盛着橙红色菜肴，旁边摆着深绿配菜和红色小块。",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-02",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mx76yy20/767f32ab-c0fc-4885-8a2c-1926213582c2/w400.avif",
+          "webp": "/photos/album-mx76yy20/767f32ab-c0fc-4885-8a2c-1926213582c2/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mx76yy20/767f32ab-c0fc-4885-8a2c-1926213582c2/w800.avif",
+          "webp": "/photos/album-mx76yy20/767f32ab-c0fc-4885-8a2c-1926213582c2/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mx76yy20/767f32ab-c0fc-4885-8a2c-1926213582c2/w1200.avif",
+          "webp": "/photos/album-mx76yy20/767f32ab-c0fc-4885-8a2c-1926213582c2/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mx76yy20/767f32ab-c0fc-4885-8a2c-1926213582c2/w1600.avif",
+          "webp": "/photos/album-mx76yy20/767f32ab-c0fc-4885-8a2c-1926213582c2/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mx76yy20/767f32ab-c0fc-4885-8a2c-1926213582c2/w2400.avif",
+          "webp": "/photos/album-mx76yy20/767f32ab-c0fc-4885-8a2c-1926213582c2/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/album-mx76yy20/767f32ab-c0fc-4885-8a2c-1926213582c2/w5700.avif",
+          "webp": "/photos/album-mx76yy20/767f32ab-c0fc-4885-8a2c-1926213582c2/w5700.webp"
+        }
+      },
+      "dominantColor": "#966d57",
+      "addedAt": "2026-12-03T17:20:18.524Z"
+    },
+    {
+      "id": "photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e",
+      "category": "photography",
+      "filename": "1bf066a5-394e-4f3b-b629-a181f41a3b2e.jpeg",
+      "title": "兰香湖",
+      "alt": "10km骑行",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-01",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w400.avif",
+          "webp": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w800.avif",
+          "webp": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w1200.avif",
+          "webp": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w1600.avif",
+          "webp": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w2400.avif",
+          "webp": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w5700.avif",
+          "webp": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w5700.webp"
+        }
+      },
+      "dominantColor": "#7389a6",
+      "addedAt": "2026-12-04T09:37:20.003Z"
+    },
+    {
+      "id": "photography/1d0609ce-6047-4458-b689-784da82085b1",
+      "category": "photography",
+      "filename": "1d0609ce-6047-4458-b689-784da82085b1.jpeg",
+      "title": "兰香湖",
+      "alt": "10km骑行",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-01",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w400.avif",
+          "webp": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w800.avif",
+          "webp": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w1200.avif",
+          "webp": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w1600.avif",
+          "webp": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w2400.avif",
+          "webp": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w5700.avif",
+          "webp": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w5700.webp"
+        }
+      },
+      "dominantColor": "#637b9c",
+      "addedAt": "2026-12-04T09:37:31.639Z"
+    },
+    {
+      "id": "photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee",
+      "category": "photography",
+      "filename": "3cff9efc-c86e-4cd3-993b-a2f42c5852ee.jpeg",
+      "title": "校内小河",
+      "alt": "河面上有划船队",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-11-30",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w400.avif",
+          "webp": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w800.avif",
+          "webp": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w1200.avif",
+          "webp": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w1600.avif",
+          "webp": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w2400.avif",
+          "webp": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w5700.avif",
+          "webp": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w5700.webp"
+        }
+      },
+      "dominantColor": "#84888d",
+      "addedAt": "2026-12-04T09:37:57.154Z"
+    },
+    {
+      "id": "photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3",
+      "category": "photography",
+      "filename": "b7a5f896-d3d9-4037-8964-4de71a78b9e3.jpeg",
+      "title": "致远湖",
+      "alt": "致远湖畔的长椅上常常有人发呆，一个人或者两个人",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-11-30",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w400.avif",
+          "webp": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w800.avif",
+          "webp": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w1200.avif",
+          "webp": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w1600.avif",
+          "webp": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w2400.avif",
+          "webp": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w5700.avif",
+          "webp": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w5700.webp"
+        }
+      },
+      "dominantColor": "#7a8798",
+      "addedAt": "2026-12-04T09:38:18.640Z"
+    },
+    {
+      "id": "album-mx76yy20/4c8b6a4d-87ba-42a1-9d10-a5d3e005379e",
+      "category": "album-mx76yy20",
+      "filename": "4c8b6a4d-87ba-42a1-9d10-a5d3e005379e.jpeg",
+      "title": "IMG_2333",
+      "alt": "孔雀阿依",
+      "description": "",
+      "featured": true,
+      "takenAt": "2026-12-05",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mx76yy20/4c8b6a4d-87ba-42a1-9d10-a5d3e005379e/w400.avif",
+          "webp": "/photos/album-mx76yy20/4c8b6a4d-87ba-42a1-9d10-a5d3e005379e/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mx76yy20/4c8b6a4d-87ba-42a1-9d10-a5d3e005379e/w800.avif",
+          "webp": "/photos/album-mx76yy20/4c8b6a4d-87ba-42a1-9d10-a5d3e005379e/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mx76yy20/4c8b6a4d-87ba-42a1-9d10-a5d3e005379e/w1200.avif",
+          "webp": "/photos/album-mx76yy20/4c8b6a4d-87ba-42a1-9d10-a5d3e005379e/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mx76yy20/4c8b6a4d-87ba-42a1-9d10-a5d3e005379e/w1600.avif",
+          "webp": "/photos/album-mx76yy20/4c8b6a4d-87ba-42a1-9d10-a5d3e005379e/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mx76yy20/4c8b6a4d-87ba-42a1-9d10-a5d3e005379e/w2400.avif",
+          "webp": "/photos/album-mx76yy20/4c8b6a4d-87ba-42a1-9d10-a5d3e005379e/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/album-mx76yy20/4c8b6a4d-87ba-42a1-9d10-a5d3e005379e/w5700.avif",
+          "webp": "/photos/album-mx76yy20/4c8b6a4d-87ba-42a1-9d10-a5d3e005379e/w5700.webp"
+        }
+      },
+      "dominantColor": "#9d7d54",
+      "addedAt": "2026-12-05T13:42:30.423Z"
+    },
+    {
+      "id": "album-mx76yy20/ec533838-8e65-47a5-aed7-241a05ed7ac4",
+      "category": "album-mx76yy20",
+      "filename": "ec533838-8e65-47a5-aed7-241a05ed7ac4.jpeg",
+      "title": "IMG_2337",
+      "alt": "芒果布丁",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-05",
+      "dateSource": "exif",
+      "width": 4284,
+      "height": 5712,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mx76yy20/ec533838-8e65-47a5-aed7-241a05ed7ac4/w400.avif",
+          "webp": "/photos/album-mx76yy20/ec533838-8e65-47a5-aed7-241a05ed7ac4/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mx76yy20/ec533838-8e65-47a5-aed7-241a05ed7ac4/w800.avif",
+          "webp": "/photos/album-mx76yy20/ec533838-8e65-47a5-aed7-241a05ed7ac4/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mx76yy20/ec533838-8e65-47a5-aed7-241a05ed7ac4/w1200.avif",
+          "webp": "/photos/album-mx76yy20/ec533838-8e65-47a5-aed7-241a05ed7ac4/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mx76yy20/ec533838-8e65-47a5-aed7-241a05ed7ac4/w1600.avif",
+          "webp": "/photos/album-mx76yy20/ec533838-8e65-47a5-aed7-241a05ed7ac4/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mx76yy20/ec533838-8e65-47a5-aed7-241a05ed7ac4/w2400.avif",
+          "webp": "/photos/album-mx76yy20/ec533838-8e65-47a5-aed7-241a05ed7ac4/w2400.webp"
+        },
+        "4200": {
+          "avif": "/photos/album-mx76yy20/ec533838-8e65-47a5-aed7-241a05ed7ac4/w4200.avif",
+          "webp": "/photos/album-mx76yy20/ec533838-8e65-47a5-aed7-241a05ed7ac4/w4200.webp"
+        }
+      },
+      "dominantColor": "#a47550",
+      "addedAt": "2026-12-05T13:43:16.798Z"
+    },
+    {
+      "id": "album-mx76yy20/9d37039c-3203-4b6d-bd78-08bb36975e77",
+      "category": "album-mx76yy20",
+      "filename": "9d37039c-3203-4b6d-bd78-08bb36975e77.jpeg",
+      "title": "IMG_2334",
+      "alt": "番茄红三丁",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-05",
+      "dateSource": "exif",
+      "width": 4284,
+      "height": 5712,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mx76yy20/9d37039c-3203-4b6d-bd78-08bb36975e77/w400.avif",
+          "webp": "/photos/album-mx76yy20/9d37039c-3203-4b6d-bd78-08bb36975e77/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mx76yy20/9d37039c-3203-4b6d-bd78-08bb36975e77/w800.avif",
+          "webp": "/photos/album-mx76yy20/9d37039c-3203-4b6d-bd78-08bb36975e77/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mx76yy20/9d37039c-3203-4b6d-bd78-08bb36975e77/w1200.avif",
+          "webp": "/photos/album-mx76yy20/9d37039c-3203-4b6d-bd78-08bb36975e77/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mx76yy20/9d37039c-3203-4b6d-bd78-08bb36975e77/w1600.avif",
+          "webp": "/photos/album-mx76yy20/9d37039c-3203-4b6d-bd78-08bb36975e77/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mx76yy20/9d37039c-3203-4b6d-bd78-08bb36975e77/w2400.avif",
+          "webp": "/photos/album-mx76yy20/9d37039c-3203-4b6d-bd78-08bb36975e77/w2400.webp"
+        },
+        "4200": {
+          "avif": "/photos/album-mx76yy20/9d37039c-3203-4b6d-bd78-08bb36975e77/w4200.avif",
+          "webp": "/photos/album-mx76yy20/9d37039c-3203-4b6d-bd78-08bb36975e77/w4200.webp"
+        }
+      },
+      "dominantColor": "#9f7759",
+      "addedAt": "2026-12-05T13:43:45.204Z"
+    },
+    {
+      "id": "album-mx76yy20/b73a939b-29d8-48d9-b5ee-0b319be04300",
+      "category": "album-mx76yy20",
+      "filename": "b73a939b-29d8-48d9-b5ee-0b319be04300.jpeg",
+      "title": "IMG_2335",
+      "alt": "美味山楂汁",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-05",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mx76yy20/b73a939b-29d8-48d9-b5ee-0b319be04300/w400.avif",
+          "webp": "/photos/album-mx76yy20/b73a939b-29d8-48d9-b5ee-0b319be04300/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mx76yy20/b73a939b-29d8-48d9-b5ee-0b319be04300/w800.avif",
+          "webp": "/photos/album-mx76yy20/b73a939b-29d8-48d9-b5ee-0b319be04300/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mx76yy20/b73a939b-29d8-48d9-b5ee-0b319be04300/w1200.avif",
+          "webp": "/photos/album-mx76yy20/b73a939b-29d8-48d9-b5ee-0b319be04300/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mx76yy20/b73a939b-29d8-48d9-b5ee-0b319be04300/w1600.avif",
+          "webp": "/photos/album-mx76yy20/b73a939b-29d8-48d9-b5ee-0b319be04300/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mx76yy20/b73a939b-29d8-48d9-b5ee-0b319be04300/w2400.avif",
+          "webp": "/photos/album-mx76yy20/b73a939b-29d8-48d9-b5ee-0b319be04300/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/album-mx76yy20/b73a939b-29d8-48d9-b5ee-0b319be04300/w5700.avif",
+          "webp": "/photos/album-mx76yy20/b73a939b-29d8-48d9-b5ee-0b319be04300/w5700.webp"
+        }
+      },
+      "dominantColor": "#996c55",
+      "addedAt": "2026-12-05T13:44:58.907Z"
+    },
+    {
+      "id": "cycling/16e14bf2-04bc-4f76-ba4f-16de4b65190b",
+      "category": "cycling",
+      "filename": "16e14bf2-04bc-4f76-ba4f-16de4b65190b.jpeg",
+      "title": "骑行",
+      "alt": "dji_export_20261204_photo_0001",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-05",
+      "dateSource": "mtime",
+      "width": 1920,
+      "height": 1080,
+      "src": {
+        "400": {
+          "avif": "/photos/cycling/16e14bf2-04bc-4f76-ba4f-16de4b65190b/w400.avif",
+          "webp": "/photos/cycling/16e14bf2-04bc-4f76-ba4f-16de4b65190b/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/cycling/16e14bf2-04bc-4f76-ba4f-16de4b65190b/w800.avif",
+          "webp": "/photos/cycling/16e14bf2-04bc-4f76-ba4f-16de4b65190b/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/cycling/16e14bf2-04bc-4f76-ba4f-16de4b65190b/w1200.avif",
+          "webp": "/photos/cycling/16e14bf2-04bc-4f76-ba4f-16de4b65190b/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/cycling/16e14bf2-04bc-4f76-ba4f-16de4b65190b/w1600.avif",
+          "webp": "/photos/cycling/16e14bf2-04bc-4f76-ba4f-16de4b65190b/w1600.webp"
+        }
+      },
+      "dominantColor": "#676a6b",
+      "addedAt": "2026-12-05T13:47:48.321Z"
+    },
+    {
+      "id": "cycling/7382d676-023b-49ef-96a8-213c776ecd5e",
+      "category": "cycling",
+      "filename": "7382d676-023b-49ef-96a8-213c776ecd5e.jpeg",
+      "title": "骑行",
+      "alt": "dji_export_20261204_photo_0002",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-05",
+      "dateSource": "mtime",
+      "width": 1920,
+      "height": 1080,
+      "src": {
+        "400": {
+          "avif": "/photos/cycling/7382d676-023b-49ef-96a8-213c776ecd5e/w400.avif",
+          "webp": "/photos/cycling/7382d676-023b-49ef-96a8-213c776ecd5e/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/cycling/7382d676-023b-49ef-96a8-213c776ecd5e/w800.avif",
+          "webp": "/photos/cycling/7382d676-023b-49ef-96a8-213c776ecd5e/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/cycling/7382d676-023b-49ef-96a8-213c776ecd5e/w1200.avif",
+          "webp": "/photos/cycling/7382d676-023b-49ef-96a8-213c776ecd5e/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/cycling/7382d676-023b-49ef-96a8-213c776ecd5e/w1600.avif",
+          "webp": "/photos/cycling/7382d676-023b-49ef-96a8-213c776ecd5e/w1600.webp"
+        }
+      },
+      "dominantColor": "#67686c",
+      "addedAt": "2026-12-05T13:47:50.212Z"
+    },
+    {
+      "id": "cycling/05a279ad-89c8-4c4d-bf53-7edf084dc6b9",
+      "category": "cycling",
+      "filename": "05a279ad-89c8-4c4d-bf53-7edf084dc6b9.jpeg",
+      "title": "骑行",
+      "alt": "dji_export_20261204_photo_0003",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-05",
+      "dateSource": "mtime",
+      "width": 1920,
+      "height": 1080,
+      "src": {
+        "400": {
+          "avif": "/photos/cycling/05a279ad-89c8-4c4d-bf53-7edf084dc6b9/w400.avif",
+          "webp": "/photos/cycling/05a279ad-89c8-4c4d-bf53-7edf084dc6b9/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/cycling/05a279ad-89c8-4c4d-bf53-7edf084dc6b9/w800.avif",
+          "webp": "/photos/cycling/05a279ad-89c8-4c4d-bf53-7edf084dc6b9/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/cycling/05a279ad-89c8-4c4d-bf53-7edf084dc6b9/w1200.avif",
+          "webp": "/photos/cycling/05a279ad-89c8-4c4d-bf53-7edf084dc6b9/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/cycling/05a279ad-89c8-4c4d-bf53-7edf084dc6b9/w1600.avif",
+          "webp": "/photos/cycling/05a279ad-89c8-4c4d-bf53-7edf084dc6b9/w1600.webp"
+        }
+      },
+      "dominantColor": "#56514b",
+      "addedAt": "2026-12-05T13:47:53.148Z"
+    },
+    {
+      "id": "travel/c370cde7-f742-4f65-a121-f7a9f956db11",
+      "category": "travel",
+      "filename": "c370cde7-f742-4f65-a121-f7a9f956db11.jpeg",
+      "title": "上山路上",
+      "alt": "FA8852F3-17F6-4672-9327-F7C05943D9F3_1_105_c",
+      "description": "",
+      "featured": false,
+      "takenAt": "2024-01-24",
+      "dateSource": "exif",
+      "width": 1024,
+      "height": 768,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/c370cde7-f742-4f65-a121-f7a9f956db11/w400.avif",
+          "webp": "/photos/travel/c370cde7-f742-4f65-a121-f7a9f956db11/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/c370cde7-f742-4f65-a121-f7a9f956db11/w800.avif",
+          "webp": "/photos/travel/c370cde7-f742-4f65-a121-f7a9f956db11/w800.webp"
+        }
+      },
+      "dominantColor": "#686267",
+      "addedAt": "2026-12-05T13:56:13.547Z",
+      "order": 4
+    },
+    {
+      "id": "travel/8f870b86-ce99-4be7-b1f0-6a1123f76969",
+      "category": "travel",
+      "filename": "8f870b86-ce99-4be7-b1f0-6a1123f76969.jpeg",
+      "title": "山顶",
+      "alt": "EE385677-93C4-4A7C-A4B3-6F6C8018F239_1_105_c",
+      "description": "",
+      "featured": true,
+      "takenAt": "2024-01-24",
+      "dateSource": "exif",
+      "width": 1024,
+      "height": 768,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/8f870b86-ce99-4be7-b1f0-6a1123f76969/w400.avif",
+          "webp": "/photos/travel/8f870b86-ce99-4be7-b1f0-6a1123f76969/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/8f870b86-ce99-4be7-b1f0-6a1123f76969/w800.avif",
+          "webp": "/photos/travel/8f870b86-ce99-4be7-b1f0-6a1123f76969/w800.webp"
+        }
+      },
+      "dominantColor": "#5f81ab",
+      "addedAt": "2026-12-05T13:56:14.464Z",
+      "order": 0
+    },
+    {
+      "id": "travel/2afe9140-b9f9-4f8b-83ad-dcc8f58cab85",
+      "category": "travel",
+      "filename": "2afe9140-b9f9-4f8b-83ad-dcc8f58cab85.jpeg",
+      "title": "最高峰打开",
+      "alt": "3AAFED78-6B3A-4B5B-B165-A4E6F042717E_1_105_c",
+      "description": "",
+      "featured": true,
+      "takenAt": "2024-01-24",
+      "dateSource": "exif",
+      "width": 768,
+      "height": 1024,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/2afe9140-b9f9-4f8b-83ad-dcc8f58cab85/w400.avif",
+          "webp": "/photos/travel/2afe9140-b9f9-4f8b-83ad-dcc8f58cab85/w400.webp"
+        }
+      },
+      "dominantColor": "#546a85",
+      "addedAt": "2026-12-05T13:56:15.157Z",
+      "order": 2
+    },
+    {
+      "id": "travel/ddef697d-cf55-4b8d-a7d8-4e979739349e",
+      "category": "travel",
+      "filename": "ddef697d-cf55-4b8d-a7d8-4e979739349e.jpeg",
+      "title": "最高峰",
+      "alt": "047FDD1E-0ADF-4502-AD49-AE2547AAA1F0_1_102_o",
+      "description": "",
+      "featured": false,
+      "takenAt": "2024-01-24",
+      "dateSource": "exif",
+      "width": 1536,
+      "height": 2048,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/ddef697d-cf55-4b8d-a7d8-4e979739349e/w400.avif",
+          "webp": "/photos/travel/ddef697d-cf55-4b8d-a7d8-4e979739349e/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/ddef697d-cf55-4b8d-a7d8-4e979739349e/w800.avif",
+          "webp": "/photos/travel/ddef697d-cf55-4b8d-a7d8-4e979739349e/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/ddef697d-cf55-4b8d-a7d8-4e979739349e/w1200.avif",
+          "webp": "/photos/travel/ddef697d-cf55-4b8d-a7d8-4e979739349e/w1200.webp"
+        }
+      },
+      "dominantColor": "#607b99",
+      "addedAt": "2026-12-05T13:56:20.028Z",
+      "order": 1
+    },
+    {
+      "id": "travel/d5e4105a-350c-43da-9316-aaf182268aaa",
+      "category": "travel",
+      "filename": "d5e4105a-350c-43da-9316-aaf182268aaa.jpeg",
+      "title": "泥巴路",
+      "alt": "85956739-145A-47EC-BCFC-754135307A62_1_102_o",
+      "description": "",
+      "featured": false,
+      "takenAt": "2024-01-24",
+      "dateSource": "exif",
+      "width": 1536,
+      "height": 2048,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/d5e4105a-350c-43da-9316-aaf182268aaa/w400.avif",
+          "webp": "/photos/travel/d5e4105a-350c-43da-9316-aaf182268aaa/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/d5e4105a-350c-43da-9316-aaf182268aaa/w800.avif",
+          "webp": "/photos/travel/d5e4105a-350c-43da-9316-aaf182268aaa/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/d5e4105a-350c-43da-9316-aaf182268aaa/w1200.avif",
+          "webp": "/photos/travel/d5e4105a-350c-43da-9316-aaf182268aaa/w1200.webp"
+        }
+      },
+      "dominantColor": "#61758d",
+      "addedAt": "2026-12-05T13:56:25.340Z",
+      "order": 3
+    },
+    {
+      "id": "crafts/8d07388f-aa7c-434b-b497-1ef875585db8",
+      "category": "crafts",
+      "filename": "8d07388f-aa7c-434b-b497-1ef875585db8.jpeg",
+      "title": "9.17 皇帝立国",
+      "alt": "9.17 皇帝立国",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-09-17",
+      "dateSource": "exif",
+      "width": 1024,
+      "height": 768,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/8d07388f-aa7c-434b-b497-1ef875585db8/w400.avif",
+          "webp": "/photos/crafts/8d07388f-aa7c-434b-b497-1ef875585db8/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/8d07388f-aa7c-434b-b497-1ef875585db8/w800.avif",
+          "webp": "/photos/crafts/8d07388f-aa7c-434b-b497-1ef875585db8/w800.webp"
+        }
+      },
+      "dominantColor": "#6a8479",
+      "addedAt": "2026-12-12T15:35:05.571Z"
+    },
+    {
+      "id": "crafts/a734acbf-780d-4576-b2af-6f3751dd7339",
+      "category": "crafts",
+      "filename": "a734acbf-780d-4576-b2af-6f3751dd7339.jpeg",
+      "title": "9.18",
+      "alt": "9.18",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-09-18",
+      "dateSource": "exif",
+      "width": 1024,
+      "height": 768,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/a734acbf-780d-4576-b2af-6f3751dd7339/w400.avif",
+          "webp": "/photos/crafts/a734acbf-780d-4576-b2af-6f3751dd7339/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/a734acbf-780d-4576-b2af-6f3751dd7339/w800.avif",
+          "webp": "/photos/crafts/a734acbf-780d-4576-b2af-6f3751dd7339/w800.webp"
+        }
+      },
+      "dominantColor": "#678279",
+      "addedAt": "2026-12-12T15:35:06.646Z"
+    },
+    {
+      "id": "crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4",
+      "category": "crafts",
+      "filename": "a55912e4-a37c-4468-83ab-8dcf4fe833e4.jpeg",
+      "title": "9.19",
+      "alt": "9.19",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-09-19",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w400.avif",
+          "webp": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w800.avif",
+          "webp": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w1200.avif",
+          "webp": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w1600.avif",
+          "webp": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w2400.avif",
+          "webp": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w5700.avif",
+          "webp": "/photos/crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4/w5700.webp"
+        }
+      },
+      "dominantColor": "#4b8992",
+      "addedAt": "2026-12-12T15:35:27.669Z"
+    },
+    {
+      "id": "crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad",
+      "category": "crafts",
+      "filename": "8aaf3032-85e9-4098-85c6-e40dbfc625ad.jpeg",
+      "title": "9.20",
+      "alt": "9.20",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-09-20",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w400.avif",
+          "webp": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w800.avif",
+          "webp": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w1200.avif",
+          "webp": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w1600.avif",
+          "webp": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w2400.avif",
+          "webp": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w5700.avif",
+          "webp": "/photos/crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad/w5700.webp"
+        }
+      },
+      "dominantColor": "#36909c",
+      "addedAt": "2026-12-12T15:35:50.158Z"
+    },
+    {
+      "id": "disney/688051e1-de71-4802-9a0b-896ba9bf6fff",
+      "category": "disney",
+      "filename": "688051e1-de71-4802-9a0b-896ba9bf6fff.jpeg",
+      "title": "上海欢乐谷大门",
+      "alt": "上海欢乐谷大门",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-12",
+      "dateSource": "exif",
+      "width": 2048,
+      "height": 1536,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w400.avif",
+          "webp": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w800.avif",
+          "webp": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w1200.avif",
+          "webp": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w1600.avif",
+          "webp": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w1600.webp"
+        }
+      },
+      "dominantColor": "#a7a09c",
+      "addedAt": "2026-12-12T15:46:33.359Z"
+    },
+    {
+      "id": "disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa",
+      "category": "disney",
+      "filename": "6e52f4aa-cefa-487a-aba1-c43b5a638faa.jpeg",
+      "title": "蓝月山谷",
+      "alt": "蓝月山谷",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-12",
+      "dateSource": "exif",
+      "width": 2048,
+      "height": 1536,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w400.avif",
+          "webp": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w800.avif",
+          "webp": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w1200.avif",
+          "webp": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w1600.avif",
+          "webp": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w1600.webp"
+        }
+      },
+      "dominantColor": "#4c3f36",
+      "addedAt": "2026-12-12T15:46:37.658Z"
+    },
+    {
+      "id": "disney/1a0ba3ac-78a6-486b-aab0-d515887752c9",
+      "category": "disney",
+      "filename": "1a0ba3ac-78a6-486b-aab0-d515887752c9.jpeg",
+      "title": "脸谱大象",
+      "alt": "脸谱大象",
+      "description": "",
+      "featured": true,
+      "takenAt": "2026-12-12",
+      "dateSource": "exif",
+      "width": 2048,
+      "height": 1536,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w400.avif",
+          "webp": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w800.avif",
+          "webp": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w1200.avif",
+          "webp": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w1600.avif",
+          "webp": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w1600.webp"
+        }
+      },
+      "dominantColor": "#261d15",
+      "addedAt": "2026-12-12T15:46:41.254Z"
+    },
+    {
+      "id": "crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15",
+      "category": "crafts",
+      "filename": "e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15.jpeg",
+      "title": "11.29",
+      "alt": "11.29",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-11-29",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w400.avif",
+          "webp": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w800.avif",
+          "webp": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w1200.avif",
+          "webp": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w1600.avif",
+          "webp": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w2400.avif",
+          "webp": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w5700.avif",
+          "webp": "/photos/crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15/w5700.webp"
+        }
+      },
+      "dominantColor": "#68acaa",
+      "addedAt": "2026-12-12T15:50:26.792Z"
+    },
+    {
+      "id": "garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9",
+      "category": "garden",
+      "filename": "b2156a8e-d5fb-44fc-bf86-13c3cd3451a9.jpeg",
+      "title": "中庭",
+      "alt": "中庭",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-06",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w400.avif",
+          "webp": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w800.avif",
+          "webp": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w1200.avif",
+          "webp": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w1600.avif",
+          "webp": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w2400.avif",
+          "webp": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w5700.avif",
+          "webp": "/photos/garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9/w5700.webp"
+        }
+      },
+      "dominantColor": "#525766",
+      "addedAt": "2026-12-12T16:18:36.494Z"
+    },
+    {
+      "id": "garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d",
+      "category": "garden",
+      "filename": "fb101731-9d20-4aa4-8981-c93cdb5f1f5d.jpeg",
+      "title": "室内",
+      "alt": "室内",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-06",
+      "dateSource": "exif",
+      "width": 4284,
+      "height": 5712,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w400.avif",
+          "webp": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w800.avif",
+          "webp": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w1200.avif",
+          "webp": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w1600.avif",
+          "webp": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w2400.avif",
+          "webp": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w2400.webp"
+        },
+        "4200": {
+          "avif": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w4200.avif",
+          "webp": "/photos/garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d/w4200.webp"
+        }
+      },
+      "dominantColor": "#78624b",
+      "addedAt": "2026-12-12T16:18:59.922Z"
+    },
+    {
+      "id": "garden/c09c8186-8b1b-4840-b0a9-3e006375cad6",
+      "category": "garden",
+      "filename": "c09c8186-8b1b-4840-b0a9-3e006375cad6.png",
+      "title": "古塔借景",
+      "alt": "古塔借景",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-12",
+      "dateSource": "mtime",
+      "width": 2001,
+      "height": 3000,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/c09c8186-8b1b-4840-b0a9-3e006375cad6/w400.avif",
+          "webp": "/photos/garden/c09c8186-8b1b-4840-b0a9-3e006375cad6/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/c09c8186-8b1b-4840-b0a9-3e006375cad6/w800.avif",
+          "webp": "/photos/garden/c09c8186-8b1b-4840-b0a9-3e006375cad6/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/garden/c09c8186-8b1b-4840-b0a9-3e006375cad6/w1200.avif",
+          "webp": "/photos/garden/c09c8186-8b1b-4840-b0a9-3e006375cad6/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/c09c8186-8b1b-4840-b0a9-3e006375cad6/w1600.avif",
+          "webp": "/photos/garden/c09c8186-8b1b-4840-b0a9-3e006375cad6/w1600.webp"
+        }
+      },
+      "dominantColor": "#625d5a",
+      "addedAt": "2026-12-12T16:19:07.145Z"
+    },
+    {
+      "id": "garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6",
+      "category": "garden",
+      "filename": "8ef7782f-eb6c-4b19-9e6c-b704742335f6.jpeg",
+      "title": "庭院",
+      "alt": "庭院",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-06",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w400.avif",
+          "webp": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w800.avif",
+          "webp": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w1200.avif",
+          "webp": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w1600.avif",
+          "webp": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w2400.avif",
+          "webp": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w5700.avif",
+          "webp": "/photos/garden/8ef7782f-eb6c-4b19-9e6c-b704742335f6/w5700.webp"
+        }
+      },
+      "dominantColor": "#897558",
+      "addedAt": "2026-12-12T16:27:03.546Z"
+    },
+    {
+      "id": "garden/a6183672-dae0-4ad0-ba99-2914e49d5adc",
+      "category": "garden",
+      "filename": "a6183672-dae0-4ad0-ba99-2914e49d5adc.jpeg",
+      "title": "云",
+      "alt": "云",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-06",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w400.avif",
+          "webp": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w800.avif",
+          "webp": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w1200.avif",
+          "webp": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w1600.avif",
+          "webp": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w2400.avif",
+          "webp": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w3000.avif",
+          "webp": "/photos/garden/a6183672-dae0-4ad0-ba99-2914e49d5adc/w3000.webp"
+        }
+      },
+      "dominantColor": "#757270",
+      "addedAt": "2026-12-12T16:27:14.671Z"
+    },
+    {
+      "id": "garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0",
+      "category": "garden",
+      "filename": "700e0027-3590-43cb-aadb-a35dfa8f3dd0.jpeg",
+      "title": "内座",
+      "alt": "内座",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-06",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w400.avif",
+          "webp": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w800.avif",
+          "webp": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w1200.avif",
+          "webp": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w1600.avif",
+          "webp": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w2400.avif",
+          "webp": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w5700.avif",
+          "webp": "/photos/garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0/w5700.webp"
+        }
+      },
+      "dominantColor": "#857269",
+      "addedAt": "2026-12-12T16:27:33.162Z"
+    },
+    {
+      "id": "garden/1227479a-00f5-4b43-893c-3fe979a6fe87",
+      "category": "garden",
+      "filename": "1227479a-00f5-4b43-893c-3fe979a6fe87.jpeg",
+      "title": "内座",
+      "alt": "内座",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-06",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w400.avif",
+          "webp": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w800.avif",
+          "webp": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w1200.avif",
+          "webp": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w1600.avif",
+          "webp": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w2400.avif",
+          "webp": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w5700.avif",
+          "webp": "/photos/garden/1227479a-00f5-4b43-893c-3fe979a6fe87/w5700.webp"
+        }
+      },
+      "dominantColor": "#857269",
+      "addedAt": "2026-12-12T16:28:42.983Z"
+    },
+    {
+      "id": "travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f",
+      "category": "travel",
+      "filename": "c7d5b379-d6a7-436c-a6c5-7889ee6ab06f.jpeg",
+      "title": "俯瞰山顶",
+      "alt": "俯瞰山顶",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-02-14",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w400.avif",
+          "webp": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w800.avif",
+          "webp": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w1200.avif",
+          "webp": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w1600.avif",
+          "webp": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w2400.avif",
+          "webp": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w5700.avif",
+          "webp": "/photos/travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f/w5700.webp"
+        }
+      },
+      "dominantColor": "#7e8891",
+      "addedAt": "2026-12-12T16:30:17.616Z",
+      "order": 5
+    },
+    {
+      "id": "travel/aa2d4d45-4ee9-479f-802f-476db3c22161",
+      "category": "travel",
+      "filename": "aa2d4d45-4ee9-479f-802f-476db3c22161.jpeg",
+      "title": "玛尼堆",
+      "alt": "玛尼堆",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-02-14",
+      "dateSource": "exif",
+      "width": 4284,
+      "height": 5712,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w400.avif",
+          "webp": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w800.avif",
+          "webp": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w1200.avif",
+          "webp": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w1600.avif",
+          "webp": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w2400.avif",
+          "webp": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w2400.webp"
+        },
+        "4200": {
+          "avif": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w4200.avif",
+          "webp": "/photos/travel/aa2d4d45-4ee9-479f-802f-476db3c22161/w4200.webp"
+        }
+      },
+      "dominantColor": "#8e8c8a",
+      "addedAt": "2026-12-12T16:31:33.988Z",
+      "order": 10
+    },
+    {
+      "id": "travel/fbf53c60-2289-4151-ad23-f6417b656f18",
+      "category": "travel",
+      "filename": "fbf53c60-2289-4151-ad23-f6417b656f18.jpeg",
+      "title": "可见度“超棒”",
+      "alt": "可见度“超棒”",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-02-14",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w400.avif",
+          "webp": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w800.avif",
+          "webp": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w1200.avif",
+          "webp": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w1600.avif",
+          "webp": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w2400.avif",
+          "webp": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w5700.avif",
+          "webp": "/photos/travel/fbf53c60-2289-4151-ad23-f6417b656f18/w5700.webp"
+        }
+      },
+      "dominantColor": "#a59e98",
+      "addedAt": "2026-12-12T16:32:44.714Z",
+      "order": 12
+    },
+    {
+      "id": "travel/841c220d-d6c7-4144-80a3-66522372ed8e",
+      "category": "travel",
+      "filename": "841c220d-d6c7-4144-80a3-66522372ed8e.jpeg",
+      "title": "命苦",
+      "alt": "命苦",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-02-14",
+      "dateSource": "exif",
+      "width": 4284,
+      "height": 5712,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w400.avif",
+          "webp": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w800.avif",
+          "webp": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w1200.avif",
+          "webp": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w1600.avif",
+          "webp": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w2400.avif",
+          "webp": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w2400.webp"
+        },
+        "4200": {
+          "avif": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w4200.avif",
+          "webp": "/photos/travel/841c220d-d6c7-4144-80a3-66522372ed8e/w4200.webp"
+        }
+      },
+      "dominantColor": "#857e7d",
+      "addedAt": "2026-12-12T16:33:30.473Z",
+      "order": 8
+    },
+    {
+      "id": "travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43",
+      "category": "travel",
+      "filename": "b1b5fab2-4e59-4fcd-9ac1-3aa902927b43.jpeg",
+      "title": "下雨糟透了",
+      "alt": "下雨糟透了",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-02-13",
+      "dateSource": "exif",
+      "width": 4284,
+      "height": 5712,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w400.avif",
+          "webp": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w800.avif",
+          "webp": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w1200.avif",
+          "webp": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w1600.avif",
+          "webp": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w2400.avif",
+          "webp": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w2400.webp"
+        },
+        "4200": {
+          "avif": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w4200.avif",
+          "webp": "/photos/travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43/w4200.webp"
+        }
+      },
+      "dominantColor": "#92877a",
+      "addedAt": "2026-12-12T16:34:17.029Z",
+      "order": 7
+    },
+    {
+      "id": "travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc",
+      "category": "travel",
+      "filename": "a9c3fa73-73c3-4e73-82f2-199ef42dcecc.jpeg",
+      "title": "迎客松",
+      "alt": "迎客松",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-02-14",
+      "dateSource": "exif",
+      "width": 4284,
+      "height": 5712,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w400.avif",
+          "webp": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w800.avif",
+          "webp": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w1200.avif",
+          "webp": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w1600.avif",
+          "webp": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w2400.avif",
+          "webp": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w2400.webp"
+        },
+        "4200": {
+          "avif": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w4200.avif",
+          "webp": "/photos/travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc/w4200.webp"
+        }
+      },
+      "dominantColor": "#979ca1",
+      "addedAt": "2026-12-12T16:34:50.300Z",
+      "order": 9
+    },
+    {
+      "id": "travel/d2fcaabf-8114-4461-ae1c-a85592bf9595",
+      "category": "travel",
+      "filename": "d2fcaabf-8114-4461-ae1c-a85592bf9595.jpeg",
+      "title": "俯瞰山脚",
+      "alt": "俯瞰山脚",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-02-14",
+      "dateSource": "exif",
+      "width": 4284,
+      "height": 5712,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w400.avif",
+          "webp": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w800.avif",
+          "webp": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w1200.avif",
+          "webp": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w1600.avif",
+          "webp": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w2400.avif",
+          "webp": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w2400.webp"
+        },
+        "4200": {
+          "avif": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w4200.avif",
+          "webp": "/photos/travel/d2fcaabf-8114-4461-ae1c-a85592bf9595/w4200.webp"
+        }
+      },
+      "dominantColor": "#6e8396",
+      "addedAt": "2026-12-12T16:36:01.384Z",
+      "order": 6
+    },
+    {
+      "id": "garden/327444c8-d425-4c13-a19c-67179a0b2a8c",
+      "category": "garden",
+      "filename": "327444c8-d425-4c13-a19c-67179a0b2a8c.jpeg",
+      "title": "庭院",
+      "alt": "庭院",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-06",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w400.avif",
+          "webp": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w800.avif",
+          "webp": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w1200.avif",
+          "webp": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w1600.avif",
+          "webp": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w2400.avif",
+          "webp": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w5700.avif",
+          "webp": "/photos/garden/327444c8-d425-4c13-a19c-67179a0b2a8c/w5700.webp"
+        }
+      },
+      "dominantColor": "#717076",
+      "addedAt": "2026-12-12T16:38:18.163Z"
+    },
+    {
+      "id": "travel/7511c1fb-be66-49c4-ba18-2eef269c0368",
+      "category": "travel",
+      "filename": "7511c1fb-be66-49c4-ba18-2eef269c0368.jpeg",
+      "title": "山顶",
+      "alt": "山顶",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-12-09",
+      "dateSource": "exif",
+      "width": 4640,
+      "height": 2608,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/7511c1fb-be66-49c4-ba18-2eef269c0368/w400.avif",
+          "webp": "/photos/travel/7511c1fb-be66-49c4-ba18-2eef269c0368/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/7511c1fb-be66-49c4-ba18-2eef269c0368/w800.avif",
+          "webp": "/photos/travel/7511c1fb-be66-49c4-ba18-2eef269c0368/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/7511c1fb-be66-49c4-ba18-2eef269c0368/w1200.avif",
+          "webp": "/photos/travel/7511c1fb-be66-49c4-ba18-2eef269c0368/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/7511c1fb-be66-49c4-ba18-2eef269c0368/w1600.avif",
+          "webp": "/photos/travel/7511c1fb-be66-49c4-ba18-2eef269c0368/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/7511c1fb-be66-49c4-ba18-2eef269c0368/w2400.avif",
+          "webp": "/photos/travel/7511c1fb-be66-49c4-ba18-2eef269c0368/w2400.webp"
+        },
+        "4600": {
+          "avif": "/photos/travel/7511c1fb-be66-49c4-ba18-2eef269c0368/w4600.avif",
+          "webp": "/photos/travel/7511c1fb-be66-49c4-ba18-2eef269c0368/w4600.webp"
+        }
+      },
+      "dominantColor": "#767981",
+      "addedAt": "2026-12-12T16:59:05.511Z"
+    },
+    {
+      "id": "travel/b169f0c1-4728-454b-9014-4231e21d49f3",
+      "category": "travel",
+      "filename": "b169f0c1-4728-454b-9014-4231e21d49f3.jpeg",
+      "title": "营地",
+      "alt": "营地",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-12-10",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/b169f0c1-4728-454b-9014-4231e21d49f3/w400.avif",
+          "webp": "/photos/travel/b169f0c1-4728-454b-9014-4231e21d49f3/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/b169f0c1-4728-454b-9014-4231e21d49f3/w800.avif",
+          "webp": "/photos/travel/b169f0c1-4728-454b-9014-4231e21d49f3/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/b169f0c1-4728-454b-9014-4231e21d49f3/w1200.avif",
+          "webp": "/photos/travel/b169f0c1-4728-454b-9014-4231e21d49f3/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/b169f0c1-4728-454b-9014-4231e21d49f3/w1600.avif",
+          "webp": "/photos/travel/b169f0c1-4728-454b-9014-4231e21d49f3/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/b169f0c1-4728-454b-9014-4231e21d49f3/w2400.avif",
+          "webp": "/photos/travel/b169f0c1-4728-454b-9014-4231e21d49f3/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/travel/b169f0c1-4728-454b-9014-4231e21d49f3/w4000.avif",
+          "webp": "/photos/travel/b169f0c1-4728-454b-9014-4231e21d49f3/w4000.webp"
+        }
+      },
+      "dominantColor": "#686e67",
+      "addedAt": "2026-12-12T16:59:09.318Z"
+    },
+    {
+      "id": "travel/fae2cabe-8152-4859-947b-061f2b3b3028",
+      "category": "travel",
+      "filename": "fae2cabe-8152-4859-947b-061f2b3b3028.jpeg",
+      "title": "火箭哥",
+      "alt": "火箭哥",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-12-09",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/fae2cabe-8152-4859-947b-061f2b3b3028/w400.avif",
+          "webp": "/photos/travel/fae2cabe-8152-4859-947b-061f2b3b3028/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/fae2cabe-8152-4859-947b-061f2b3b3028/w800.avif",
+          "webp": "/photos/travel/fae2cabe-8152-4859-947b-061f2b3b3028/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/fae2cabe-8152-4859-947b-061f2b3b3028/w1200.avif",
+          "webp": "/photos/travel/fae2cabe-8152-4859-947b-061f2b3b3028/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/fae2cabe-8152-4859-947b-061f2b3b3028/w1600.avif",
+          "webp": "/photos/travel/fae2cabe-8152-4859-947b-061f2b3b3028/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/fae2cabe-8152-4859-947b-061f2b3b3028/w2400.avif",
+          "webp": "/photos/travel/fae2cabe-8152-4859-947b-061f2b3b3028/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/travel/fae2cabe-8152-4859-947b-061f2b3b3028/w4000.avif",
+          "webp": "/photos/travel/fae2cabe-8152-4859-947b-061f2b3b3028/w4000.webp"
+        }
+      },
+      "dominantColor": "#7a8790",
+      "addedAt": "2026-12-12T16:59:12.952Z"
+    },
+    {
+      "id": "travel/ff1762f5-63f3-486d-86d8-0359e513bd2d",
+      "category": "travel",
+      "filename": "ff1762f5-63f3-486d-86d8-0359e513bd2d.jpeg",
+      "title": "山顶",
+      "alt": "山顶",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-12-09",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/ff1762f5-63f3-486d-86d8-0359e513bd2d/w400.avif",
+          "webp": "/photos/travel/ff1762f5-63f3-486d-86d8-0359e513bd2d/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/ff1762f5-63f3-486d-86d8-0359e513bd2d/w800.avif",
+          "webp": "/photos/travel/ff1762f5-63f3-486d-86d8-0359e513bd2d/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/ff1762f5-63f3-486d-86d8-0359e513bd2d/w1200.avif",
+          "webp": "/photos/travel/ff1762f5-63f3-486d-86d8-0359e513bd2d/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/ff1762f5-63f3-486d-86d8-0359e513bd2d/w1600.avif",
+          "webp": "/photos/travel/ff1762f5-63f3-486d-86d8-0359e513bd2d/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/ff1762f5-63f3-486d-86d8-0359e513bd2d/w2400.avif",
+          "webp": "/photos/travel/ff1762f5-63f3-486d-86d8-0359e513bd2d/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/travel/ff1762f5-63f3-486d-86d8-0359e513bd2d/w4000.avif",
+          "webp": "/photos/travel/ff1762f5-63f3-486d-86d8-0359e513bd2d/w4000.webp"
+        }
+      },
+      "dominantColor": "#798c9d",
+      "addedAt": "2026-12-12T16:59:15.887Z"
+    },
+    {
+      "id": "travel/51fcc8ee-f4b5-4e7b-9905-2455ae4a5a61",
+      "category": "travel",
+      "filename": "51fcc8ee-f4b5-4e7b-9905-2455ae4a5a61.jpeg",
+      "title": "营地",
+      "alt": "营地",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-12-09",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/51fcc8ee-f4b5-4e7b-9905-2455ae4a5a61/w400.avif",
+          "webp": "/photos/travel/51fcc8ee-f4b5-4e7b-9905-2455ae4a5a61/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/51fcc8ee-f4b5-4e7b-9905-2455ae4a5a61/w800.avif",
+          "webp": "/photos/travel/51fcc8ee-f4b5-4e7b-9905-2455ae4a5a61/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/51fcc8ee-f4b5-4e7b-9905-2455ae4a5a61/w1200.avif",
+          "webp": "/photos/travel/51fcc8ee-f4b5-4e7b-9905-2455ae4a5a61/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/51fcc8ee-f4b5-4e7b-9905-2455ae4a5a61/w1600.avif",
+          "webp": "/photos/travel/51fcc8ee-f4b5-4e7b-9905-2455ae4a5a61/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/51fcc8ee-f4b5-4e7b-9905-2455ae4a5a61/w2400.avif",
+          "webp": "/photos/travel/51fcc8ee-f4b5-4e7b-9905-2455ae4a5a61/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/travel/51fcc8ee-f4b5-4e7b-9905-2455ae4a5a61/w4000.avif",
+          "webp": "/photos/travel/51fcc8ee-f4b5-4e7b-9905-2455ae4a5a61/w4000.webp"
+        }
+      },
+      "dominantColor": "#828c90",
+      "addedAt": "2026-12-12T16:59:19.523Z"
+    },
+    {
+      "id": "travel/a18f5042-81cc-4184-ab33-64dd6741032b",
+      "category": "travel",
+      "filename": "a18f5042-81cc-4184-ab33-64dd6741032b.jpeg",
+      "title": "山间云雾",
+      "alt": "山间云雾",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-12-09",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/a18f5042-81cc-4184-ab33-64dd6741032b/w400.avif",
+          "webp": "/photos/travel/a18f5042-81cc-4184-ab33-64dd6741032b/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/a18f5042-81cc-4184-ab33-64dd6741032b/w800.avif",
+          "webp": "/photos/travel/a18f5042-81cc-4184-ab33-64dd6741032b/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/a18f5042-81cc-4184-ab33-64dd6741032b/w1200.avif",
+          "webp": "/photos/travel/a18f5042-81cc-4184-ab33-64dd6741032b/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/a18f5042-81cc-4184-ab33-64dd6741032b/w1600.avif",
+          "webp": "/photos/travel/a18f5042-81cc-4184-ab33-64dd6741032b/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/a18f5042-81cc-4184-ab33-64dd6741032b/w2400.avif",
+          "webp": "/photos/travel/a18f5042-81cc-4184-ab33-64dd6741032b/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/travel/a18f5042-81cc-4184-ab33-64dd6741032b/w3000.avif",
+          "webp": "/photos/travel/a18f5042-81cc-4184-ab33-64dd6741032b/w3000.webp"
+        }
+      },
+      "dominantColor": "#868471",
+      "addedAt": "2026-12-12T16:59:24.635Z"
+    },
+    {
+      "id": "travel/e2ef8c97-a8f8-4ef7-b262-0bde19b3179f",
+      "category": "travel",
+      "filename": "e2ef8c97-a8f8-4ef7-b262-0bde19b3179f.jpeg",
+      "title": "生命力",
+      "alt": "生命力",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-12",
+      "dateSource": "mtime",
+      "width": 768,
+      "height": 1024,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/e2ef8c97-a8f8-4ef7-b262-0bde19b3179f/w400.avif",
+          "webp": "/photos/travel/e2ef8c97-a8f8-4ef7-b262-0bde19b3179f/w400.webp"
+        }
+      },
+      "dominantColor": "#7f8593",
+      "addedAt": "2026-12-12T17:00:46.836Z"
+    },
+    {
+      "id": "album-mxknyh93/f1cbfccb-d9bc-4ef6-a99a-c7338fa264da",
+      "category": "album-mxknyh93",
+      "filename": "f1cbfccb-d9bc-4ef6-a99a-c7338fa264da.jpeg",
+      "title": "IMG_7859",
+      "alt": "IMG_7859",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-14",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/f1cbfccb-d9bc-4ef6-a99a-c7338fa264da/w400.avif",
+          "webp": "/photos/album-mxknyh93/f1cbfccb-d9bc-4ef6-a99a-c7338fa264da/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/f1cbfccb-d9bc-4ef6-a99a-c7338fa264da/w800.avif",
+          "webp": "/photos/album-mxknyh93/f1cbfccb-d9bc-4ef6-a99a-c7338fa264da/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/f1cbfccb-d9bc-4ef6-a99a-c7338fa264da/w1200.avif",
+          "webp": "/photos/album-mxknyh93/f1cbfccb-d9bc-4ef6-a99a-c7338fa264da/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/f1cbfccb-d9bc-4ef6-a99a-c7338fa264da/w1600.avif",
+          "webp": "/photos/album-mxknyh93/f1cbfccb-d9bc-4ef6-a99a-c7338fa264da/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/f1cbfccb-d9bc-4ef6-a99a-c7338fa264da/w2400.avif",
+          "webp": "/photos/album-mxknyh93/f1cbfccb-d9bc-4ef6-a99a-c7338fa264da/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/f1cbfccb-d9bc-4ef6-a99a-c7338fa264da/w4000.avif",
+          "webp": "/photos/album-mxknyh93/f1cbfccb-d9bc-4ef6-a99a-c7338fa264da/w4000.webp"
+        }
+      },
+      "dominantColor": "#938c84",
+      "addedAt": "2026-12-12T17:14:27.117Z"
+    },
+    {
+      "id": "album-mxknyh93/20bf8aef-87a5-456a-8322-d076a8480c06",
+      "category": "album-mxknyh93",
+      "filename": "20bf8aef-87a5-456a-8322-d076a8480c06.jpeg",
+      "title": "IMG_9849",
+      "alt": "IMG_9849",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-26",
+      "dateSource": "exif",
+      "width": 3088,
+      "height": 2316,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/20bf8aef-87a5-456a-8322-d076a8480c06/w400.avif",
+          "webp": "/photos/album-mxknyh93/20bf8aef-87a5-456a-8322-d076a8480c06/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/20bf8aef-87a5-456a-8322-d076a8480c06/w800.avif",
+          "webp": "/photos/album-mxknyh93/20bf8aef-87a5-456a-8322-d076a8480c06/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/20bf8aef-87a5-456a-8322-d076a8480c06/w1200.avif",
+          "webp": "/photos/album-mxknyh93/20bf8aef-87a5-456a-8322-d076a8480c06/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/20bf8aef-87a5-456a-8322-d076a8480c06/w1600.avif",
+          "webp": "/photos/album-mxknyh93/20bf8aef-87a5-456a-8322-d076a8480c06/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/20bf8aef-87a5-456a-8322-d076a8480c06/w2400.avif",
+          "webp": "/photos/album-mxknyh93/20bf8aef-87a5-456a-8322-d076a8480c06/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/album-mxknyh93/20bf8aef-87a5-456a-8322-d076a8480c06/w3000.avif",
+          "webp": "/photos/album-mxknyh93/20bf8aef-87a5-456a-8322-d076a8480c06/w3000.webp"
+        }
+      },
+      "dominantColor": "#8b7d80",
+      "addedAt": "2026-12-12T17:14:29.888Z"
+    },
+    {
+      "id": "album-mxknyh93/ddd1686e-05be-45a6-a93b-3ac2ef9902f3",
+      "category": "album-mxknyh93",
+      "filename": "ddd1686e-05be-45a6-a93b-3ac2ef9902f3.jpeg",
+      "title": "IMG_9843",
+      "alt": "IMG_9843",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-26",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/ddd1686e-05be-45a6-a93b-3ac2ef9902f3/w400.avif",
+          "webp": "/photos/album-mxknyh93/ddd1686e-05be-45a6-a93b-3ac2ef9902f3/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/ddd1686e-05be-45a6-a93b-3ac2ef9902f3/w800.avif",
+          "webp": "/photos/album-mxknyh93/ddd1686e-05be-45a6-a93b-3ac2ef9902f3/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/ddd1686e-05be-45a6-a93b-3ac2ef9902f3/w1200.avif",
+          "webp": "/photos/album-mxknyh93/ddd1686e-05be-45a6-a93b-3ac2ef9902f3/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/ddd1686e-05be-45a6-a93b-3ac2ef9902f3/w1600.avif",
+          "webp": "/photos/album-mxknyh93/ddd1686e-05be-45a6-a93b-3ac2ef9902f3/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/ddd1686e-05be-45a6-a93b-3ac2ef9902f3/w2400.avif",
+          "webp": "/photos/album-mxknyh93/ddd1686e-05be-45a6-a93b-3ac2ef9902f3/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/album-mxknyh93/ddd1686e-05be-45a6-a93b-3ac2ef9902f3/w3000.avif",
+          "webp": "/photos/album-mxknyh93/ddd1686e-05be-45a6-a93b-3ac2ef9902f3/w3000.webp"
+        }
+      },
+      "dominantColor": "#777e83",
+      "addedAt": "2026-12-12T17:14:34.239Z"
+    },
+    {
+      "id": "album-mxknyh93/3ad90c7b-2131-4f8b-8045-2e02dad46cb9",
+      "category": "album-mxknyh93",
+      "filename": "3ad90c7b-2131-4f8b-8045-2e02dad46cb9.jpeg",
+      "title": "IMG_9828",
+      "alt": "IMG_9828",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-26",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/3ad90c7b-2131-4f8b-8045-2e02dad46cb9/w400.avif",
+          "webp": "/photos/album-mxknyh93/3ad90c7b-2131-4f8b-8045-2e02dad46cb9/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/3ad90c7b-2131-4f8b-8045-2e02dad46cb9/w800.avif",
+          "webp": "/photos/album-mxknyh93/3ad90c7b-2131-4f8b-8045-2e02dad46cb9/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/3ad90c7b-2131-4f8b-8045-2e02dad46cb9/w1200.avif",
+          "webp": "/photos/album-mxknyh93/3ad90c7b-2131-4f8b-8045-2e02dad46cb9/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/3ad90c7b-2131-4f8b-8045-2e02dad46cb9/w1600.avif",
+          "webp": "/photos/album-mxknyh93/3ad90c7b-2131-4f8b-8045-2e02dad46cb9/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/3ad90c7b-2131-4f8b-8045-2e02dad46cb9/w2400.avif",
+          "webp": "/photos/album-mxknyh93/3ad90c7b-2131-4f8b-8045-2e02dad46cb9/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/3ad90c7b-2131-4f8b-8045-2e02dad46cb9/w4000.avif",
+          "webp": "/photos/album-mxknyh93/3ad90c7b-2131-4f8b-8045-2e02dad46cb9/w4000.webp"
+        }
+      },
+      "dominantColor": "#6f6151",
+      "addedAt": "2026-12-12T17:14:37.577Z"
+    },
+    {
+      "id": "album-mxknyh93/04ef41da-4cde-4dee-8f68-9fab87940789",
+      "category": "album-mxknyh93",
+      "filename": "04ef41da-4cde-4dee-8f68-9fab87940789.jpeg",
+      "title": "IMG_9724",
+      "alt": "IMG_9724",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-25",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/04ef41da-4cde-4dee-8f68-9fab87940789/w400.avif",
+          "webp": "/photos/album-mxknyh93/04ef41da-4cde-4dee-8f68-9fab87940789/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/04ef41da-4cde-4dee-8f68-9fab87940789/w800.avif",
+          "webp": "/photos/album-mxknyh93/04ef41da-4cde-4dee-8f68-9fab87940789/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/04ef41da-4cde-4dee-8f68-9fab87940789/w1200.avif",
+          "webp": "/photos/album-mxknyh93/04ef41da-4cde-4dee-8f68-9fab87940789/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/04ef41da-4cde-4dee-8f68-9fab87940789/w1600.avif",
+          "webp": "/photos/album-mxknyh93/04ef41da-4cde-4dee-8f68-9fab87940789/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/04ef41da-4cde-4dee-8f68-9fab87940789/w2400.avif",
+          "webp": "/photos/album-mxknyh93/04ef41da-4cde-4dee-8f68-9fab87940789/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/04ef41da-4cde-4dee-8f68-9fab87940789/w4000.avif",
+          "webp": "/photos/album-mxknyh93/04ef41da-4cde-4dee-8f68-9fab87940789/w4000.webp"
+        }
+      },
+      "dominantColor": "#9b8e7c",
+      "addedAt": "2026-12-12T17:14:41.015Z"
+    },
+    {
+      "id": "album-mxknyh93/25cc29fe-7a80-4f71-bc3f-fc9c6312d49d",
+      "category": "album-mxknyh93",
+      "filename": "25cc29fe-7a80-4f71-bc3f-fc9c6312d49d.jpeg",
+      "title": "IMG_9702",
+      "alt": "IMG_9702",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-25",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/25cc29fe-7a80-4f71-bc3f-fc9c6312d49d/w400.avif",
+          "webp": "/photos/album-mxknyh93/25cc29fe-7a80-4f71-bc3f-fc9c6312d49d/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/25cc29fe-7a80-4f71-bc3f-fc9c6312d49d/w800.avif",
+          "webp": "/photos/album-mxknyh93/25cc29fe-7a80-4f71-bc3f-fc9c6312d49d/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/25cc29fe-7a80-4f71-bc3f-fc9c6312d49d/w1200.avif",
+          "webp": "/photos/album-mxknyh93/25cc29fe-7a80-4f71-bc3f-fc9c6312d49d/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/25cc29fe-7a80-4f71-bc3f-fc9c6312d49d/w1600.avif",
+          "webp": "/photos/album-mxknyh93/25cc29fe-7a80-4f71-bc3f-fc9c6312d49d/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/25cc29fe-7a80-4f71-bc3f-fc9c6312d49d/w2400.avif",
+          "webp": "/photos/album-mxknyh93/25cc29fe-7a80-4f71-bc3f-fc9c6312d49d/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/25cc29fe-7a80-4f71-bc3f-fc9c6312d49d/w4000.avif",
+          "webp": "/photos/album-mxknyh93/25cc29fe-7a80-4f71-bc3f-fc9c6312d49d/w4000.webp"
+        }
+      },
+      "dominantColor": "#5e5347",
+      "addedAt": "2026-12-12T17:14:44.480Z"
+    },
+    {
+      "id": "album-mxknyh93/a853f864-f459-4410-a8db-164fec268798",
+      "category": "album-mxknyh93",
+      "filename": "a853f864-f459-4410-a8db-164fec268798.jpeg",
+      "title": "IMG_9683",
+      "alt": "IMG_9683",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-25",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/a853f864-f459-4410-a8db-164fec268798/w400.avif",
+          "webp": "/photos/album-mxknyh93/a853f864-f459-4410-a8db-164fec268798/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/a853f864-f459-4410-a8db-164fec268798/w800.avif",
+          "webp": "/photos/album-mxknyh93/a853f864-f459-4410-a8db-164fec268798/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/a853f864-f459-4410-a8db-164fec268798/w1200.avif",
+          "webp": "/photos/album-mxknyh93/a853f864-f459-4410-a8db-164fec268798/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/a853f864-f459-4410-a8db-164fec268798/w1600.avif",
+          "webp": "/photos/album-mxknyh93/a853f864-f459-4410-a8db-164fec268798/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/a853f864-f459-4410-a8db-164fec268798/w2400.avif",
+          "webp": "/photos/album-mxknyh93/a853f864-f459-4410-a8db-164fec268798/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/a853f864-f459-4410-a8db-164fec268798/w4000.avif",
+          "webp": "/photos/album-mxknyh93/a853f864-f459-4410-a8db-164fec268798/w4000.webp"
+        }
+      },
+      "dominantColor": "#88937b",
+      "addedAt": "2026-12-12T17:14:48.895Z"
+    },
+    {
+      "id": "album-mxknyh93/eab185e5-97d9-4c04-bad4-bb35197c91f0",
+      "category": "album-mxknyh93",
+      "filename": "eab185e5-97d9-4c04-bad4-bb35197c91f0.jpeg",
+      "title": "IMG_9666",
+      "alt": "IMG_9666",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-25",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/eab185e5-97d9-4c04-bad4-bb35197c91f0/w400.avif",
+          "webp": "/photos/album-mxknyh93/eab185e5-97d9-4c04-bad4-bb35197c91f0/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/eab185e5-97d9-4c04-bad4-bb35197c91f0/w800.avif",
+          "webp": "/photos/album-mxknyh93/eab185e5-97d9-4c04-bad4-bb35197c91f0/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/eab185e5-97d9-4c04-bad4-bb35197c91f0/w1200.avif",
+          "webp": "/photos/album-mxknyh93/eab185e5-97d9-4c04-bad4-bb35197c91f0/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/eab185e5-97d9-4c04-bad4-bb35197c91f0/w1600.avif",
+          "webp": "/photos/album-mxknyh93/eab185e5-97d9-4c04-bad4-bb35197c91f0/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/eab185e5-97d9-4c04-bad4-bb35197c91f0/w2400.avif",
+          "webp": "/photos/album-mxknyh93/eab185e5-97d9-4c04-bad4-bb35197c91f0/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/eab185e5-97d9-4c04-bad4-bb35197c91f0/w4000.avif",
+          "webp": "/photos/album-mxknyh93/eab185e5-97d9-4c04-bad4-bb35197c91f0/w4000.webp"
+        }
+      },
+      "dominantColor": "#899074",
+      "addedAt": "2026-12-12T17:14:54.170Z"
+    },
+    {
+      "id": "album-mxknyh93/8f4767e6-6274-4a63-9938-f6264afe05f6",
+      "category": "album-mxknyh93",
+      "filename": "8f4767e6-6274-4a63-9938-f6264afe05f6.jpeg",
+      "title": "IMG_9645",
+      "alt": "IMG_9645",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-25",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/8f4767e6-6274-4a63-9938-f6264afe05f6/w400.avif",
+          "webp": "/photos/album-mxknyh93/8f4767e6-6274-4a63-9938-f6264afe05f6/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/8f4767e6-6274-4a63-9938-f6264afe05f6/w800.avif",
+          "webp": "/photos/album-mxknyh93/8f4767e6-6274-4a63-9938-f6264afe05f6/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/8f4767e6-6274-4a63-9938-f6264afe05f6/w1200.avif",
+          "webp": "/photos/album-mxknyh93/8f4767e6-6274-4a63-9938-f6264afe05f6/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/8f4767e6-6274-4a63-9938-f6264afe05f6/w1600.avif",
+          "webp": "/photos/album-mxknyh93/8f4767e6-6274-4a63-9938-f6264afe05f6/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/8f4767e6-6274-4a63-9938-f6264afe05f6/w2400.avif",
+          "webp": "/photos/album-mxknyh93/8f4767e6-6274-4a63-9938-f6264afe05f6/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/8f4767e6-6274-4a63-9938-f6264afe05f6/w4000.avif",
+          "webp": "/photos/album-mxknyh93/8f4767e6-6274-4a63-9938-f6264afe05f6/w4000.webp"
+        }
+      },
+      "dominantColor": "#767264",
+      "addedAt": "2026-12-12T17:14:59.442Z"
+    },
+    {
+      "id": "album-mxknyh93/22c2f83b-d18f-47ec-8520-ed7df4e82939",
+      "category": "album-mxknyh93",
+      "filename": "22c2f83b-d18f-47ec-8520-ed7df4e82939.jpeg",
+      "title": "IMG_9627",
+      "alt": "IMG_9627",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-25",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/22c2f83b-d18f-47ec-8520-ed7df4e82939/w400.avif",
+          "webp": "/photos/album-mxknyh93/22c2f83b-d18f-47ec-8520-ed7df4e82939/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/22c2f83b-d18f-47ec-8520-ed7df4e82939/w800.avif",
+          "webp": "/photos/album-mxknyh93/22c2f83b-d18f-47ec-8520-ed7df4e82939/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/22c2f83b-d18f-47ec-8520-ed7df4e82939/w1200.avif",
+          "webp": "/photos/album-mxknyh93/22c2f83b-d18f-47ec-8520-ed7df4e82939/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/22c2f83b-d18f-47ec-8520-ed7df4e82939/w1600.avif",
+          "webp": "/photos/album-mxknyh93/22c2f83b-d18f-47ec-8520-ed7df4e82939/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/22c2f83b-d18f-47ec-8520-ed7df4e82939/w2400.avif",
+          "webp": "/photos/album-mxknyh93/22c2f83b-d18f-47ec-8520-ed7df4e82939/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/22c2f83b-d18f-47ec-8520-ed7df4e82939/w4000.avif",
+          "webp": "/photos/album-mxknyh93/22c2f83b-d18f-47ec-8520-ed7df4e82939/w4000.webp"
+        }
+      },
+      "dominantColor": "#6d5d4b",
+      "addedAt": "2026-12-12T17:15:03.640Z"
+    },
+    {
+      "id": "album-mxknyh93/ad054bbb-488d-4cb7-bcb5-4c872d83a8dd",
+      "category": "album-mxknyh93",
+      "filename": "ad054bbb-488d-4cb7-bcb5-4c872d83a8dd.jpeg",
+      "title": "IMG_9614",
+      "alt": "IMG_9614",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-25",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/ad054bbb-488d-4cb7-bcb5-4c872d83a8dd/w400.avif",
+          "webp": "/photos/album-mxknyh93/ad054bbb-488d-4cb7-bcb5-4c872d83a8dd/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/ad054bbb-488d-4cb7-bcb5-4c872d83a8dd/w800.avif",
+          "webp": "/photos/album-mxknyh93/ad054bbb-488d-4cb7-bcb5-4c872d83a8dd/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/ad054bbb-488d-4cb7-bcb5-4c872d83a8dd/w1200.avif",
+          "webp": "/photos/album-mxknyh93/ad054bbb-488d-4cb7-bcb5-4c872d83a8dd/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/ad054bbb-488d-4cb7-bcb5-4c872d83a8dd/w1600.avif",
+          "webp": "/photos/album-mxknyh93/ad054bbb-488d-4cb7-bcb5-4c872d83a8dd/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/ad054bbb-488d-4cb7-bcb5-4c872d83a8dd/w2400.avif",
+          "webp": "/photos/album-mxknyh93/ad054bbb-488d-4cb7-bcb5-4c872d83a8dd/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/ad054bbb-488d-4cb7-bcb5-4c872d83a8dd/w4000.avif",
+          "webp": "/photos/album-mxknyh93/ad054bbb-488d-4cb7-bcb5-4c872d83a8dd/w4000.webp"
+        }
+      },
+      "dominantColor": "#6e5d4c",
+      "addedAt": "2026-12-12T17:15:07.584Z"
+    },
+    {
+      "id": "album-mxknyh93/974e7c56-1ef6-4e78-9bc3-6e53eca5fae5",
+      "category": "album-mxknyh93",
+      "filename": "974e7c56-1ef6-4e78-9bc3-6e53eca5fae5.jpeg",
+      "title": "IMG_9604",
+      "alt": "IMG_9604",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-25",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/974e7c56-1ef6-4e78-9bc3-6e53eca5fae5/w400.avif",
+          "webp": "/photos/album-mxknyh93/974e7c56-1ef6-4e78-9bc3-6e53eca5fae5/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/974e7c56-1ef6-4e78-9bc3-6e53eca5fae5/w800.avif",
+          "webp": "/photos/album-mxknyh93/974e7c56-1ef6-4e78-9bc3-6e53eca5fae5/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/974e7c56-1ef6-4e78-9bc3-6e53eca5fae5/w1200.avif",
+          "webp": "/photos/album-mxknyh93/974e7c56-1ef6-4e78-9bc3-6e53eca5fae5/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/974e7c56-1ef6-4e78-9bc3-6e53eca5fae5/w1600.avif",
+          "webp": "/photos/album-mxknyh93/974e7c56-1ef6-4e78-9bc3-6e53eca5fae5/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/974e7c56-1ef6-4e78-9bc3-6e53eca5fae5/w2400.avif",
+          "webp": "/photos/album-mxknyh93/974e7c56-1ef6-4e78-9bc3-6e53eca5fae5/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/974e7c56-1ef6-4e78-9bc3-6e53eca5fae5/w4000.avif",
+          "webp": "/photos/album-mxknyh93/974e7c56-1ef6-4e78-9bc3-6e53eca5fae5/w4000.webp"
+        }
+      },
+      "dominantColor": "#8b917b",
+      "addedAt": "2026-12-12T17:15:12.035Z"
+    },
+    {
+      "id": "album-mxknyh93/33307db9-03e3-4d39-a66f-fb221fd092d2",
+      "category": "album-mxknyh93",
+      "filename": "33307db9-03e3-4d39-a66f-fb221fd092d2.jpeg",
+      "title": "IMG_9399",
+      "alt": "IMG_9399",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-24",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/33307db9-03e3-4d39-a66f-fb221fd092d2/w400.avif",
+          "webp": "/photos/album-mxknyh93/33307db9-03e3-4d39-a66f-fb221fd092d2/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/33307db9-03e3-4d39-a66f-fb221fd092d2/w800.avif",
+          "webp": "/photos/album-mxknyh93/33307db9-03e3-4d39-a66f-fb221fd092d2/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/33307db9-03e3-4d39-a66f-fb221fd092d2/w1200.avif",
+          "webp": "/photos/album-mxknyh93/33307db9-03e3-4d39-a66f-fb221fd092d2/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/33307db9-03e3-4d39-a66f-fb221fd092d2/w1600.avif",
+          "webp": "/photos/album-mxknyh93/33307db9-03e3-4d39-a66f-fb221fd092d2/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/33307db9-03e3-4d39-a66f-fb221fd092d2/w2400.avif",
+          "webp": "/photos/album-mxknyh93/33307db9-03e3-4d39-a66f-fb221fd092d2/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/33307db9-03e3-4d39-a66f-fb221fd092d2/w4000.avif",
+          "webp": "/photos/album-mxknyh93/33307db9-03e3-4d39-a66f-fb221fd092d2/w4000.webp"
+        }
+      },
+      "dominantColor": "#6d8470",
+      "addedAt": "2026-12-12T17:15:16.746Z"
+    },
+    {
+      "id": "album-mxknyh93/d1ed3a29-6647-4035-a122-63093d275a6a",
+      "category": "album-mxknyh93",
+      "filename": "d1ed3a29-6647-4035-a122-63093d275a6a.jpeg",
+      "title": "IMG_9360",
+      "alt": "IMG_9360",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-22",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/d1ed3a29-6647-4035-a122-63093d275a6a/w400.avif",
+          "webp": "/photos/album-mxknyh93/d1ed3a29-6647-4035-a122-63093d275a6a/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/d1ed3a29-6647-4035-a122-63093d275a6a/w800.avif",
+          "webp": "/photos/album-mxknyh93/d1ed3a29-6647-4035-a122-63093d275a6a/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/d1ed3a29-6647-4035-a122-63093d275a6a/w1200.avif",
+          "webp": "/photos/album-mxknyh93/d1ed3a29-6647-4035-a122-63093d275a6a/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/d1ed3a29-6647-4035-a122-63093d275a6a/w1600.avif",
+          "webp": "/photos/album-mxknyh93/d1ed3a29-6647-4035-a122-63093d275a6a/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/d1ed3a29-6647-4035-a122-63093d275a6a/w2400.avif",
+          "webp": "/photos/album-mxknyh93/d1ed3a29-6647-4035-a122-63093d275a6a/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/d1ed3a29-6647-4035-a122-63093d275a6a/w4000.avif",
+          "webp": "/photos/album-mxknyh93/d1ed3a29-6647-4035-a122-63093d275a6a/w4000.webp"
+        }
+      },
+      "dominantColor": "#3c3822",
+      "addedAt": "2026-12-12T17:15:20.973Z"
+    },
+    {
+      "id": "album-mxknyh93/16934675-e15e-408c-af99-53022c499f93",
+      "category": "album-mxknyh93",
+      "filename": "16934675-e15e-408c-af99-53022c499f93.jpeg",
+      "title": "IMG_9338",
+      "alt": "IMG_9338",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-22",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/16934675-e15e-408c-af99-53022c499f93/w400.avif",
+          "webp": "/photos/album-mxknyh93/16934675-e15e-408c-af99-53022c499f93/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/16934675-e15e-408c-af99-53022c499f93/w800.avif",
+          "webp": "/photos/album-mxknyh93/16934675-e15e-408c-af99-53022c499f93/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/16934675-e15e-408c-af99-53022c499f93/w1200.avif",
+          "webp": "/photos/album-mxknyh93/16934675-e15e-408c-af99-53022c499f93/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/16934675-e15e-408c-af99-53022c499f93/w1600.avif",
+          "webp": "/photos/album-mxknyh93/16934675-e15e-408c-af99-53022c499f93/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/16934675-e15e-408c-af99-53022c499f93/w2400.avif",
+          "webp": "/photos/album-mxknyh93/16934675-e15e-408c-af99-53022c499f93/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/16934675-e15e-408c-af99-53022c499f93/w4000.avif",
+          "webp": "/photos/album-mxknyh93/16934675-e15e-408c-af99-53022c499f93/w4000.webp"
+        }
+      },
+      "dominantColor": "#366068",
+      "addedAt": "2026-12-12T17:15:25.039Z"
+    },
+    {
+      "id": "album-mxknyh93/cfceb2de-8ab4-4014-982c-9102219e066e",
+      "category": "album-mxknyh93",
+      "filename": "cfceb2de-8ab4-4014-982c-9102219e066e.jpeg",
+      "title": "IMG_9324",
+      "alt": "IMG_9324",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-22",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/cfceb2de-8ab4-4014-982c-9102219e066e/w400.avif",
+          "webp": "/photos/album-mxknyh93/cfceb2de-8ab4-4014-982c-9102219e066e/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/cfceb2de-8ab4-4014-982c-9102219e066e/w800.avif",
+          "webp": "/photos/album-mxknyh93/cfceb2de-8ab4-4014-982c-9102219e066e/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/cfceb2de-8ab4-4014-982c-9102219e066e/w1200.avif",
+          "webp": "/photos/album-mxknyh93/cfceb2de-8ab4-4014-982c-9102219e066e/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/cfceb2de-8ab4-4014-982c-9102219e066e/w1600.avif",
+          "webp": "/photos/album-mxknyh93/cfceb2de-8ab4-4014-982c-9102219e066e/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/cfceb2de-8ab4-4014-982c-9102219e066e/w2400.avif",
+          "webp": "/photos/album-mxknyh93/cfceb2de-8ab4-4014-982c-9102219e066e/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/cfceb2de-8ab4-4014-982c-9102219e066e/w4000.avif",
+          "webp": "/photos/album-mxknyh93/cfceb2de-8ab4-4014-982c-9102219e066e/w4000.webp"
+        }
+      },
+      "dominantColor": "#687278",
+      "addedAt": "2026-12-12T17:15:29.096Z"
+    },
+    {
+      "id": "album-mxknyh93/bdb7e1ac-c8ce-404a-9e96-a85ae497d7ef",
+      "category": "album-mxknyh93",
+      "filename": "bdb7e1ac-c8ce-404a-9e96-a85ae497d7ef.jpeg",
+      "title": "IMG_9297",
+      "alt": "IMG_9297",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-22",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/bdb7e1ac-c8ce-404a-9e96-a85ae497d7ef/w400.avif",
+          "webp": "/photos/album-mxknyh93/bdb7e1ac-c8ce-404a-9e96-a85ae497d7ef/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/bdb7e1ac-c8ce-404a-9e96-a85ae497d7ef/w800.avif",
+          "webp": "/photos/album-mxknyh93/bdb7e1ac-c8ce-404a-9e96-a85ae497d7ef/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/bdb7e1ac-c8ce-404a-9e96-a85ae497d7ef/w1200.avif",
+          "webp": "/photos/album-mxknyh93/bdb7e1ac-c8ce-404a-9e96-a85ae497d7ef/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/bdb7e1ac-c8ce-404a-9e96-a85ae497d7ef/w1600.avif",
+          "webp": "/photos/album-mxknyh93/bdb7e1ac-c8ce-404a-9e96-a85ae497d7ef/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/bdb7e1ac-c8ce-404a-9e96-a85ae497d7ef/w2400.avif",
+          "webp": "/photos/album-mxknyh93/bdb7e1ac-c8ce-404a-9e96-a85ae497d7ef/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/bdb7e1ac-c8ce-404a-9e96-a85ae497d7ef/w4000.avif",
+          "webp": "/photos/album-mxknyh93/bdb7e1ac-c8ce-404a-9e96-a85ae497d7ef/w4000.webp"
+        }
+      },
+      "dominantColor": "#858377",
+      "addedAt": "2026-12-12T17:15:33.426Z"
+    },
+    {
+      "id": "album-mxknyh93/12c20dbc-63ea-445f-a382-3ae36246677b",
+      "category": "album-mxknyh93",
+      "filename": "12c20dbc-63ea-445f-a382-3ae36246677b.jpeg",
+      "title": "IMG_9270",
+      "alt": "IMG_9270",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-22",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/12c20dbc-63ea-445f-a382-3ae36246677b/w400.avif",
+          "webp": "/photos/album-mxknyh93/12c20dbc-63ea-445f-a382-3ae36246677b/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/12c20dbc-63ea-445f-a382-3ae36246677b/w800.avif",
+          "webp": "/photos/album-mxknyh93/12c20dbc-63ea-445f-a382-3ae36246677b/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/12c20dbc-63ea-445f-a382-3ae36246677b/w1200.avif",
+          "webp": "/photos/album-mxknyh93/12c20dbc-63ea-445f-a382-3ae36246677b/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/12c20dbc-63ea-445f-a382-3ae36246677b/w1600.avif",
+          "webp": "/photos/album-mxknyh93/12c20dbc-63ea-445f-a382-3ae36246677b/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/12c20dbc-63ea-445f-a382-3ae36246677b/w2400.avif",
+          "webp": "/photos/album-mxknyh93/12c20dbc-63ea-445f-a382-3ae36246677b/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/12c20dbc-63ea-445f-a382-3ae36246677b/w4000.avif",
+          "webp": "/photos/album-mxknyh93/12c20dbc-63ea-445f-a382-3ae36246677b/w4000.webp"
+        }
+      },
+      "dominantColor": "#53798e",
+      "addedAt": "2026-12-12T17:15:37.715Z"
+    },
+    {
+      "id": "album-mxknyh93/57c530c5-c397-4bba-a6fe-adc469579caa",
+      "category": "album-mxknyh93",
+      "filename": "57c530c5-c397-4bba-a6fe-adc469579caa.jpeg",
+      "title": "IMG_9257",
+      "alt": "IMG_9257",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-22",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/57c530c5-c397-4bba-a6fe-adc469579caa/w400.avif",
+          "webp": "/photos/album-mxknyh93/57c530c5-c397-4bba-a6fe-adc469579caa/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/57c530c5-c397-4bba-a6fe-adc469579caa/w800.avif",
+          "webp": "/photos/album-mxknyh93/57c530c5-c397-4bba-a6fe-adc469579caa/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/57c530c5-c397-4bba-a6fe-adc469579caa/w1200.avif",
+          "webp": "/photos/album-mxknyh93/57c530c5-c397-4bba-a6fe-adc469579caa/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/57c530c5-c397-4bba-a6fe-adc469579caa/w1600.avif",
+          "webp": "/photos/album-mxknyh93/57c530c5-c397-4bba-a6fe-adc469579caa/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/57c530c5-c397-4bba-a6fe-adc469579caa/w2400.avif",
+          "webp": "/photos/album-mxknyh93/57c530c5-c397-4bba-a6fe-adc469579caa/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/57c530c5-c397-4bba-a6fe-adc469579caa/w4000.avif",
+          "webp": "/photos/album-mxknyh93/57c530c5-c397-4bba-a6fe-adc469579caa/w4000.webp"
+        }
+      },
+      "dominantColor": "#738360",
+      "addedAt": "2026-12-12T17:15:42.696Z"
+    },
+    {
+      "id": "album-mxknyh93/88bc7834-085f-4e2b-b2b0-5cbfd016d1d0",
+      "category": "album-mxknyh93",
+      "filename": "88bc7834-085f-4e2b-b2b0-5cbfd016d1d0.jpeg",
+      "title": "IMG_9237",
+      "alt": "IMG_9237",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-21",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/88bc7834-085f-4e2b-b2b0-5cbfd016d1d0/w400.avif",
+          "webp": "/photos/album-mxknyh93/88bc7834-085f-4e2b-b2b0-5cbfd016d1d0/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/88bc7834-085f-4e2b-b2b0-5cbfd016d1d0/w800.avif",
+          "webp": "/photos/album-mxknyh93/88bc7834-085f-4e2b-b2b0-5cbfd016d1d0/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/88bc7834-085f-4e2b-b2b0-5cbfd016d1d0/w1200.avif",
+          "webp": "/photos/album-mxknyh93/88bc7834-085f-4e2b-b2b0-5cbfd016d1d0/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/88bc7834-085f-4e2b-b2b0-5cbfd016d1d0/w1600.avif",
+          "webp": "/photos/album-mxknyh93/88bc7834-085f-4e2b-b2b0-5cbfd016d1d0/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/88bc7834-085f-4e2b-b2b0-5cbfd016d1d0/w2400.avif",
+          "webp": "/photos/album-mxknyh93/88bc7834-085f-4e2b-b2b0-5cbfd016d1d0/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/88bc7834-085f-4e2b-b2b0-5cbfd016d1d0/w4000.avif",
+          "webp": "/photos/album-mxknyh93/88bc7834-085f-4e2b-b2b0-5cbfd016d1d0/w4000.webp"
+        }
+      },
+      "dominantColor": "#727a77",
+      "addedAt": "2026-12-12T17:15:45.864Z"
+    },
+    {
+      "id": "album-mxknyh93/9f4c549a-897a-4db2-8740-8cac844e7015",
+      "category": "album-mxknyh93",
+      "filename": "9f4c549a-897a-4db2-8740-8cac844e7015.jpeg",
+      "title": "IMG_9230",
+      "alt": "IMG_9230",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-21",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/9f4c549a-897a-4db2-8740-8cac844e7015/w400.avif",
+          "webp": "/photos/album-mxknyh93/9f4c549a-897a-4db2-8740-8cac844e7015/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/9f4c549a-897a-4db2-8740-8cac844e7015/w800.avif",
+          "webp": "/photos/album-mxknyh93/9f4c549a-897a-4db2-8740-8cac844e7015/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/9f4c549a-897a-4db2-8740-8cac844e7015/w1200.avif",
+          "webp": "/photos/album-mxknyh93/9f4c549a-897a-4db2-8740-8cac844e7015/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/9f4c549a-897a-4db2-8740-8cac844e7015/w1600.avif",
+          "webp": "/photos/album-mxknyh93/9f4c549a-897a-4db2-8740-8cac844e7015/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/9f4c549a-897a-4db2-8740-8cac844e7015/w2400.avif",
+          "webp": "/photos/album-mxknyh93/9f4c549a-897a-4db2-8740-8cac844e7015/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/9f4c549a-897a-4db2-8740-8cac844e7015/w4000.avif",
+          "webp": "/photos/album-mxknyh93/9f4c549a-897a-4db2-8740-8cac844e7015/w4000.webp"
+        }
+      },
+      "dominantColor": "#70836d",
+      "addedAt": "2026-12-12T17:15:49.872Z"
+    },
+    {
+      "id": "album-mxknyh93/6ff69716-be23-4c59-87b8-e0d1c000bace",
+      "category": "album-mxknyh93",
+      "filename": "6ff69716-be23-4c59-87b8-e0d1c000bace.jpeg",
+      "title": "IMG_9013",
+      "alt": "IMG_9013",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-21",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/6ff69716-be23-4c59-87b8-e0d1c000bace/w400.avif",
+          "webp": "/photos/album-mxknyh93/6ff69716-be23-4c59-87b8-e0d1c000bace/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/6ff69716-be23-4c59-87b8-e0d1c000bace/w800.avif",
+          "webp": "/photos/album-mxknyh93/6ff69716-be23-4c59-87b8-e0d1c000bace/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/6ff69716-be23-4c59-87b8-e0d1c000bace/w1200.avif",
+          "webp": "/photos/album-mxknyh93/6ff69716-be23-4c59-87b8-e0d1c000bace/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/6ff69716-be23-4c59-87b8-e0d1c000bace/w1600.avif",
+          "webp": "/photos/album-mxknyh93/6ff69716-be23-4c59-87b8-e0d1c000bace/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/6ff69716-be23-4c59-87b8-e0d1c000bace/w2400.avif",
+          "webp": "/photos/album-mxknyh93/6ff69716-be23-4c59-87b8-e0d1c000bace/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/album-mxknyh93/6ff69716-be23-4c59-87b8-e0d1c000bace/w3000.avif",
+          "webp": "/photos/album-mxknyh93/6ff69716-be23-4c59-87b8-e0d1c000bace/w3000.webp"
+        }
+      },
+      "dominantColor": "#58674a",
+      "addedAt": "2026-12-12T17:15:56.099Z"
+    },
+    {
+      "id": "album-mxknyh93/098402e3-303e-43c0-8908-9fade92769c6",
+      "category": "album-mxknyh93",
+      "filename": "098402e3-303e-43c0-8908-9fade92769c6.jpeg",
+      "title": "IMG_9001",
+      "alt": "IMG_9001",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-21",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/098402e3-303e-43c0-8908-9fade92769c6/w400.avif",
+          "webp": "/photos/album-mxknyh93/098402e3-303e-43c0-8908-9fade92769c6/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/098402e3-303e-43c0-8908-9fade92769c6/w800.avif",
+          "webp": "/photos/album-mxknyh93/098402e3-303e-43c0-8908-9fade92769c6/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/098402e3-303e-43c0-8908-9fade92769c6/w1200.avif",
+          "webp": "/photos/album-mxknyh93/098402e3-303e-43c0-8908-9fade92769c6/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/098402e3-303e-43c0-8908-9fade92769c6/w1600.avif",
+          "webp": "/photos/album-mxknyh93/098402e3-303e-43c0-8908-9fade92769c6/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/098402e3-303e-43c0-8908-9fade92769c6/w2400.avif",
+          "webp": "/photos/album-mxknyh93/098402e3-303e-43c0-8908-9fade92769c6/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/098402e3-303e-43c0-8908-9fade92769c6/w4000.avif",
+          "webp": "/photos/album-mxknyh93/098402e3-303e-43c0-8908-9fade92769c6/w4000.webp"
+        }
+      },
+      "dominantColor": "#728a70",
+      "addedAt": "2026-12-12T17:16:01.166Z"
+    },
+    {
+      "id": "album-mxknyh93/dfbe99c2-95e8-450a-8652-d9656c48e434",
+      "category": "album-mxknyh93",
+      "filename": "dfbe99c2-95e8-450a-8652-d9656c48e434.jpeg",
+      "title": "IMG_8994",
+      "alt": "IMG_8994",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-21",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/dfbe99c2-95e8-450a-8652-d9656c48e434/w400.avif",
+          "webp": "/photos/album-mxknyh93/dfbe99c2-95e8-450a-8652-d9656c48e434/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/dfbe99c2-95e8-450a-8652-d9656c48e434/w800.avif",
+          "webp": "/photos/album-mxknyh93/dfbe99c2-95e8-450a-8652-d9656c48e434/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/dfbe99c2-95e8-450a-8652-d9656c48e434/w1200.avif",
+          "webp": "/photos/album-mxknyh93/dfbe99c2-95e8-450a-8652-d9656c48e434/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/dfbe99c2-95e8-450a-8652-d9656c48e434/w1600.avif",
+          "webp": "/photos/album-mxknyh93/dfbe99c2-95e8-450a-8652-d9656c48e434/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/dfbe99c2-95e8-450a-8652-d9656c48e434/w2400.avif",
+          "webp": "/photos/album-mxknyh93/dfbe99c2-95e8-450a-8652-d9656c48e434/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/album-mxknyh93/dfbe99c2-95e8-450a-8652-d9656c48e434/w3000.avif",
+          "webp": "/photos/album-mxknyh93/dfbe99c2-95e8-450a-8652-d9656c48e434/w3000.webp"
+        }
+      },
+      "dominantColor": "#738982",
+      "addedAt": "2026-12-12T17:16:06.697Z"
+    },
+    {
+      "id": "album-mxknyh93/f0d6c5f7-ee47-4c18-b1b3-7eb5d3817927",
+      "category": "album-mxknyh93",
+      "filename": "f0d6c5f7-ee47-4c18-b1b3-7eb5d3817927.jpeg",
+      "title": "IMG_8975",
+      "alt": "IMG_8975",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-20",
+      "dateSource": "exif",
+      "width": 3088,
+      "height": 2316,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/f0d6c5f7-ee47-4c18-b1b3-7eb5d3817927/w400.avif",
+          "webp": "/photos/album-mxknyh93/f0d6c5f7-ee47-4c18-b1b3-7eb5d3817927/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/f0d6c5f7-ee47-4c18-b1b3-7eb5d3817927/w800.avif",
+          "webp": "/photos/album-mxknyh93/f0d6c5f7-ee47-4c18-b1b3-7eb5d3817927/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/f0d6c5f7-ee47-4c18-b1b3-7eb5d3817927/w1200.avif",
+          "webp": "/photos/album-mxknyh93/f0d6c5f7-ee47-4c18-b1b3-7eb5d3817927/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/f0d6c5f7-ee47-4c18-b1b3-7eb5d3817927/w1600.avif",
+          "webp": "/photos/album-mxknyh93/f0d6c5f7-ee47-4c18-b1b3-7eb5d3817927/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/f0d6c5f7-ee47-4c18-b1b3-7eb5d3817927/w2400.avif",
+          "webp": "/photos/album-mxknyh93/f0d6c5f7-ee47-4c18-b1b3-7eb5d3817927/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/album-mxknyh93/f0d6c5f7-ee47-4c18-b1b3-7eb5d3817927/w3000.avif",
+          "webp": "/photos/album-mxknyh93/f0d6c5f7-ee47-4c18-b1b3-7eb5d3817927/w3000.webp"
+        }
+      },
+      "dominantColor": "#7e7a6a",
+      "addedAt": "2026-12-12T17:16:09.598Z"
+    },
+    {
+      "id": "album-mxknyh93/1e137f82-331a-45de-b3b0-be12800fea41",
+      "category": "album-mxknyh93",
+      "filename": "1e137f82-331a-45de-b3b0-be12800fea41.jpeg",
+      "title": "IMG_8980",
+      "alt": "IMG_8980",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-20",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 2256,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/1e137f82-331a-45de-b3b0-be12800fea41/w400.avif",
+          "webp": "/photos/album-mxknyh93/1e137f82-331a-45de-b3b0-be12800fea41/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/1e137f82-331a-45de-b3b0-be12800fea41/w800.avif",
+          "webp": "/photos/album-mxknyh93/1e137f82-331a-45de-b3b0-be12800fea41/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/1e137f82-331a-45de-b3b0-be12800fea41/w1200.avif",
+          "webp": "/photos/album-mxknyh93/1e137f82-331a-45de-b3b0-be12800fea41/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/1e137f82-331a-45de-b3b0-be12800fea41/w1600.avif",
+          "webp": "/photos/album-mxknyh93/1e137f82-331a-45de-b3b0-be12800fea41/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/1e137f82-331a-45de-b3b0-be12800fea41/w2400.avif",
+          "webp": "/photos/album-mxknyh93/1e137f82-331a-45de-b3b0-be12800fea41/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/album-mxknyh93/1e137f82-331a-45de-b3b0-be12800fea41/w3000.avif",
+          "webp": "/photos/album-mxknyh93/1e137f82-331a-45de-b3b0-be12800fea41/w3000.webp"
+        }
+      },
+      "dominantColor": "#767b67",
+      "addedAt": "2026-12-12T17:16:12.641Z"
+    },
+    {
+      "id": "album-mxknyh93/2a200106-5f96-4615-ae09-97682990bcbf",
+      "category": "album-mxknyh93",
+      "filename": "2a200106-5f96-4615-ae09-97682990bcbf.jpeg",
+      "title": "IMG_8957",
+      "alt": "IMG_8957",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-20",
+      "dateSource": "exif",
+      "width": 2316,
+      "height": 3088,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/2a200106-5f96-4615-ae09-97682990bcbf/w400.avif",
+          "webp": "/photos/album-mxknyh93/2a200106-5f96-4615-ae09-97682990bcbf/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/2a200106-5f96-4615-ae09-97682990bcbf/w800.avif",
+          "webp": "/photos/album-mxknyh93/2a200106-5f96-4615-ae09-97682990bcbf/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/2a200106-5f96-4615-ae09-97682990bcbf/w1200.avif",
+          "webp": "/photos/album-mxknyh93/2a200106-5f96-4615-ae09-97682990bcbf/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/2a200106-5f96-4615-ae09-97682990bcbf/w1600.avif",
+          "webp": "/photos/album-mxknyh93/2a200106-5f96-4615-ae09-97682990bcbf/w1600.webp"
+        }
+      },
+      "dominantColor": "#7b6751",
+      "addedAt": "2026-12-12T17:16:14.402Z"
+    },
+    {
+      "id": "album-mxknyh93/bb8d3c6e-4bc4-41ab-a59e-059248d05b33",
+      "category": "album-mxknyh93",
+      "filename": "bb8d3c6e-4bc4-41ab-a59e-059248d05b33.jpeg",
+      "title": "IMG_8939",
+      "alt": "IMG_8939",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-20",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/bb8d3c6e-4bc4-41ab-a59e-059248d05b33/w400.avif",
+          "webp": "/photos/album-mxknyh93/bb8d3c6e-4bc4-41ab-a59e-059248d05b33/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/bb8d3c6e-4bc4-41ab-a59e-059248d05b33/w800.avif",
+          "webp": "/photos/album-mxknyh93/bb8d3c6e-4bc4-41ab-a59e-059248d05b33/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/bb8d3c6e-4bc4-41ab-a59e-059248d05b33/w1200.avif",
+          "webp": "/photos/album-mxknyh93/bb8d3c6e-4bc4-41ab-a59e-059248d05b33/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/bb8d3c6e-4bc4-41ab-a59e-059248d05b33/w1600.avif",
+          "webp": "/photos/album-mxknyh93/bb8d3c6e-4bc4-41ab-a59e-059248d05b33/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/bb8d3c6e-4bc4-41ab-a59e-059248d05b33/w2400.avif",
+          "webp": "/photos/album-mxknyh93/bb8d3c6e-4bc4-41ab-a59e-059248d05b33/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/album-mxknyh93/bb8d3c6e-4bc4-41ab-a59e-059248d05b33/w3000.avif",
+          "webp": "/photos/album-mxknyh93/bb8d3c6e-4bc4-41ab-a59e-059248d05b33/w3000.webp"
+        }
+      },
+      "dominantColor": "#6f7b5b",
+      "addedAt": "2026-12-12T17:16:20.381Z"
+    },
+    {
+      "id": "album-mxknyh93/cdee0c05-2757-494a-aa24-b96b7ad58286",
+      "category": "album-mxknyh93",
+      "filename": "cdee0c05-2757-494a-aa24-b96b7ad58286.jpeg",
+      "title": "IMG_8936",
+      "alt": "IMG_8936",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-20",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/cdee0c05-2757-494a-aa24-b96b7ad58286/w400.avif",
+          "webp": "/photos/album-mxknyh93/cdee0c05-2757-494a-aa24-b96b7ad58286/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/cdee0c05-2757-494a-aa24-b96b7ad58286/w800.avif",
+          "webp": "/photos/album-mxknyh93/cdee0c05-2757-494a-aa24-b96b7ad58286/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/cdee0c05-2757-494a-aa24-b96b7ad58286/w1200.avif",
+          "webp": "/photos/album-mxknyh93/cdee0c05-2757-494a-aa24-b96b7ad58286/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/cdee0c05-2757-494a-aa24-b96b7ad58286/w1600.avif",
+          "webp": "/photos/album-mxknyh93/cdee0c05-2757-494a-aa24-b96b7ad58286/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/cdee0c05-2757-494a-aa24-b96b7ad58286/w2400.avif",
+          "webp": "/photos/album-mxknyh93/cdee0c05-2757-494a-aa24-b96b7ad58286/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/cdee0c05-2757-494a-aa24-b96b7ad58286/w4000.avif",
+          "webp": "/photos/album-mxknyh93/cdee0c05-2757-494a-aa24-b96b7ad58286/w4000.webp"
+        }
+      },
+      "dominantColor": "#4e736c",
+      "addedAt": "2026-12-12T17:16:24.810Z"
+    },
+    {
+      "id": "album-mxknyh93/c7762fbb-b77e-4d7a-985e-8b8bb10e8e08",
+      "category": "album-mxknyh93",
+      "filename": "c7762fbb-b77e-4d7a-985e-8b8bb10e8e08.jpeg",
+      "title": "IMG_8931",
+      "alt": "IMG_8931",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-20",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/c7762fbb-b77e-4d7a-985e-8b8bb10e8e08/w400.avif",
+          "webp": "/photos/album-mxknyh93/c7762fbb-b77e-4d7a-985e-8b8bb10e8e08/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/c7762fbb-b77e-4d7a-985e-8b8bb10e8e08/w800.avif",
+          "webp": "/photos/album-mxknyh93/c7762fbb-b77e-4d7a-985e-8b8bb10e8e08/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/c7762fbb-b77e-4d7a-985e-8b8bb10e8e08/w1200.avif",
+          "webp": "/photos/album-mxknyh93/c7762fbb-b77e-4d7a-985e-8b8bb10e8e08/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/c7762fbb-b77e-4d7a-985e-8b8bb10e8e08/w1600.avif",
+          "webp": "/photos/album-mxknyh93/c7762fbb-b77e-4d7a-985e-8b8bb10e8e08/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/c7762fbb-b77e-4d7a-985e-8b8bb10e8e08/w2400.avif",
+          "webp": "/photos/album-mxknyh93/c7762fbb-b77e-4d7a-985e-8b8bb10e8e08/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/c7762fbb-b77e-4d7a-985e-8b8bb10e8e08/w4000.avif",
+          "webp": "/photos/album-mxknyh93/c7762fbb-b77e-4d7a-985e-8b8bb10e8e08/w4000.webp"
+        }
+      },
+      "dominantColor": "#648276",
+      "addedAt": "2026-12-12T17:16:28.710Z"
+    },
+    {
+      "id": "album-mxknyh93/5768573b-5678-4545-b7ae-e9349df60f9e",
+      "category": "album-mxknyh93",
+      "filename": "5768573b-5678-4545-b7ae-e9349df60f9e.jpeg",
+      "title": "IMG_8925",
+      "alt": "IMG_8925",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-20",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/5768573b-5678-4545-b7ae-e9349df60f9e/w400.avif",
+          "webp": "/photos/album-mxknyh93/5768573b-5678-4545-b7ae-e9349df60f9e/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/5768573b-5678-4545-b7ae-e9349df60f9e/w800.avif",
+          "webp": "/photos/album-mxknyh93/5768573b-5678-4545-b7ae-e9349df60f9e/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/5768573b-5678-4545-b7ae-e9349df60f9e/w1200.avif",
+          "webp": "/photos/album-mxknyh93/5768573b-5678-4545-b7ae-e9349df60f9e/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/5768573b-5678-4545-b7ae-e9349df60f9e/w1600.avif",
+          "webp": "/photos/album-mxknyh93/5768573b-5678-4545-b7ae-e9349df60f9e/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/5768573b-5678-4545-b7ae-e9349df60f9e/w2400.avif",
+          "webp": "/photos/album-mxknyh93/5768573b-5678-4545-b7ae-e9349df60f9e/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/album-mxknyh93/5768573b-5678-4545-b7ae-e9349df60f9e/w3000.avif",
+          "webp": "/photos/album-mxknyh93/5768573b-5678-4545-b7ae-e9349df60f9e/w3000.webp"
+        }
+      },
+      "dominantColor": "#767157",
+      "addedAt": "2026-12-12T17:16:34.911Z"
+    },
+    {
+      "id": "album-mxknyh93/45b59079-712e-4e08-8e86-981333962688",
+      "category": "album-mxknyh93",
+      "filename": "45b59079-712e-4e08-8e86-981333962688.jpeg",
+      "title": "IMG_8906",
+      "alt": "IMG_8906",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-20",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/45b59079-712e-4e08-8e86-981333962688/w400.avif",
+          "webp": "/photos/album-mxknyh93/45b59079-712e-4e08-8e86-981333962688/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/45b59079-712e-4e08-8e86-981333962688/w800.avif",
+          "webp": "/photos/album-mxknyh93/45b59079-712e-4e08-8e86-981333962688/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/45b59079-712e-4e08-8e86-981333962688/w1200.avif",
+          "webp": "/photos/album-mxknyh93/45b59079-712e-4e08-8e86-981333962688/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/45b59079-712e-4e08-8e86-981333962688/w1600.avif",
+          "webp": "/photos/album-mxknyh93/45b59079-712e-4e08-8e86-981333962688/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/45b59079-712e-4e08-8e86-981333962688/w2400.avif",
+          "webp": "/photos/album-mxknyh93/45b59079-712e-4e08-8e86-981333962688/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/45b59079-712e-4e08-8e86-981333962688/w4000.avif",
+          "webp": "/photos/album-mxknyh93/45b59079-712e-4e08-8e86-981333962688/w4000.webp"
+        }
+      },
+      "dominantColor": "#796a57",
+      "addedAt": "2026-12-12T17:16:38.983Z"
+    },
+    {
+      "id": "album-mxknyh93/420f7a76-a39c-4a8a-bc70-a7b800cf2142",
+      "category": "album-mxknyh93",
+      "filename": "420f7a76-a39c-4a8a-bc70-a7b800cf2142.jpeg",
+      "title": "IMG_8884",
+      "alt": "IMG_8884",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-20",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/420f7a76-a39c-4a8a-bc70-a7b800cf2142/w400.avif",
+          "webp": "/photos/album-mxknyh93/420f7a76-a39c-4a8a-bc70-a7b800cf2142/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/420f7a76-a39c-4a8a-bc70-a7b800cf2142/w800.avif",
+          "webp": "/photos/album-mxknyh93/420f7a76-a39c-4a8a-bc70-a7b800cf2142/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/420f7a76-a39c-4a8a-bc70-a7b800cf2142/w1200.avif",
+          "webp": "/photos/album-mxknyh93/420f7a76-a39c-4a8a-bc70-a7b800cf2142/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/420f7a76-a39c-4a8a-bc70-a7b800cf2142/w1600.avif",
+          "webp": "/photos/album-mxknyh93/420f7a76-a39c-4a8a-bc70-a7b800cf2142/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/420f7a76-a39c-4a8a-bc70-a7b800cf2142/w2400.avif",
+          "webp": "/photos/album-mxknyh93/420f7a76-a39c-4a8a-bc70-a7b800cf2142/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/album-mxknyh93/420f7a76-a39c-4a8a-bc70-a7b800cf2142/w3000.avif",
+          "webp": "/photos/album-mxknyh93/420f7a76-a39c-4a8a-bc70-a7b800cf2142/w3000.webp"
+        }
+      },
+      "dominantColor": "#7e8575",
+      "addedAt": "2026-12-12T17:16:43.620Z"
+    },
+    {
+      "id": "album-mxknyh93/bac6ddf4-82a1-427d-8a42-c3a5f37005a3",
+      "category": "album-mxknyh93",
+      "filename": "bac6ddf4-82a1-427d-8a42-c3a5f37005a3.jpeg",
+      "title": "IMG_8808",
+      "alt": "IMG_8808",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-20",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/bac6ddf4-82a1-427d-8a42-c3a5f37005a3/w400.avif",
+          "webp": "/photos/album-mxknyh93/bac6ddf4-82a1-427d-8a42-c3a5f37005a3/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/bac6ddf4-82a1-427d-8a42-c3a5f37005a3/w800.avif",
+          "webp": "/photos/album-mxknyh93/bac6ddf4-82a1-427d-8a42-c3a5f37005a3/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/bac6ddf4-82a1-427d-8a42-c3a5f37005a3/w1200.avif",
+          "webp": "/photos/album-mxknyh93/bac6ddf4-82a1-427d-8a42-c3a5f37005a3/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/bac6ddf4-82a1-427d-8a42-c3a5f37005a3/w1600.avif",
+          "webp": "/photos/album-mxknyh93/bac6ddf4-82a1-427d-8a42-c3a5f37005a3/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/bac6ddf4-82a1-427d-8a42-c3a5f37005a3/w2400.avif",
+          "webp": "/photos/album-mxknyh93/bac6ddf4-82a1-427d-8a42-c3a5f37005a3/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/bac6ddf4-82a1-427d-8a42-c3a5f37005a3/w4000.avif",
+          "webp": "/photos/album-mxknyh93/bac6ddf4-82a1-427d-8a42-c3a5f37005a3/w4000.webp"
+        }
+      },
+      "dominantColor": "#888781",
+      "addedAt": "2026-12-12T17:16:47.931Z"
+    },
+    {
+      "id": "album-mxknyh93/a010558c-8e18-4d10-8826-da4a6425718d",
+      "category": "album-mxknyh93",
+      "filename": "a010558c-8e18-4d10-8826-da4a6425718d.jpeg",
+      "title": "IMG_8775",
+      "alt": "IMG_8775",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-20",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/a010558c-8e18-4d10-8826-da4a6425718d/w400.avif",
+          "webp": "/photos/album-mxknyh93/a010558c-8e18-4d10-8826-da4a6425718d/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/a010558c-8e18-4d10-8826-da4a6425718d/w800.avif",
+          "webp": "/photos/album-mxknyh93/a010558c-8e18-4d10-8826-da4a6425718d/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/a010558c-8e18-4d10-8826-da4a6425718d/w1200.avif",
+          "webp": "/photos/album-mxknyh93/a010558c-8e18-4d10-8826-da4a6425718d/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/a010558c-8e18-4d10-8826-da4a6425718d/w1600.avif",
+          "webp": "/photos/album-mxknyh93/a010558c-8e18-4d10-8826-da4a6425718d/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/a010558c-8e18-4d10-8826-da4a6425718d/w2400.avif",
+          "webp": "/photos/album-mxknyh93/a010558c-8e18-4d10-8826-da4a6425718d/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/album-mxknyh93/a010558c-8e18-4d10-8826-da4a6425718d/w3000.avif",
+          "webp": "/photos/album-mxknyh93/a010558c-8e18-4d10-8826-da4a6425718d/w3000.webp"
+        }
+      },
+      "dominantColor": "#818b91",
+      "addedAt": "2026-12-12T17:16:53.791Z"
+    },
+    {
+      "id": "album-mxknyh93/37a1fce8-27b5-4bfa-8db7-48483e586d03",
+      "category": "album-mxknyh93",
+      "filename": "37a1fce8-27b5-4bfa-8db7-48483e586d03.jpeg",
+      "title": "IMG_8745",
+      "alt": "IMG_8745",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-19",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/37a1fce8-27b5-4bfa-8db7-48483e586d03/w400.avif",
+          "webp": "/photos/album-mxknyh93/37a1fce8-27b5-4bfa-8db7-48483e586d03/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/37a1fce8-27b5-4bfa-8db7-48483e586d03/w800.avif",
+          "webp": "/photos/album-mxknyh93/37a1fce8-27b5-4bfa-8db7-48483e586d03/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/37a1fce8-27b5-4bfa-8db7-48483e586d03/w1200.avif",
+          "webp": "/photos/album-mxknyh93/37a1fce8-27b5-4bfa-8db7-48483e586d03/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/37a1fce8-27b5-4bfa-8db7-48483e586d03/w1600.avif",
+          "webp": "/photos/album-mxknyh93/37a1fce8-27b5-4bfa-8db7-48483e586d03/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/37a1fce8-27b5-4bfa-8db7-48483e586d03/w2400.avif",
+          "webp": "/photos/album-mxknyh93/37a1fce8-27b5-4bfa-8db7-48483e586d03/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/37a1fce8-27b5-4bfa-8db7-48483e586d03/w4000.avif",
+          "webp": "/photos/album-mxknyh93/37a1fce8-27b5-4bfa-8db7-48483e586d03/w4000.webp"
+        }
+      },
+      "dominantColor": "#755b41",
+      "addedAt": "2026-12-12T17:16:57.535Z"
+    },
+    {
+      "id": "album-mxknyh93/cdee1fac-21ee-400c-adee-9091559d67f0",
+      "category": "album-mxknyh93",
+      "filename": "cdee1fac-21ee-400c-adee-9091559d67f0.jpeg",
+      "title": "IMG_8602",
+      "alt": "IMG_8602",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-17",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/cdee1fac-21ee-400c-adee-9091559d67f0/w400.avif",
+          "webp": "/photos/album-mxknyh93/cdee1fac-21ee-400c-adee-9091559d67f0/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/cdee1fac-21ee-400c-adee-9091559d67f0/w800.avif",
+          "webp": "/photos/album-mxknyh93/cdee1fac-21ee-400c-adee-9091559d67f0/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/cdee1fac-21ee-400c-adee-9091559d67f0/w1200.avif",
+          "webp": "/photos/album-mxknyh93/cdee1fac-21ee-400c-adee-9091559d67f0/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/cdee1fac-21ee-400c-adee-9091559d67f0/w1600.avif",
+          "webp": "/photos/album-mxknyh93/cdee1fac-21ee-400c-adee-9091559d67f0/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/cdee1fac-21ee-400c-adee-9091559d67f0/w2400.avif",
+          "webp": "/photos/album-mxknyh93/cdee1fac-21ee-400c-adee-9091559d67f0/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/cdee1fac-21ee-400c-adee-9091559d67f0/w4000.avif",
+          "webp": "/photos/album-mxknyh93/cdee1fac-21ee-400c-adee-9091559d67f0/w4000.webp"
+        }
+      },
+      "dominantColor": "#74856d",
+      "addedAt": "2026-12-12T17:17:01.950Z"
+    },
+    {
+      "id": "album-mxknyh93/446243da-7fb5-44a2-a61e-58f93e18b5d0",
+      "category": "album-mxknyh93",
+      "filename": "446243da-7fb5-44a2-a61e-58f93e18b5d0.jpeg",
+      "title": "IMG_8111",
+      "alt": "IMG_8111",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-16",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/446243da-7fb5-44a2-a61e-58f93e18b5d0/w400.avif",
+          "webp": "/photos/album-mxknyh93/446243da-7fb5-44a2-a61e-58f93e18b5d0/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/446243da-7fb5-44a2-a61e-58f93e18b5d0/w800.avif",
+          "webp": "/photos/album-mxknyh93/446243da-7fb5-44a2-a61e-58f93e18b5d0/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/446243da-7fb5-44a2-a61e-58f93e18b5d0/w1200.avif",
+          "webp": "/photos/album-mxknyh93/446243da-7fb5-44a2-a61e-58f93e18b5d0/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/446243da-7fb5-44a2-a61e-58f93e18b5d0/w1600.avif",
+          "webp": "/photos/album-mxknyh93/446243da-7fb5-44a2-a61e-58f93e18b5d0/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/446243da-7fb5-44a2-a61e-58f93e18b5d0/w2400.avif",
+          "webp": "/photos/album-mxknyh93/446243da-7fb5-44a2-a61e-58f93e18b5d0/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/album-mxknyh93/446243da-7fb5-44a2-a61e-58f93e18b5d0/w3000.avif",
+          "webp": "/photos/album-mxknyh93/446243da-7fb5-44a2-a61e-58f93e18b5d0/w3000.webp"
+        }
+      },
+      "dominantColor": "#8f7a61",
+      "addedAt": "2026-12-12T17:17:07.867Z"
+    },
+    {
+      "id": "album-mxknyh93/fc3351dd-e64d-49bb-89c7-ef8ade68e2bf",
+      "category": "album-mxknyh93",
+      "filename": "fc3351dd-e64d-49bb-89c7-ef8ade68e2bf.jpeg",
+      "title": "IMG_8106",
+      "alt": "IMG_8106",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-15",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/fc3351dd-e64d-49bb-89c7-ef8ade68e2bf/w400.avif",
+          "webp": "/photos/album-mxknyh93/fc3351dd-e64d-49bb-89c7-ef8ade68e2bf/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/fc3351dd-e64d-49bb-89c7-ef8ade68e2bf/w800.avif",
+          "webp": "/photos/album-mxknyh93/fc3351dd-e64d-49bb-89c7-ef8ade68e2bf/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/fc3351dd-e64d-49bb-89c7-ef8ade68e2bf/w1200.avif",
+          "webp": "/photos/album-mxknyh93/fc3351dd-e64d-49bb-89c7-ef8ade68e2bf/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/fc3351dd-e64d-49bb-89c7-ef8ade68e2bf/w1600.avif",
+          "webp": "/photos/album-mxknyh93/fc3351dd-e64d-49bb-89c7-ef8ade68e2bf/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/fc3351dd-e64d-49bb-89c7-ef8ade68e2bf/w2400.avif",
+          "webp": "/photos/album-mxknyh93/fc3351dd-e64d-49bb-89c7-ef8ade68e2bf/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/fc3351dd-e64d-49bb-89c7-ef8ade68e2bf/w4000.avif",
+          "webp": "/photos/album-mxknyh93/fc3351dd-e64d-49bb-89c7-ef8ade68e2bf/w4000.webp"
+        }
+      },
+      "dominantColor": "#5b6063",
+      "addedAt": "2026-12-12T17:17:12.631Z"
+    },
+    {
+      "id": "album-mxknyh93/ed593651-d965-497e-85c2-bc5adf3921ba",
+      "category": "album-mxknyh93",
+      "filename": "ed593651-d965-497e-85c2-bc5adf3921ba.jpeg",
+      "title": "IMG_8066",
+      "alt": "IMG_8066",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-15",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/ed593651-d965-497e-85c2-bc5adf3921ba/w400.avif",
+          "webp": "/photos/album-mxknyh93/ed593651-d965-497e-85c2-bc5adf3921ba/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/ed593651-d965-497e-85c2-bc5adf3921ba/w800.avif",
+          "webp": "/photos/album-mxknyh93/ed593651-d965-497e-85c2-bc5adf3921ba/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/ed593651-d965-497e-85c2-bc5adf3921ba/w1200.avif",
+          "webp": "/photos/album-mxknyh93/ed593651-d965-497e-85c2-bc5adf3921ba/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/ed593651-d965-497e-85c2-bc5adf3921ba/w1600.avif",
+          "webp": "/photos/album-mxknyh93/ed593651-d965-497e-85c2-bc5adf3921ba/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/ed593651-d965-497e-85c2-bc5adf3921ba/w2400.avif",
+          "webp": "/photos/album-mxknyh93/ed593651-d965-497e-85c2-bc5adf3921ba/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/ed593651-d965-497e-85c2-bc5adf3921ba/w4000.avif",
+          "webp": "/photos/album-mxknyh93/ed593651-d965-497e-85c2-bc5adf3921ba/w4000.webp"
+        }
+      },
+      "dominantColor": "#70876d",
+      "addedAt": "2026-12-12T17:17:17.279Z"
+    },
+    {
+      "id": "album-mxknyh93/dc09b3d2-21ff-4297-a624-9820ef07a339",
+      "category": "album-mxknyh93",
+      "filename": "dc09b3d2-21ff-4297-a624-9820ef07a339.jpeg",
+      "title": "IMG_8051",
+      "alt": "IMG_8051",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-15",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/dc09b3d2-21ff-4297-a624-9820ef07a339/w400.avif",
+          "webp": "/photos/album-mxknyh93/dc09b3d2-21ff-4297-a624-9820ef07a339/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/dc09b3d2-21ff-4297-a624-9820ef07a339/w800.avif",
+          "webp": "/photos/album-mxknyh93/dc09b3d2-21ff-4297-a624-9820ef07a339/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/dc09b3d2-21ff-4297-a624-9820ef07a339/w1200.avif",
+          "webp": "/photos/album-mxknyh93/dc09b3d2-21ff-4297-a624-9820ef07a339/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/dc09b3d2-21ff-4297-a624-9820ef07a339/w1600.avif",
+          "webp": "/photos/album-mxknyh93/dc09b3d2-21ff-4297-a624-9820ef07a339/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/dc09b3d2-21ff-4297-a624-9820ef07a339/w2400.avif",
+          "webp": "/photos/album-mxknyh93/dc09b3d2-21ff-4297-a624-9820ef07a339/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/dc09b3d2-21ff-4297-a624-9820ef07a339/w4000.avif",
+          "webp": "/photos/album-mxknyh93/dc09b3d2-21ff-4297-a624-9820ef07a339/w4000.webp"
+        }
+      },
+      "dominantColor": "#67846b",
+      "addedAt": "2026-12-12T17:17:21.722Z"
+    },
+    {
+      "id": "album-mxknyh93/4a593f4a-f44d-4419-9b6c-a1d1d5829960",
+      "category": "album-mxknyh93",
+      "filename": "4a593f4a-f44d-4419-9b6c-a1d1d5829960.jpeg",
+      "title": "IMG_8048",
+      "alt": "IMG_8048",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-15",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/4a593f4a-f44d-4419-9b6c-a1d1d5829960/w400.avif",
+          "webp": "/photos/album-mxknyh93/4a593f4a-f44d-4419-9b6c-a1d1d5829960/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/4a593f4a-f44d-4419-9b6c-a1d1d5829960/w800.avif",
+          "webp": "/photos/album-mxknyh93/4a593f4a-f44d-4419-9b6c-a1d1d5829960/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/4a593f4a-f44d-4419-9b6c-a1d1d5829960/w1200.avif",
+          "webp": "/photos/album-mxknyh93/4a593f4a-f44d-4419-9b6c-a1d1d5829960/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/4a593f4a-f44d-4419-9b6c-a1d1d5829960/w1600.avif",
+          "webp": "/photos/album-mxknyh93/4a593f4a-f44d-4419-9b6c-a1d1d5829960/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/4a593f4a-f44d-4419-9b6c-a1d1d5829960/w2400.avif",
+          "webp": "/photos/album-mxknyh93/4a593f4a-f44d-4419-9b6c-a1d1d5829960/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/4a593f4a-f44d-4419-9b6c-a1d1d5829960/w4000.avif",
+          "webp": "/photos/album-mxknyh93/4a593f4a-f44d-4419-9b6c-a1d1d5829960/w4000.webp"
+        }
+      },
+      "dominantColor": "#5d8480",
+      "addedAt": "2026-12-12T17:17:26.482Z"
+    },
+    {
+      "id": "album-mxknyh93/972e9b1c-3389-49e5-8fb7-6969d11ba28d",
+      "category": "album-mxknyh93",
+      "filename": "972e9b1c-3389-49e5-8fb7-6969d11ba28d.jpeg",
+      "title": "IMG_8046",
+      "alt": "IMG_8046",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-15",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/972e9b1c-3389-49e5-8fb7-6969d11ba28d/w400.avif",
+          "webp": "/photos/album-mxknyh93/972e9b1c-3389-49e5-8fb7-6969d11ba28d/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/972e9b1c-3389-49e5-8fb7-6969d11ba28d/w800.avif",
+          "webp": "/photos/album-mxknyh93/972e9b1c-3389-49e5-8fb7-6969d11ba28d/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/972e9b1c-3389-49e5-8fb7-6969d11ba28d/w1200.avif",
+          "webp": "/photos/album-mxknyh93/972e9b1c-3389-49e5-8fb7-6969d11ba28d/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/972e9b1c-3389-49e5-8fb7-6969d11ba28d/w1600.avif",
+          "webp": "/photos/album-mxknyh93/972e9b1c-3389-49e5-8fb7-6969d11ba28d/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/972e9b1c-3389-49e5-8fb7-6969d11ba28d/w2400.avif",
+          "webp": "/photos/album-mxknyh93/972e9b1c-3389-49e5-8fb7-6969d11ba28d/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/972e9b1c-3389-49e5-8fb7-6969d11ba28d/w4000.avif",
+          "webp": "/photos/album-mxknyh93/972e9b1c-3389-49e5-8fb7-6969d11ba28d/w4000.webp"
+        }
+      },
+      "dominantColor": "#616a4c",
+      "addedAt": "2026-12-12T17:17:30.395Z"
+    },
+    {
+      "id": "album-mxknyh93/3b4c3c8d-0291-4403-b2bd-5b1ffdf248f7",
+      "category": "album-mxknyh93",
+      "filename": "3b4c3c8d-0291-4403-b2bd-5b1ffdf248f7.jpeg",
+      "title": "IMG_8026",
+      "alt": "IMG_8026",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-14",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/3b4c3c8d-0291-4403-b2bd-5b1ffdf248f7/w400.avif",
+          "webp": "/photos/album-mxknyh93/3b4c3c8d-0291-4403-b2bd-5b1ffdf248f7/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/3b4c3c8d-0291-4403-b2bd-5b1ffdf248f7/w800.avif",
+          "webp": "/photos/album-mxknyh93/3b4c3c8d-0291-4403-b2bd-5b1ffdf248f7/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/3b4c3c8d-0291-4403-b2bd-5b1ffdf248f7/w1200.avif",
+          "webp": "/photos/album-mxknyh93/3b4c3c8d-0291-4403-b2bd-5b1ffdf248f7/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/3b4c3c8d-0291-4403-b2bd-5b1ffdf248f7/w1600.avif",
+          "webp": "/photos/album-mxknyh93/3b4c3c8d-0291-4403-b2bd-5b1ffdf248f7/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/3b4c3c8d-0291-4403-b2bd-5b1ffdf248f7/w2400.avif",
+          "webp": "/photos/album-mxknyh93/3b4c3c8d-0291-4403-b2bd-5b1ffdf248f7/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/3b4c3c8d-0291-4403-b2bd-5b1ffdf248f7/w4000.avif",
+          "webp": "/photos/album-mxknyh93/3b4c3c8d-0291-4403-b2bd-5b1ffdf248f7/w4000.webp"
+        }
+      },
+      "dominantColor": "#697368",
+      "addedAt": "2026-12-12T17:17:36.979Z"
+    },
+    {
+      "id": "album-mxknyh93/4fc26960-e614-4968-96c4-f18c3204fc41",
+      "category": "album-mxknyh93",
+      "filename": "4fc26960-e614-4968-96c4-f18c3204fc41.jpeg",
+      "title": "IMG_8030",
+      "alt": "IMG_8030",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-14",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/4fc26960-e614-4968-96c4-f18c3204fc41/w400.avif",
+          "webp": "/photos/album-mxknyh93/4fc26960-e614-4968-96c4-f18c3204fc41/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/4fc26960-e614-4968-96c4-f18c3204fc41/w800.avif",
+          "webp": "/photos/album-mxknyh93/4fc26960-e614-4968-96c4-f18c3204fc41/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/4fc26960-e614-4968-96c4-f18c3204fc41/w1200.avif",
+          "webp": "/photos/album-mxknyh93/4fc26960-e614-4968-96c4-f18c3204fc41/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/4fc26960-e614-4968-96c4-f18c3204fc41/w1600.avif",
+          "webp": "/photos/album-mxknyh93/4fc26960-e614-4968-96c4-f18c3204fc41/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/4fc26960-e614-4968-96c4-f18c3204fc41/w2400.avif",
+          "webp": "/photos/album-mxknyh93/4fc26960-e614-4968-96c4-f18c3204fc41/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/4fc26960-e614-4968-96c4-f18c3204fc41/w4000.avif",
+          "webp": "/photos/album-mxknyh93/4fc26960-e614-4968-96c4-f18c3204fc41/w4000.webp"
+        }
+      },
+      "dominantColor": "#5a785d",
+      "addedAt": "2026-12-12T17:17:43.145Z"
+    },
+    {
+      "id": "album-mxknyh93/64003d77-7e3b-4635-8cbd-0e6ee632e932",
+      "category": "album-mxknyh93",
+      "filename": "64003d77-7e3b-4635-8cbd-0e6ee632e932.jpeg",
+      "title": "IMG_8024",
+      "alt": "IMG_8024",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-14",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/64003d77-7e3b-4635-8cbd-0e6ee632e932/w400.avif",
+          "webp": "/photos/album-mxknyh93/64003d77-7e3b-4635-8cbd-0e6ee632e932/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/64003d77-7e3b-4635-8cbd-0e6ee632e932/w800.avif",
+          "webp": "/photos/album-mxknyh93/64003d77-7e3b-4635-8cbd-0e6ee632e932/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/64003d77-7e3b-4635-8cbd-0e6ee632e932/w1200.avif",
+          "webp": "/photos/album-mxknyh93/64003d77-7e3b-4635-8cbd-0e6ee632e932/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/64003d77-7e3b-4635-8cbd-0e6ee632e932/w1600.avif",
+          "webp": "/photos/album-mxknyh93/64003d77-7e3b-4635-8cbd-0e6ee632e932/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/64003d77-7e3b-4635-8cbd-0e6ee632e932/w2400.avif",
+          "webp": "/photos/album-mxknyh93/64003d77-7e3b-4635-8cbd-0e6ee632e932/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/64003d77-7e3b-4635-8cbd-0e6ee632e932/w4000.avif",
+          "webp": "/photos/album-mxknyh93/64003d77-7e3b-4635-8cbd-0e6ee632e932/w4000.webp"
+        }
+      },
+      "dominantColor": "#687673",
+      "addedAt": "2026-12-12T17:17:49.017Z"
+    },
+    {
+      "id": "album-mxknyh93/68bd525d-e5d5-4323-80f1-e9ab76ac9668",
+      "category": "album-mxknyh93",
+      "filename": "68bd525d-e5d5-4323-80f1-e9ab76ac9668.jpeg",
+      "title": "IMG_8020",
+      "alt": "IMG_8020",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-14",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/68bd525d-e5d5-4323-80f1-e9ab76ac9668/w400.avif",
+          "webp": "/photos/album-mxknyh93/68bd525d-e5d5-4323-80f1-e9ab76ac9668/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/68bd525d-e5d5-4323-80f1-e9ab76ac9668/w800.avif",
+          "webp": "/photos/album-mxknyh93/68bd525d-e5d5-4323-80f1-e9ab76ac9668/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/68bd525d-e5d5-4323-80f1-e9ab76ac9668/w1200.avif",
+          "webp": "/photos/album-mxknyh93/68bd525d-e5d5-4323-80f1-e9ab76ac9668/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/68bd525d-e5d5-4323-80f1-e9ab76ac9668/w1600.avif",
+          "webp": "/photos/album-mxknyh93/68bd525d-e5d5-4323-80f1-e9ab76ac9668/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/68bd525d-e5d5-4323-80f1-e9ab76ac9668/w2400.avif",
+          "webp": "/photos/album-mxknyh93/68bd525d-e5d5-4323-80f1-e9ab76ac9668/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/68bd525d-e5d5-4323-80f1-e9ab76ac9668/w4000.avif",
+          "webp": "/photos/album-mxknyh93/68bd525d-e5d5-4323-80f1-e9ab76ac9668/w4000.webp"
+        }
+      },
+      "dominantColor": "#7d7a4f",
+      "addedAt": "2026-12-12T17:17:54.760Z"
+    },
+    {
+      "id": "album-mxknyh93/27c908a4-8cc0-43e0-9229-acc58a02c01c",
+      "category": "album-mxknyh93",
+      "filename": "27c908a4-8cc0-43e0-9229-acc58a02c01c.jpeg",
+      "title": "IMG_8014",
+      "alt": "IMG_8014",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-14",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/27c908a4-8cc0-43e0-9229-acc58a02c01c/w400.avif",
+          "webp": "/photos/album-mxknyh93/27c908a4-8cc0-43e0-9229-acc58a02c01c/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/27c908a4-8cc0-43e0-9229-acc58a02c01c/w800.avif",
+          "webp": "/photos/album-mxknyh93/27c908a4-8cc0-43e0-9229-acc58a02c01c/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/27c908a4-8cc0-43e0-9229-acc58a02c01c/w1200.avif",
+          "webp": "/photos/album-mxknyh93/27c908a4-8cc0-43e0-9229-acc58a02c01c/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/27c908a4-8cc0-43e0-9229-acc58a02c01c/w1600.avif",
+          "webp": "/photos/album-mxknyh93/27c908a4-8cc0-43e0-9229-acc58a02c01c/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/27c908a4-8cc0-43e0-9229-acc58a02c01c/w2400.avif",
+          "webp": "/photos/album-mxknyh93/27c908a4-8cc0-43e0-9229-acc58a02c01c/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/27c908a4-8cc0-43e0-9229-acc58a02c01c/w4000.avif",
+          "webp": "/photos/album-mxknyh93/27c908a4-8cc0-43e0-9229-acc58a02c01c/w4000.webp"
+        }
+      },
+      "dominantColor": "#7d8962",
+      "addedAt": "2026-12-12T17:18:00.409Z"
+    },
+    {
+      "id": "album-mxknyh93/d942e97c-5723-41b7-b5e7-c32b0482bddb",
+      "category": "album-mxknyh93",
+      "filename": "d942e97c-5723-41b7-b5e7-c32b0482bddb.jpeg",
+      "title": "IMG_8013",
+      "alt": "IMG_8013",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-14",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/d942e97c-5723-41b7-b5e7-c32b0482bddb/w400.avif",
+          "webp": "/photos/album-mxknyh93/d942e97c-5723-41b7-b5e7-c32b0482bddb/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/d942e97c-5723-41b7-b5e7-c32b0482bddb/w800.avif",
+          "webp": "/photos/album-mxknyh93/d942e97c-5723-41b7-b5e7-c32b0482bddb/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/d942e97c-5723-41b7-b5e7-c32b0482bddb/w1200.avif",
+          "webp": "/photos/album-mxknyh93/d942e97c-5723-41b7-b5e7-c32b0482bddb/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/d942e97c-5723-41b7-b5e7-c32b0482bddb/w1600.avif",
+          "webp": "/photos/album-mxknyh93/d942e97c-5723-41b7-b5e7-c32b0482bddb/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/d942e97c-5723-41b7-b5e7-c32b0482bddb/w2400.avif",
+          "webp": "/photos/album-mxknyh93/d942e97c-5723-41b7-b5e7-c32b0482bddb/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/d942e97c-5723-41b7-b5e7-c32b0482bddb/w4000.avif",
+          "webp": "/photos/album-mxknyh93/d942e97c-5723-41b7-b5e7-c32b0482bddb/w4000.webp"
+        }
+      },
+      "dominantColor": "#757b63",
+      "addedAt": "2026-12-12T17:18:05.908Z"
+    },
+    {
+      "id": "album-mxknyh93/db040561-64c0-4dd9-ae3e-f592a0e27f2d",
+      "category": "album-mxknyh93",
+      "filename": "db040561-64c0-4dd9-ae3e-f592a0e27f2d.jpeg",
+      "title": "IMG_7997",
+      "alt": "IMG_7997",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-14",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/db040561-64c0-4dd9-ae3e-f592a0e27f2d/w400.avif",
+          "webp": "/photos/album-mxknyh93/db040561-64c0-4dd9-ae3e-f592a0e27f2d/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/db040561-64c0-4dd9-ae3e-f592a0e27f2d/w800.avif",
+          "webp": "/photos/album-mxknyh93/db040561-64c0-4dd9-ae3e-f592a0e27f2d/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/db040561-64c0-4dd9-ae3e-f592a0e27f2d/w1200.avif",
+          "webp": "/photos/album-mxknyh93/db040561-64c0-4dd9-ae3e-f592a0e27f2d/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/db040561-64c0-4dd9-ae3e-f592a0e27f2d/w1600.avif",
+          "webp": "/photos/album-mxknyh93/db040561-64c0-4dd9-ae3e-f592a0e27f2d/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/db040561-64c0-4dd9-ae3e-f592a0e27f2d/w2400.avif",
+          "webp": "/photos/album-mxknyh93/db040561-64c0-4dd9-ae3e-f592a0e27f2d/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/db040561-64c0-4dd9-ae3e-f592a0e27f2d/w4000.avif",
+          "webp": "/photos/album-mxknyh93/db040561-64c0-4dd9-ae3e-f592a0e27f2d/w4000.webp"
+        }
+      },
+      "dominantColor": "#75736c",
+      "addedAt": "2026-12-12T17:18:12.305Z"
+    },
+    {
+      "id": "album-mxknyh93/750f96c7-31da-4120-9791-59e4e11045f5",
+      "category": "album-mxknyh93",
+      "filename": "750f96c7-31da-4120-9791-59e4e11045f5.jpeg",
+      "title": "IMG_7965",
+      "alt": "IMG_7965",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-14",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/750f96c7-31da-4120-9791-59e4e11045f5/w400.avif",
+          "webp": "/photos/album-mxknyh93/750f96c7-31da-4120-9791-59e4e11045f5/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/750f96c7-31da-4120-9791-59e4e11045f5/w800.avif",
+          "webp": "/photos/album-mxknyh93/750f96c7-31da-4120-9791-59e4e11045f5/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/750f96c7-31da-4120-9791-59e4e11045f5/w1200.avif",
+          "webp": "/photos/album-mxknyh93/750f96c7-31da-4120-9791-59e4e11045f5/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/750f96c7-31da-4120-9791-59e4e11045f5/w1600.avif",
+          "webp": "/photos/album-mxknyh93/750f96c7-31da-4120-9791-59e4e11045f5/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/750f96c7-31da-4120-9791-59e4e11045f5/w2400.avif",
+          "webp": "/photos/album-mxknyh93/750f96c7-31da-4120-9791-59e4e11045f5/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/750f96c7-31da-4120-9791-59e4e11045f5/w4000.avif",
+          "webp": "/photos/album-mxknyh93/750f96c7-31da-4120-9791-59e4e11045f5/w4000.webp"
+        }
+      },
+      "dominantColor": "#898a6a",
+      "addedAt": "2026-12-12T17:18:17.345Z"
+    },
+    {
+      "id": "album-mxknyh93/dab55700-dcb1-4bf8-b207-ad0063eeb0d8",
+      "category": "album-mxknyh93",
+      "filename": "dab55700-dcb1-4bf8-b207-ad0063eeb0d8.jpeg",
+      "title": "IMG_7963",
+      "alt": "IMG_7963",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-14",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/dab55700-dcb1-4bf8-b207-ad0063eeb0d8/w400.avif",
+          "webp": "/photos/album-mxknyh93/dab55700-dcb1-4bf8-b207-ad0063eeb0d8/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/dab55700-dcb1-4bf8-b207-ad0063eeb0d8/w800.avif",
+          "webp": "/photos/album-mxknyh93/dab55700-dcb1-4bf8-b207-ad0063eeb0d8/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/dab55700-dcb1-4bf8-b207-ad0063eeb0d8/w1200.avif",
+          "webp": "/photos/album-mxknyh93/dab55700-dcb1-4bf8-b207-ad0063eeb0d8/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/dab55700-dcb1-4bf8-b207-ad0063eeb0d8/w1600.avif",
+          "webp": "/photos/album-mxknyh93/dab55700-dcb1-4bf8-b207-ad0063eeb0d8/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/dab55700-dcb1-4bf8-b207-ad0063eeb0d8/w2400.avif",
+          "webp": "/photos/album-mxknyh93/dab55700-dcb1-4bf8-b207-ad0063eeb0d8/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/dab55700-dcb1-4bf8-b207-ad0063eeb0d8/w4000.avif",
+          "webp": "/photos/album-mxknyh93/dab55700-dcb1-4bf8-b207-ad0063eeb0d8/w4000.webp"
+        }
+      },
+      "dominantColor": "#7f8380",
+      "addedAt": "2026-12-12T17:18:22.532Z"
+    },
+    {
+      "id": "album-mxknyh93/858edbb7-74fe-4748-9806-a19cd857205c",
+      "category": "album-mxknyh93",
+      "filename": "858edbb7-74fe-4748-9806-a19cd857205c.jpeg",
+      "title": "IMG_7907",
+      "alt": "IMG_7907",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-14",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/858edbb7-74fe-4748-9806-a19cd857205c/w400.avif",
+          "webp": "/photos/album-mxknyh93/858edbb7-74fe-4748-9806-a19cd857205c/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/858edbb7-74fe-4748-9806-a19cd857205c/w800.avif",
+          "webp": "/photos/album-mxknyh93/858edbb7-74fe-4748-9806-a19cd857205c/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/858edbb7-74fe-4748-9806-a19cd857205c/w1200.avif",
+          "webp": "/photos/album-mxknyh93/858edbb7-74fe-4748-9806-a19cd857205c/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/858edbb7-74fe-4748-9806-a19cd857205c/w1600.avif",
+          "webp": "/photos/album-mxknyh93/858edbb7-74fe-4748-9806-a19cd857205c/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/858edbb7-74fe-4748-9806-a19cd857205c/w2400.avif",
+          "webp": "/photos/album-mxknyh93/858edbb7-74fe-4748-9806-a19cd857205c/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/858edbb7-74fe-4748-9806-a19cd857205c/w4000.avif",
+          "webp": "/photos/album-mxknyh93/858edbb7-74fe-4748-9806-a19cd857205c/w4000.webp"
+        }
+      },
+      "dominantColor": "#839954",
+      "addedAt": "2026-12-12T17:18:26.088Z"
+    },
+    {
+      "id": "album-mxknyh93/205817d7-bdc2-4b3d-89c1-0d47affbdc05",
+      "category": "album-mxknyh93",
+      "filename": "205817d7-bdc2-4b3d-89c1-0d47affbdc05.jpeg",
+      "title": "IMG_7898",
+      "alt": "IMG_7898",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-14",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/205817d7-bdc2-4b3d-89c1-0d47affbdc05/w400.avif",
+          "webp": "/photos/album-mxknyh93/205817d7-bdc2-4b3d-89c1-0d47affbdc05/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/205817d7-bdc2-4b3d-89c1-0d47affbdc05/w800.avif",
+          "webp": "/photos/album-mxknyh93/205817d7-bdc2-4b3d-89c1-0d47affbdc05/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/205817d7-bdc2-4b3d-89c1-0d47affbdc05/w1200.avif",
+          "webp": "/photos/album-mxknyh93/205817d7-bdc2-4b3d-89c1-0d47affbdc05/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/205817d7-bdc2-4b3d-89c1-0d47affbdc05/w1600.avif",
+          "webp": "/photos/album-mxknyh93/205817d7-bdc2-4b3d-89c1-0d47affbdc05/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/205817d7-bdc2-4b3d-89c1-0d47affbdc05/w2400.avif",
+          "webp": "/photos/album-mxknyh93/205817d7-bdc2-4b3d-89c1-0d47affbdc05/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/205817d7-bdc2-4b3d-89c1-0d47affbdc05/w4000.avif",
+          "webp": "/photos/album-mxknyh93/205817d7-bdc2-4b3d-89c1-0d47affbdc05/w4000.webp"
+        }
+      },
+      "dominantColor": "#71734c",
+      "addedAt": "2026-12-12T17:18:32.746Z"
+    },
+    {
+      "id": "album-mxknyh93/c94db969-265d-4f51-ab66-1eae209de9e2",
+      "category": "album-mxknyh93",
+      "filename": "c94db969-265d-4f51-ab66-1eae209de9e2.jpeg",
+      "title": "IMG_7902",
+      "alt": "IMG_7902",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-14",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/c94db969-265d-4f51-ab66-1eae209de9e2/w400.avif",
+          "webp": "/photos/album-mxknyh93/c94db969-265d-4f51-ab66-1eae209de9e2/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/c94db969-265d-4f51-ab66-1eae209de9e2/w800.avif",
+          "webp": "/photos/album-mxknyh93/c94db969-265d-4f51-ab66-1eae209de9e2/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/c94db969-265d-4f51-ab66-1eae209de9e2/w1200.avif",
+          "webp": "/photos/album-mxknyh93/c94db969-265d-4f51-ab66-1eae209de9e2/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/c94db969-265d-4f51-ab66-1eae209de9e2/w1600.avif",
+          "webp": "/photos/album-mxknyh93/c94db969-265d-4f51-ab66-1eae209de9e2/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/c94db969-265d-4f51-ab66-1eae209de9e2/w2400.avif",
+          "webp": "/photos/album-mxknyh93/c94db969-265d-4f51-ab66-1eae209de9e2/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/c94db969-265d-4f51-ab66-1eae209de9e2/w4000.avif",
+          "webp": "/photos/album-mxknyh93/c94db969-265d-4f51-ab66-1eae209de9e2/w4000.webp"
+        }
+      },
+      "dominantColor": "#80896f",
+      "addedAt": "2026-12-12T17:18:37.859Z"
+    },
+    {
+      "id": "album-mxknyh93/29155173-81dc-4365-88db-b939fcba7caf",
+      "category": "album-mxknyh93",
+      "filename": "29155173-81dc-4365-88db-b939fcba7caf.jpeg",
+      "title": "IMG_7878",
+      "alt": "IMG_7878",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-08-14",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mxknyh93/29155173-81dc-4365-88db-b939fcba7caf/w400.avif",
+          "webp": "/photos/album-mxknyh93/29155173-81dc-4365-88db-b939fcba7caf/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mxknyh93/29155173-81dc-4365-88db-b939fcba7caf/w800.avif",
+          "webp": "/photos/album-mxknyh93/29155173-81dc-4365-88db-b939fcba7caf/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mxknyh93/29155173-81dc-4365-88db-b939fcba7caf/w1200.avif",
+          "webp": "/photos/album-mxknyh93/29155173-81dc-4365-88db-b939fcba7caf/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mxknyh93/29155173-81dc-4365-88db-b939fcba7caf/w1600.avif",
+          "webp": "/photos/album-mxknyh93/29155173-81dc-4365-88db-b939fcba7caf/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mxknyh93/29155173-81dc-4365-88db-b939fcba7caf/w2400.avif",
+          "webp": "/photos/album-mxknyh93/29155173-81dc-4365-88db-b939fcba7caf/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/album-mxknyh93/29155173-81dc-4365-88db-b939fcba7caf/w4000.avif",
+          "webp": "/photos/album-mxknyh93/29155173-81dc-4365-88db-b939fcba7caf/w4000.webp"
+        }
+      },
+      "dominantColor": "#8a9b54",
+      "addedAt": "2026-12-12T17:18:43.913Z"
+    }
+  ]
+}

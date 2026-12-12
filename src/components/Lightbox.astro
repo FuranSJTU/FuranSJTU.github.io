@@ -1,0 +1,46 @@
+---
+/**
+ * 灯箱岛（M3 / T3.3–T3.6）
+ * 照片数据经 define:vars 注入一个 module 脚本，挂到 window.__LIGHTBOX_DATA__；
+ * islands/lightbox.ts 读取该全局并初始化对话框。
+ * 对话框由 JS 动态创建——无 JS 时网格仍完整可浏览（链接与 alt 不受影响）。
+ */
+import { withBase } from '@/data/urls';
+import '@/styles/lightbox.css';
+import type { PhotoEntry } from '@/data/types';
+
+const { photos, reflections = {} } = Astro.props as { photos: PhotoEntry[]; reflections?: Record<string, string> };
+
+const islandPhotos = photos.map((p) => {
+  // 最高档位：档位表按源图动态生成，含满分辨率档，不能写死 1600
+  const topWidth = Math.max(...Object.keys(p.src).map(Number));
+  const tiers = Object.fromEntries(Object.entries(p.src).map(([width, { avif, webp }]) =>
+    [width, { avif: withBase(avif), webp: withBase(webp) }],
+  ));
+  return {
+    id: p.id,
+    title: p.title,
+    alt: p.alt,
+    description: p.description,
+    takenAt: p.takenAt,
+    width: p.width,
+    height: p.height,
+    thumb: tiers[400],
+    reflection: reflections[p.id],
+    tiers,
+    large: tiers[topWidth],
+  };
+});
+---
+
+{photos.length > 0 && (
+  <>
+    <script define:vars={{ photos: islandPhotos }} type="module">
+      window.__LIGHTBOX_DATA__ = photos;
+    </script>
+    <script>
+      import { initLightbox } from '@/islands/lightbox';
+      initLightbox(document.body);
+    </script>
+  </>
+)}

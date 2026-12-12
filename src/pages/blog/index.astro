@@ -1,0 +1,78 @@
+---
+import { withBase } from '@/data/urls';
+import Base from '@/layouts/Base.astro';
+import BlogCard from '@/components/BlogCard.astro';
+import { archiveYears, getPublishedPosts, tagHref } from '@/data/blog';
+
+const posts = await getPublishedPosts();
+const [latest, ...older] = posts;
+const description = '关于照片、散步和旅途中的片刻。';
+const tagCounts = new Map<string, number>();
+for (const post of posts) for (const tag of post.data.tags ?? []) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
+const years = archiveYears(posts);
+---
+
+<Base title="博客" description={description} current="/blog/" canonical={new URL(withBase('/blog/'), Astro.site).href}>
+  <div class="container blog-index">
+    <header class="page-head blog-index__intro">
+      <h1 class="page-title">博客</h1>
+      <p>{description}</p>
+    </header>
+    {posts.length === 0 ? (
+      <p class="blog-index__empty">暂时还没有文章。</p>
+    ) : (
+      <>
+        <div class="blog-index__layout">
+          <div class="blog-index__main">
+            <BlogCard post={latest} lead />
+            {older.length > 0 && (
+              <div class="blog-index__grid">
+                {older.map((post) => <BlogCard post={post} />)}
+              </div>
+            )}
+          </div>
+          <aside class="blog-index__aside">
+            {tags.length > 0 && (
+              <>
+                <h2>标签</h2>
+                <ul class="blog-index__tags" role="list">
+                  {tags.map(([tag, count]) => <li><a href={tagHref(tag)}>#{tag}</a><small>{count}</small></li>)}
+                </ul>
+              </>
+            )}
+            {years.length > 1 && (
+              <>
+                <h2>归档</h2>
+                <ul class="blog-index__years" role="list">
+                  {years.map(([year, list]) => <li><a href={withBase(`/blog/${year}/`)}>{year}</a><small>{list.length}</small></li>)}
+                </ul>
+              </>
+            )}
+          </aside>
+        </div>
+      </>
+    )}
+  </div>
+</Base>
+
+<style>
+  .blog-index { display: grid; gap: var(--space-5); max-width: var(--blog-max); padding-block-end: var(--space-7); }
+  .blog-index__intro { display: grid; gap: var(--space-2); padding-block-end: var(--space-5); border-block-end: var(--stroke) solid var(--color-border); }
+  .blog-index h1 { font-family: var(--font-editorial); font-size: var(--text-display); }
+  .blog-index p { color: var(--color-text-muted); }
+  .blog-index__layout { display: grid; gap: var(--space-6); }
+  .blog-index__main { display: grid; gap: var(--space-5); min-width: 0; }
+  .blog-index__grid { display: grid; gap: var(--space-5); }
+  .blog-index__aside { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-5); border: var(--stroke) solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); height: fit-content; }
+  .blog-index__aside h2 { font-family: var(--font-editorial); font-size: var(--text-base); margin: var(--space-2) 0 0; }
+  .blog-index__tags, .blog-index__years { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .blog-index__years { flex-direction: column; }
+  .blog-index__tags a, .blog-index__years a { color: var(--color-link); text-decoration: none; font-size: var(--text-sm); }
+  .blog-index__tags a { display: inline-block; padding: 0.1rem 0.55rem; border-radius: var(--radius-full); background: var(--color-surface-muted); color: var(--color-text); }
+  .blog-index__tags a:hover { background: var(--color-border); }
+  .blog-index__tags a:hover, .blog-index__years a:hover { text-decoration: underline; }
+  .blog-index__tags small, .blog-index__years small { color: var(--color-text-muted); font-size: var(--text-xs); margin-inline-start: 2px; }
+  @media (min-width: 640px) { .blog-index__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .blog-index__layout { grid-template-columns: minmax(0, 1fr) 240px; } }
+</style>

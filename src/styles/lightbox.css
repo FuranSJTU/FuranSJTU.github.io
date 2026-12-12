@@ -1,0 +1,450 @@
+/* 灯箱：Apple 官网 Photo Spotlight 组图面板
+   深色圆角面板 + 左文右图 + 下一张堆叠露边 + 圆形箭头。
+   固定深色，不随浅/深模式变化。 */
+
+.lightbox {
+  width: min(1400px, calc(100% - 64px));
+  height: min(880px, calc(100dvh - 64px));
+  margin: auto;
+  padding: var(--lb-panel-pad);
+  border: 0;
+  border-radius: var(--lb-panel-radius);
+  background: var(--lb-panel);
+  color: var(--lb-ink);
+  box-shadow: 0 40px 120px rgb(0 0 0 / 50%);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* dialog 未打开时必须真正隐藏，否则 display 会覆盖 UA 的 display:none */
+.lightbox[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.lightbox::backdrop {
+  background: var(--lb-overlay);
+  backdrop-filter: blur(var(--lb-overlay-blur));
+  animation: var(--dur-modal) var(--ease-out) both editorial-fade-in;
+}
+
+.lightbox[data-closing]::backdrop {
+  animation: var(--dur-ui) var(--ease-in) both editorial-fade-out;
+}
+
+/* 默认（< 1280px）：上图下文——照片必须是主体，文字只是图注 */
+.lightbox__grid {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+}
+
+/* ---------------------------------------------------------------- 左栏 */
+
+.lightbox__info {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  order: 2;
+  max-width: 78ch;
+}
+
+.lightbox__eyebrow {
+  color: var(--lb-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lightbox__title {
+  margin: 0;
+  color: var(--lb-ink);
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lightbox__desc {
+  margin: 0;
+  color: rgb(245 245 247 / 82%);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lightbox__desc[data-expanded] {
+  display: block;
+  -webkit-line-clamp: unset;
+}
+
+.lightbox__more {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lb-soft);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.lightbox__date { display: none; }
+
+.lightbox__reflection {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--lb-soft);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-style: italic;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------- 舞台 */
+
+.lightbox__stage {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  order: 1;
+}
+
+/* 媒体框尺寸由 JS 按「舞台可用区 + 图片比例」精确计算（见 fitMedia），
+   因此框恒等于图片实际显示区，圆角直接裁在照片边缘，不留 contain 黑边 */
+.lightbox__media {
+  position: relative;
+  flex: 0 0 auto;
+  margin: auto;
+  overflow: hidden;
+  border-radius: var(--lb-photo-radius);
+  background: transparent;
+  touch-action: pinch-zoom;
+  cursor: zoom-out;
+}
+
+.lightbox__layers,
+.lightbox__layers picture {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lightbox__img,
+.lightbox__high,
+.lightbox__outgoing {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* 盒子已按图片比例精确设定，铺满即为原始构图，无裁切无变形 */
+  object-fit: fill;
+  border-radius: var(--lb-photo-radius);
+}
+
+.lightbox__outgoing { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+
+.lightbox__high {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-ui) var(--ease-out);
+}
+
+.lightbox__high--ready { opacity: 1; }
+
+.lightbox__media--flying .lightbox__layers { opacity: 0; }
+
+.lightbox__flight {
+  position: fixed;
+  z-index: 3;
+  max-width: none;
+  object-fit: fill;
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- 底栏 */
+
+.lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: var(--lb-bar-gap);
+}
+
+/* 圆点导航（与「闵行紫竹」一致）：始终用小圆点，数量多时可横向滚动，不溢出底栏 */
+.lightbox__dots {
+  position: relative; /* 作为圆点 offsetLeft 的基准，供预览定位使用 */
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+
+.lightbox__dots::-webkit-scrollbar { display: none; }
+
+.lightbox__dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lb-dim);
+  cursor: pointer;
+  transition: background var(--dur-hover) var(--ease-out);
+}
+
+/* 当前项与预览对应的圆点只做颜色高亮，保持固定大小不放大 */
+.lightbox__dot[aria-current="true"],
+.lightbox__dot.is-peeking { background: var(--lb-ink); }
+
+/* 预览浮层弹出时让左侧图注淡出，避免浮层与文字互相遮挡 */
+.lightbox__info { transition: opacity var(--dur-hover) var(--ease-out); }
+.lightbox[data-peeking] .lightbox__info { opacity: 0; }
+
+/* 悬停预览浮层：相对 dialog 绝对定位，坐标由 JS 按圆点计算 */
+.lightbox__peek {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  padding: 6px;
+  border-radius: 13px;
+  background: rgb(28 28 30 / 96%);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 60%), 0 0 0 1px rgb(255 255 255 / 10%);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px) scale(0.9);
+  transform-origin: bottom center;
+  transition: opacity var(--dur-hover) var(--ease-out), transform var(--dur-hover) var(--ease-out);
+}
+
+.lightbox__peek.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.lightbox__peek-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 230px;
+  max-height: 160px;
+  border-radius: 9px;
+  background: #2c2c2e;
+}
+
+.lightbox__peek-label {
+  display: block;
+  margin: 2px 2px 0;
+  color: var(--lb-ink);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lightbox__arrows {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+/* ---------------------------------------------------------------- 按钮 */
+
+.lightbox__close,
+.lightbox__arrow {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lb-btn);
+  color: var(--lb-ink);
+  cursor: pointer;
+  transition: background var(--dur-hover) var(--ease-out), opacity var(--dur-ui) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+
+.lightbox__close:hover,
+.lightbox__arrow:hover { background: var(--lb-btn-hover); }
+
+.lightbox__close:focus-visible,
+.lightbox__arrow:focus-visible,
+.lightbox__dot:focus-visible {
+  outline: 2px solid var(--lb-ink);
+  outline-offset: 2px;
+}
+
+.lightbox__close:active,
+.lightbox__arrow:active { transform: scale(0.94); }
+
+.lightbox__close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+}
+
+.lightbox__arrow {
+  width: 44px;
+  height: 44px;
+}
+
+/* 闲置变暗（不消失） */
+.lightbox[data-dim-controls] .lightbox__close,
+.lightbox[data-dim-controls] .lightbox__arrow,
+.lightbox[data-dim-controls] .lightbox__dots { opacity: 0.35; }
+
+.lightbox[data-closing] button,
+.lightbox[data-closing] .lightbox__info,
+.lightbox[data-closing] .lightbox__bar {
+  opacity: 0;
+  transition: opacity var(--dur-hover) var(--ease-in);
+}
+
+/* ---------------------------------------------------------------- 单张相册 */
+
+.lightbox[data-single] .lightbox__grid {
+  flex-direction: column;
+  gap: 24px;
+  justify-content: center;
+  align-items: center;
+}
+
+.lightbox[data-single] .lightbox__stage {
+  width: 100%;
+  max-width: 920px;
+  flex: 1 1 auto;
+  padding-right: 0;
+  order: 1;
+}
+
+.lightbox[data-single] .lightbox__info {
+  order: 2;
+  align-items: center;
+  max-width: 56ch;
+  text-align: center;
+}
+
+.lightbox[data-single] .lightbox__desc,
+.lightbox[data-single] .lightbox__reflection { text-align: center; }
+.lightbox[data-single] .lightbox__arrows,
+.lightbox[data-single] .lightbox__bar { display: none; }
+
+/* ---------------------------------------------------------------- 宽屏：Apple Spotlight 左文右图 */
+
+@media (min-width: 1280px) {
+  .lightbox__grid {
+    display: grid;
+    grid-template-columns: var(--lb-column) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 56px;
+  }
+
+  .lightbox__stage { order: 0; }
+
+  .lightbox__info {
+    order: 0;
+    justify-content: center;
+    gap: 14px;
+    max-width: none;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+
+  .lightbox__info::-webkit-scrollbar { display: none; }
+  .lightbox__eyebrow { font-size: 1.0625rem; }
+  .lightbox__title { font-size: 1.75rem; -webkit-line-clamp: 3; }
+  .lightbox__desc { font-size: 1.0625rem; -webkit-line-clamp: 6; color: rgb(245 245 247 / 85%); }
+  .lightbox__date { display: block; margin: 0; color: var(--lb-muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+
+  .lightbox[data-single] .lightbox__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    justify-items: center;
+  }
+}
+
+/* ---------------------------------------------------------------- 窄屏 */
+
+@media (max-width: 899px) {
+  .lightbox {
+    width: calc(100% - 24px);
+    height: calc(100dvh - 24px);
+    padding: 20px;
+    border-radius: 24px;
+  }
+
+  .lightbox__stage {
+    max-height: 58dvh;
+    padding-right: 0;
+  }
+
+  .lightbox__media,
+  .lightbox__img,
+  .lightbox__high,
+  .lightbox__outgoing { border-radius: 24px; }
+
+  .lightbox__title { font-size: 1.125rem; }
+  .lightbox__desc { font-size: 0.875rem; }
+
+  .lightbox__bar { margin-top: 12px; }
+
+  .lightbox__close {
+    top: 12px;
+    right: 12px;
+    width: var(--tap-size);
+    height: var(--tap-size);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox::backdrop { backdrop-filter: none; animation: none; }
+  .lightbox__high { transition: none; }
+  .lightbox__dots { scroll-behavior: auto; }
+  .lightbox__peek { transition: none; }
+  .lightbox__dot,
+  .lightbox__close,
+  .lightbox__arrow { transition: none; }
+}
