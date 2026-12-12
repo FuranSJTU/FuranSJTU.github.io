@@ -97,6 +97,10 @@ export function initLightbox(root: HTMLElement): void {
   let layers: HTMLDivElement;
   let highImage: HTMLImageElement;
   let dotsWrap: HTMLElement;
+  /** 悬停预览浮层（放在 dialog 内绝对定位，避免 overflow/top-layer 裁切） */
+  let peekEl: HTMLDivElement;
+  let peekImg: HTMLImageElement;
+  let peekLabel: HTMLSpanElement;
   let caption: HTMLElement;
   let opening: Animation | undefined;
   let change: Animation | undefined;
@@ -199,6 +203,30 @@ export function initLightbox(root: HTMLElement): void {
     dotsWrap.className = 'lightbox__dots';
     dotsWrap.setAttribute('role', 'group');
     dotsWrap.setAttribute('aria-label', '照片分页');
+    // 小圆点难以精确命中，改为按鼠标距离选中最近的圆点显示预览（圆点本身保持原大小）
+    dotsWrap.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch' || !motionEnabled()) return;
+      updatePeekTarget(event.clientX);
+    });
+    dotsWrap.addEventListener('pointerleave', () => hidePeek());
+
+    // 悬停预览浮层：作为 dialog 直接子元素，绝对定位于圆点上方，不受底栏滚动裁切
+    peekEl = document.createElement('div');
+    peekEl.className = 'lightbox__peek';
+    peekEl.setAttribute('aria-hidden', 'true');
+    peekImg = document.createElement('img');
+    peekImg.className = 'lightbox__peek-img';
+    peekImg.alt = '';
+    peekImg.decoding = 'async';
+    // 缩略图异步加载会改变浮层高度，加载完成后按最终尺寸重新校准位置
+    peekImg.addEventListener('load', () => {
+      if (!peekEl.classList.contains('is-visible')) return;
+      const active = dotsWrap?.querySelector<HTMLElement>('.is-peeking');
+      if (active) positionPeek(active);
+    });
+    peekLabel = document.createElement('span');
+    peekLabel.className = 'lightbox__peek-label';
+    peekEl.append(peekImg, peekLabel);
 
     const arrows = document.createElement('div');
     arrows.className = 'lightbox__arrows';
@@ -224,7 +252,7 @@ export function initLightbox(root: HTMLElement): void {
     grid.className = 'lightbox__grid';
     grid.append(caption, stage);
 
-    dlg.append(closeBtn, grid, bar);
+    dlg.append(closeBtn, grid, bar, peekEl);
     document.body.append(dlg);
 
     dlg.addEventListener('close', () => {
@@ -325,10 +353,91 @@ export function initLightbox(root: HTMLElement): void {
       dot.dataset.index = String(index);
       dot.setAttribute('aria-label', `第 ${scope.indexOf(index) + 1} 张：${photos[index].title}`);
       dot.addEventListener('click', () => {
+        hidePeek();
         if (index !== activeIndex) showPhoto(index, { direction: Math.sign(index - activeIndex) || 1 });
       });
+      // 键盘聚焦时显示预览（鼠标由底栏的距离选中统一处理）
+      dot.addEventListener('focus', () => {
+        if (!motionEnabled()) return;
+        showPeek(dot, index);
+      });
+      dot.addEventListener('blur', () => hidePeek());
       dotsWrap.append(dot);
     });
+  }
+
+  /** 悬停预览：在指定圆点上方浮出对应照片的缩略图 */
+  function showPeek(dot: HTMLElement, index: number): void {
+    if (!dialogEl) return;
+    const photo = photos[index];
+    if (!photo) return;
+    if (peekImg.dataset.photoId !== photo.id) {
+      peekImg.dataset.photoId = photo.id;
+      peekImg.src = photo.thumb.webp;
+      peekLabel.textContent = photo.title;
+    }
+    peekEl.classList.add('is-visible');
+    dot.classList.add('is-peeking');
+    // 让左侧图注淡出，避免浮层与文字互相遮挡
+    dialogEl.setAttribute('data-peeking', '');
+
+    positionPeek(dot);
+  }
+
+  /** 按圆点「基准位置」（offsetLeft）定位浮层，避开过渡动画中的尺寸抖动 */
+  function positionPeek(dot: HTMLElement): void {
+    requestAnimationFrame(() => {
+      if (!dialogEl || !peekEl.classList.contains('is-visible') || !dot.classList.contains('is-peeking')) return;
+      const wrapRect = dotsWrap.getBoundingClientRect();
+      const dialogRect = dialogEl.getBoundingClientRect();
+      const peekW = peekEl.offsetWidth;
+      const peekH = peekEl.offsetHeight;
+      const pad = 12;
+      // 圆点在 dialog 中的基准中心（叠加底栏与 dots 容器的偏移）
+      const dotCenterX = wrapRect.left - dialogRect.left + dot.offsetLeft + dot.offsetWidth / 2;
+      const dotCenterY = wrapRect.top - dialogRect.top + wrapRect.height / 2;
+      // 水平：圆点中心对齐浮层中心，clamp 在 dialog 内
+      let left = dotCenterX - peekW / 2;
+      left = Math.max(pad, Math.min(left, dialogRect.width - peekW - pad));
+      // 垂直：浮层底边停在圆点上方留 12px，向上贴顶 clamp（不翻到下方被圆角裁切）
+      let top = dotCenterY - dot.offsetHeight / 2 - peekH - 12;
+      top = Math.max(pad, Math.min(top, dialogRect.height - peekH - pad));
+      peekEl.style.left = `${Math.round(left)}px`;
+      peekEl.style.top = `${Math.round(top)}px`;
+    });
+  }
+
+  function hidePeek(): void {
+    if (!peekEl) return;
+    peekEl.classList.remove('is-visible');
+    dialogEl?.removeAttribute('data-peeking');
+    if (dotsWrap) dotsWrap.querySelectorAll('.is-peeking').forEach((el) => el.classList.remove('is-peeking'));
+  }
+
+  /** 按鼠标水平距离选中最近的圆点显示预览；圆点本身不放大、不位移 */
+  function updatePeekTarget(clientX: number): void {
+    if (!dotsWrap) return;
+    const dots = Array.from(dotsWrap.children) as HTMLElement[];
+    if (!dots.length) return;
+    const wrapRect = dotsWrap.getBoundingClientRect();
+    // 换算到 dots 容器内容坐标（含横向滚动偏移），与 offsetLeft 基准一致
+    const mouseX = clientX - wrapRect.left + dotsWrap.scrollLeft;
+    const base = dots[0].offsetWidth || 8;
+    let nearest: HTMLElement | null = null;
+    let nearestDist = Infinity;
+    for (const dot of dots) {
+      const dist = Math.abs(mouseX - (dot.offsetLeft + base / 2));
+      if (dist < nearestDist) { nearestDist = dist; nearest = dot; }
+    }
+    // 只在足够靠近时浮出预览，且切换目标才更新，避免每帧重定位抖动
+    if (nearest && nearestDist < 26) {
+      if (!nearest.classList.contains('is-peeking')) {
+        hidePeek();
+        showPeek(nearest, Number(nearest.dataset.index));
+      }
+    } else {
+      hidePeek();
+    }
   }
 
   function syncPager(): void {
@@ -338,7 +447,10 @@ export function initLightbox(root: HTMLElement): void {
       if (index === position) item.setAttribute('aria-current', 'true');
       else item.removeAttribute('aria-current');
     });
-    items[position]?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'auto' });
+    const active = items[position];
+    if (!active || dotsWrap.scrollWidth <= dotsWrap.clientWidth) return;
+    const left = active.offsetLeft + (active.offsetWidth - dotsWrap.clientWidth) / 2;
+    dotsWrap.scrollTo({ left, behavior: 'instant' });
   }
 
   /**
@@ -349,9 +461,9 @@ export function initLightbox(root: HTMLElement): void {
     if (!width || !height || !dialogEl) return;
     const stage = dialogEl.querySelector<HTMLElement>('.lightbox__stage');
     if (!stage) return;
-    // 舞台尚未布局（首次 showModal 前）时退回视口估算，showModal 后会再算一次
-    const availW = stage.clientWidth || Math.min(window.innerWidth - 96, 1200);
-    const availH = stage.clientHeight || Math.min(window.innerHeight - 220, 820);
+    const availW = stage.clientWidth;
+    const availH = stage.clientHeight;
+    if (!availW || !availH) return;
     const scale = Math.min(availW / width, availH / height, 1);
     media.style.width = `${Math.round(width * scale)}px`;
     media.style.height = `${Math.round(height * scale)}px`;
@@ -386,18 +498,8 @@ export function initLightbox(root: HTMLElement): void {
     img.alt = photo.alt || photo.title;
     img.width = photo.width;
     img.height = photo.height;
-    // 不放大 + 贴合舞台：媒体框尺寸 = 照片可见矩形，圆角落在照片边缘
-    fitMedia(photo.width, photo.height);
     const token = ++sequence;
-    if (typeof highImage.decode === 'function') {
-      highImage.classList.remove('lightbox__high--ready');
-      void highImage.decode().then(() => {
-        if (token !== sequence) return;
-        highImage.classList.add('lightbox__high--ready');
-        fitMedia(photo.width, photo.height);
-        preloadAdjacent(activeIndex);
-      }).catch(() => {});
-    }
+    highImage.classList.remove('lightbox__high--ready');
     // 模态框布局完成后按舞台真实宽度显式选档：
     // 低清层回填 sizes 让浏览器重选；高清层直接按「显示宽度 × DPR」取最小够用档，
     // 避免 srcset 在布局未就绪时误选满分辨率档、白下几 MB。
@@ -410,6 +512,11 @@ export function initLightbox(root: HTMLElement): void {
       highImage.removeAttribute('srcset');
       highImage.removeAttribute('sizes');
       highImage.src = photo.tiers[tier].webp;
+      void highImage.decode().then(() => {
+        if (token !== sequence) return;
+        highImage.classList.add('lightbox__high--ready');
+        preloadAdjacent(activeIndex);
+      }).catch(() => {});
     });
 
     const update = (selector: string, value: string, hideEmpty = false) => {
@@ -439,6 +546,7 @@ export function initLightbox(root: HTMLElement): void {
       moreEl.hidden = !photo.description || photo.description.length <= clampLines * 30;
     }
 
+    if (dialogEl.open) fitMedia(photo.width, photo.height);
     syncPager();
     dialogEl.setAttribute('aria-label', `照片查看器：${photo.title}`);
 
@@ -533,7 +641,7 @@ export function initLightbox(root: HTMLElement): void {
     dialogEl.showModal();
     // showModal 后舞台才有真实布局尺寸，按实际可用区精确贴合一次
     fitMedia(photo.width, photo.height);
-    requestAnimationFrame(() => fitMedia(photo.width, photo.height));
+    syncPager();
     updateFocusables();
     dialogEl.querySelector<HTMLButtonElement>('.lightbox__close')?.focus({ preventScroll: true });
     const panel = animatePanel(dialogEl, 'in');
@@ -552,6 +660,7 @@ export function initLightbox(root: HTMLElement): void {
       sequence++;
       document.documentElement.style.overflow = priorOverflow || '';
       if (window.clearTimeout) window.clearTimeout(controlsTimer);
+      hidePeek();
       if (motionEnabled()) dialog.removeAttribute('data-closing');
       dialog.close();
       if (clearHash) history.pushState(null, '', location.pathname + location.search);

@@ -24,13 +24,13 @@ export function animatePanel(dialog: HTMLElement, dir: 'in' | 'out') {
   if (!grid) return;
   if (dir === 'in') {
     return animateLightbox(grid, [
-      { opacity: 0, transform: 'scale(0.985)' },
-      { opacity: 1, transform: 'scale(1)' },
+      { opacity: 0 },
+      { opacity: 1 },
     ], '--dur-modal', '--ease-out');
   }
   return animateLightbox(grid, [
-    { opacity: 1, transform: 'scale(1)' },
-    { opacity: 0, transform: 'scale(0.99)' },
+    { opacity: 1 },
+    { opacity: 0 },
   ], '--dur-ui', '--ease-in');
 }
 

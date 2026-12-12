@@ -129,12 +129,8 @@ const displayDate = photo.takenAt.replaceAll('-', '.');
 
   .photo-grid__item--natural .photo-card__media { padding: 0; }
 
-  .photo-card__media img[data-photo-loaded] {
-    animation: var(--duration-base) var(--ease-out) both editorial-fade-in;
-  }
-
   .photo-grid__item[data-revealed] {
-    animation: var(--duration-base) var(--ease-out) both editorial-enter;
+    animation: var(--duration-base) var(--ease-out) both editorial-fade-in;
     animation-delay: calc(var(--reveal-index, 0) * var(--duration-stagger));
   }
 

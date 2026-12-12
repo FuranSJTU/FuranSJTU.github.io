@@ -22,9 +22,9 @@ const PREVIEW_LIMIT = 4;
 // Hero 引言（与页头站点简介区分，避免重复）
 const heroIntro = '把沿途的光，留给值得回望的时刻。';
 
-const all = [...photosData.photos].sort(
+const all = [...(photosData.photos as unknown as PhotoEntry[])].sort(
   (a, b) => b.takenAt.localeCompare(a.takenAt) || a.id.localeCompare(b.id),
-) as PhotoEntry[];
+);
 
 // 规则 2：Hero 取最新一张横向 featured；无横向 featured 时退回最新 featured，再退回最新横向
 const hero =
