@@ -87,7 +87,7 @@ const shown = [...shownMap.values()];
                   </a>
                 </header>
                 {group.description && <p class="tour-group__desc">{group.description}</p>}
-                <PhotoGrid photos={group.preview} photoOnly masonry eagerLimit={0} group={group.slug} />
+                <PhotoGrid photos={group.preview} eagerLimit={0} group={group.slug} />
               </section>
             ))}
           </div>

@@ -47,7 +47,7 @@ const eagerLimits = sections.map((section) => {
           {description?.trim() && <p class="album-section__description">{description}</p>}
           {reflection?.trim() && <p class="album-section__reflection">{reflection}</p>}
         </header>
-        <PhotoGrid photos={photos} photoOnly masonry eagerLimit={eagerLimits[sectionIndex]} group={id} />
+        <PhotoGrid photos={photos} horizontal eagerLimit={eagerLimits[sectionIndex]} group={id} />
       </section>
     ))}
   </div>
