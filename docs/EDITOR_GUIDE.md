@@ -67,7 +67,7 @@ npx wrangler@4 secret put SHARE_ADMIN_TOKEN --config scripts/share/wrangler.toml
 ## 发布
 
 1. 点「运行数据与构建检查」：依次执行照片校验、引用校验、类型检查、生产构建，任一失败会停止并显示原因。
-2. 在「同步到 GitHub」填提交信息（可留空），点「提交并推送」。Cloudflare 会在 1–2 分钟后自动部署。
+2. 在「同步到 GitHub」填提交信息（可留空），点「提交并推送」。GitHub Actions 检查通过后会更新个人主页。
 3. 推送失败不会丢失本地内容，按提示处理后重试。
 
 ## 重要：照片管线与原图

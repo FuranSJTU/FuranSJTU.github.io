@@ -750,7 +750,7 @@ $('git-push').addEventListener('click', async () => {
   $('git-status').textContent = '正在提交并推送…';
   try {
     const data = await api('/api/git', { message: $('git-message').value });
-    $('git-status').textContent = data.noop ? '没有需要推送的改动。' : `已推送到 ${data.branch}${data.commit ? '（' + data.commit + '）' : ''}，Cloudflare 会在 1–2 分钟后重新构建。`;
+    $('git-status').textContent = data.noop ? '没有需要推送的改动。' : `已推送到 ${data.branch}${data.commit ? '（' + data.commit + '）' : ''}，GitHub Actions 检查通过后将发布个人主页。`;
     $('git-message').value = '';
   } catch (error) { $('git-status').textContent = error.message; }
   finally { await loadGit().catch(() => {}); }
