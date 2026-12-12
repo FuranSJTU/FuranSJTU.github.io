@@ -32,12 +32,6 @@ function tierSrcset(tiers: Record<number, LightboxTier>, format: 'avif' | 'webp'
     .join(', ');
 }
 
-/** 取最大可用档位 */
-function largestTier(tiers: Record<number, LightboxTier>): LightboxTier {
-  const widths = Object.keys(tiers).map(Number).sort((a, b) => a - b);
-  return tiers[widths[widths.length - 1]];
-}
-
 /** 取满足目标像素宽度的最小档位；都不够时用最大档（即源图上限） */
 function pickTier(tiers: Record<number, LightboxTier>, need: number): number {
   const widths = Object.keys(tiers)
@@ -182,20 +176,6 @@ export function initLightbox(root: HTMLElement): void {
       }
     });
 
-    const img = document.createElement('img');
-    img.className = 'lightbox__img';
-    img.alt = '';
-    img.decoding = 'async';
-
-    const srcsetSource = document.createElement('source');
-    srcsetSource.type = 'image/avif';
-    const picture = document.createElement('picture');
-    picture.append(srcsetSource, img);
-    highImage = document.createElement('img');
-    highImage.className = 'lightbox__high';
-    highImage.alt = '';
-    highImage.setAttribute('aria-hidden', 'true');
-    layers.append(picture, highImage);
     media.append(layers);
     function sidePreview(side: 'previous' | 'next') {
       const preview = document.createElement('img');
@@ -212,7 +192,6 @@ export function initLightbox(root: HTMLElement): void {
     mirror.setAttribute('aria-hidden', 'true');
     mirrorImage = document.createElement('img');
     mirrorImage.alt = '';
-    mirrorImage.decoding = 'async';
     mirror.append(mirrorImage);
     stage.append(previousPreview, nextPreview, mirror, media);
 
@@ -531,10 +510,6 @@ export function initLightbox(root: HTMLElement): void {
     const photo = photos[activeIndex];
 
     if (!dialogEl) return;
-    const img = dialogEl.querySelector<HTMLImageElement>('.lightbox__img');
-    const source = dialogEl.querySelector<HTMLSourceElement>('.lightbox__stage source');
-    if (!img || !source) return;
-
     opening?.cancel();
     change?.cancel();
     retreat?.cancel();
@@ -543,19 +518,38 @@ export function initLightbox(root: HTMLElement): void {
       switchPhoto(direction);
     }
 
-    const webpSrcset = tierSrcset(photo.tiers, 'webp');
-    const avifSrcset = tierSrcset(photo.tiers, 'avif');
-    const fallback = largestTier(photo.tiers).webp;
-    source.srcset = avifSrcset;
-    img.srcset = webpSrcset;
-    img.sizes = SIZES_EXPR;
-    img.src = fallback;
+    // 旧照片已按原框尺寸交给退出动画。新框使用全新的图片节点，
+    // 避免浏览器在新资源解码前继续把复用节点里的旧照片画进新框。
+    const picture = document.createElement('picture');
+    const source = document.createElement('source');
+    source.type = 'image/avif';
+    source.srcset = tierSrcset(photo.tiers, 'avif');
+    source.sizes = SIZES_EXPR;
+    const img = document.createElement('img');
+    img.className = 'lightbox__img';
+    img.decoding = 'async';
     img.alt = photo.alt || photo.title;
-    mirrorImage.src = photo.thumb.webp;
     img.width = photo.width;
     img.height = photo.height;
+    img.sizes = SIZES_EXPR;
+    img.srcset = tierSrcset(photo.tiers, 'webp');
+    img.src = photo.thumb.webp;
+    picture.append(source, img);
+
+    const high = document.createElement('img');
+    high.className = 'lightbox__high';
+    high.alt = '';
+    high.setAttribute('aria-hidden', 'true');
+    highImage = high;
+    layers.replaceChildren(picture, high);
+
+    const mirror = document.createElement('img');
+    mirror.alt = '';
+    mirror.decoding = 'async';
+    mirror.src = photo.thumb.webp;
+    mirrorImage.replaceWith(mirror);
+    mirrorImage = mirror;
     const token = ++sequence;
-    highImage.classList.remove('lightbox__high--ready');
     // 模态框布局完成后按舞台真实宽度显式选档：
     // 低清层回填 sizes 让浏览器重选；高清层直接按「显示宽度 × DPR」取最小够用档，
     // 避免 srcset 在布局未就绪时误选满分辨率档、白下几 MB。
@@ -565,12 +559,11 @@ export function initLightbox(root: HTMLElement): void {
       img.sizes = `${w}px`;
       const need = Math.round(w * (window.devicePixelRatio || 1));
       const tier = pickTier(photo.tiers, need);
-      highImage.removeAttribute('srcset');
-      highImage.removeAttribute('sizes');
-      highImage.src = photo.tiers[tier].webp;
-      void highImage.decode().then(() => {
+      source.sizes = img.sizes;
+      high.src = photo.tiers[tier].webp;
+      void high.decode().then(() => {
         if (token !== sequence) return;
-        highImage.classList.add('lightbox__high--ready');
+        high.classList.add('lightbox__high--ready');
         preloadAdjacent(activeIndex);
       }).catch(() => {});
     });
