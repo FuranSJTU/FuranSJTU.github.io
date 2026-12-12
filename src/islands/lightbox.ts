@@ -101,6 +101,7 @@ export function initLightbox(root: HTMLElement): void {
   let caption: HTMLElement;
   let opening: Animation | undefined;
   let change: Animation | undefined;
+  let sideChanges: Animation[] = [];
   let retreat: Animation | undefined;
   let closingMotion: Animation | undefined;
   let infoMotion: Animation | undefined;
@@ -618,12 +619,21 @@ export function initLightbox(root: HTMLElement): void {
     nextPreview.src = photos[scope[(position + 1) % n]].thumb.webp;
   }
 
-  /** 当前照片移向侧边并渐隐，新照片从另一侧滑入。 */
+  /** 两张照片沿同一方向移动，入场时由虚变实，离场时逐渐虚化。 */
   function switchPhoto(direction: number): void {
     const stage = media.parentElement;
     if (!stage) return;
-    const offset = Math.round(stage.clientWidth * 0.72) * Math.sign(direction);
+    const offset = Math.round(media.clientWidth / 2 + nextPreview.offsetWidth / 2 + 6) * Math.sign(direction);
     infoMotion?.cancel();
+    sideChanges.forEach((animation) => animation.cancel());
+    sideChanges = [previousPreview, nextPreview].flatMap((preview) => {
+      const animation = animateLightbox(preview, [
+        { opacity: 0 },
+        { opacity: 0, offset: 0.45 },
+        { opacity: getComputedStyle(preview).opacity },
+      ], '--duration-slow', '--ease-out');
+      return animation ? [animation] : [];
+    });
 
     const existing = highImage.classList.contains('lightbox__high--ready') ? highImage : layers.querySelector('img');
     if (existing?.complete && existing.naturalWidth) {
@@ -636,17 +646,17 @@ export function initLightbox(root: HTMLElement): void {
       outgoing.style.height = `${media.clientHeight}px`;
       stage.append(outgoing);
       retreat = animateLightbox(outgoing, [
-        { transform: 'none', opacity: 1 },
-        { transform: `translateX(${-offset * 0.35}px)`, opacity: 1, offset: 0.35 },
-        { transform: `translateX(${-offset}px)`, opacity: 0 },
+        { transform: 'none', opacity: 1, filter: 'blur(0px)' },
+        { transform: `translateX(${-offset * 0.35}px)`, opacity: 1, filter: 'blur(1px)', offset: 0.35 },
+        { transform: `translateX(${-offset}px)`, opacity: 0, filter: 'blur(6px)' },
       ], '--duration-slow', '--ease-in-out');
       if (retreat) void retreat.finished.catch(() => {}).finally(() => outgoing.remove());
       else outgoing.remove();
     }
 
     change = animateLightbox(media, [
-      { transform: `translateX(${offset}px)`, opacity: 0.78 },
-      { transform: 'none', opacity: 1 },
+      { transform: `translateX(${offset}px)`, opacity: 0.6, filter: 'blur(6px)', clipPath: 'inset(0 34%)' },
+      { transform: 'none', opacity: 1, filter: 'blur(0px)', clipPath: 'inset(0 0%)' },
     ], '--duration-slow', '--ease-in-out');
 
     const info = dialogEl?.querySelector('.lightbox__info');
