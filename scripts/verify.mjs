@@ -958,7 +958,7 @@ const distDir = path.join(root, 'dist');
 const readDist = (p) => readFileSync(path.join(distDir, p), 'utf8');
 const countIn = (haystack, re) => (haystack.match(re) || []).length;
 
-// M3-1：布局列数（CSS：2/3/4 列）+ 空间预留（每张 img 带 width/height + aspect-ratio 占位）
+// M3-1：布局列数（CSS：2/3/4 列）+ 空间预留（图片尺寸属性和卡片固定高度）
 // Astro 可按构建大小内联 scoped CSS，或把它合到此页引用的外链样式。
 {
   const home = readDist('index.html');
@@ -970,14 +970,15 @@ const countIn = (haystack, re) => (haystack.match(re) || []).length;
   const has4 = /@media[^{}]*1280px[^{}]*\{\s*\.photo-grid[^{}]*\{[^{}]*repeat\(4,\s*1fr\)/.test(styles);
   const imgs = [...home.matchAll(/<img [^>]*>/g)].map((m) => m[0]);
   const withWH = imgs.filter((t) => /width="\d+"/.test(t) && /height="\d+"/.test(t)).length;
-  const aspectRatio = countIn(home, /aspect-ratio:/g);
-  const pass = has2 && has3 && has4 && withWH === imgs.length && aspectRatio >= imgs.length && imgs.length > 0;
+  const fixedHeight = /\.photo-card[^{}]*\{[^{}]*height:\s*var\(--photo-thumb-height-mobile\)/.test(styles)
+    && /\.photo-card[^{}]*\{[^{}]*height:\s*var\(--photo-thumb-height\)/.test(styles);
+  const pass = has2 && has3 && has4 && withWH === imgs.length && fixedHeight && imgs.length > 0;
   check(
     'M3-1',
     pass,
     pass
-      ? `2/3/4 列齐全，${imgs.length} 张 img 均带 width/height，${aspectRatio} 处 aspect-ratio 占位`
-      : `col2=${has2} col3=${has3} col4=${has4} img=${imgs.length} withWH=${withWH} aspect=${aspectRatio}`,
+      ? `2/3/4 列齐全，${imgs.length} 张 img 均带 width/height，卡片固定高度占位`
+      : `col2=${has2} col3=${has3} col4=${has4} img=${imgs.length} withWH=${withWH} fixedHeight=${fixedHeight}`,
   );
 }
 

@@ -3,7 +3,6 @@ import '@/styles/albums.css';
 import CategoryTabs from '@/components/CategoryTabs.astro';
 import PhotoCard from '@/components/PhotoCard.astro';
 import type { AlbumSection } from '@/data/album';
-import { photoRows, rowLayout } from '@/data/album-layout';
 
 interface Props {
   label: string;
@@ -42,22 +41,11 @@ let preloadCount = 0;
           {description?.trim() && <p class="album-section__description">{description}</p>}
           {reflection?.trim() && <p class="album-section__reflection">{reflection}</p>}
         </header>
-        <div class="album-section__photos">
-          {photoRows(photos).map((row) => {
-            const { columns, mobileColumns, sizes } = rowLayout(row);
-            return (
-              <ul
-                class:list={['album-row', { 'album-row--one': row.length === 1, 'album-row--three': row.length === 3 }]}
-                role="list"
-                style={`--album-columns: ${columns}; --album-mobile-columns: ${mobileColumns}`}
-              >
-                {row.map((photo, index) => (
-                  <PhotoCard photo={photo} photoOnly priority={preloadCount === 0} eager={preloadCount++ < 6} sizes={sizes[index]} />
-                ))}
-              </ul>
-            );
-          })}
-        </div>
+        <ul class="album-section__photos" role="list">
+          {photos.map((photo) => (
+            <PhotoCard photo={photo} photoOnly priority={preloadCount === 0} eager={preloadCount++ < 6} />
+          ))}
+        </ul>
       </section>
     ))}
   </div>

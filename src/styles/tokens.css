@@ -166,8 +166,8 @@
   --scale-photo-hover: 1.035;
   --scale-press: 0.985;
   --indicator-width: 1.4rem;
-  --portrait-crop-position: center 22%;
-  --photo-thumb-ratio: 4 / 3;
+  --photo-thumb-height-mobile: 7rem;
+  --photo-thumb-height: 11rem;
   --story-cover-ratio: 3 / 2;
   --article-cover-ratio: 2 / 1;
   /* 照片上的文字：叠在遮罩上，两套主题都用浅色字 */

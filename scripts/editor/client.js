@@ -400,7 +400,15 @@ const fileInput = $('file-input');
 $('drop').addEventListener('click', () => fileInput.click());
 $('drop').addEventListener('dragover', (e) => { e.preventDefault(); $('drop').classList.add('over'); });
 $('drop').addEventListener('dragleave', () => $('drop').classList.remove('over'));
-$('drop').addEventListener('drop', (e) => { e.preventDefault(); $('drop').classList.remove('over'); addFiles(e.dataTransfer.files); });
+$('drop').addEventListener('drop', (e) => {
+  e.preventDefault();
+  $('drop').classList.remove('over');
+  if (!e.dataTransfer.files.length) {
+    notice('拖入的内容没有提供图片文件。可以先从照片相册导出原图，再选取文件。');
+    return;
+  }
+  addFiles(e.dataTransfer.files);
+});
 fileInput.addEventListener('change', () => { addFiles(fileInput.files); fileInput.value = ''; });
 
 function addFiles(list) {
@@ -423,13 +431,31 @@ function renderQueue() {
   const box = $('queue');
   box.replaceChildren();
   for (const [index, item] of queue.entries()) {
+    const photo = item.photoId && library.photos.find(({ id }) => id === item.photoId);
+    const dimensions = el('small', {
+      text: photo ? `${photo.width} × ${photo.height} px` : '',
+    });
+    const preview = el('img', {
+      src: item.thumbnail ?? objectURLs.get(item), alt: item.title,
+      onload: (event) => {
+        if (item.photoId) return;
+        const { naturalWidth, naturalHeight } = event.currentTarget;
+        dimensions.textContent = `${naturalWidth} × ${naturalHeight} px`;
+      },
+      onerror: () => {
+        if (!item.photoId) dimensions.textContent = '浏览器无法预览此格式，导入后可查看尺寸。';
+      },
+    });
+    const size = item.file.size < 1024 * 1024
+      ? `${Math.max(1, Math.round(item.file.size / 1024))} KB`
+      : `${(item.file.size / 1024 / 1024).toFixed(1)} MB`;
     const card = el('article', { class: 'card', style: 'cursor:default' },
-      el('img', { src: item.thumbnail ?? objectURLs.get(item), alt: '' }),
+      preview, dimensions,
       el('input', { value: item.title, placeholder: '标题', 'aria-label': '标题', oninput: (e) => { item.title = e.target.value; } }),
       el('textarea', { value: item.alt, placeholder: '画面描述（可选）', 'aria-label': '画面描述', oninput: (e) => { item.alt = e.target.value; } }),
       el('textarea', { value: item.description, placeholder: '说明（可选）', 'aria-label': '说明', oninput: (e) => { item.description = e.target.value; } }),
       el('select', { 'aria-label': '分组', onchange: (e) => { item.group = e.target.value; } }, new Option('其他照片', ''), ...groups().map((g) => new Option(g.title, g.id))),
-      el('small', { class: item.status === 'failed' ? 'status' : 'status', text: item.status === 'pending' ? `${(item.file.size / 1024 / 1024).toFixed(1)} MB · 等待` : item.status === 'done' ? '已添加' : item.status === 'uploading' ? '处理中…' : `失败：${item.error}` }),
+      el('small', { class: item.status === 'failed' ? 'status' : 'status', text: item.status === 'pending' ? `${size} · 等待` : item.status === 'done' ? '已添加' : item.status === 'uploading' ? '处理中…' : `失败：${item.error}` }),
       button('移除', () => { releaseUploadPreview(item); queue.splice(index, 1); renderQueue(); }, 'danger'),
     );
     card.querySelector('select').value = item.group;
@@ -448,6 +474,7 @@ $('start-upload').addEventListener('click', async () => {
     try {
       const image = await readPhotoFile(item.file);
       const result = await api('/api/library', { action: 'upload', category: category.value, filename: item.file.name, image, title: item.title, alt: item.alt, description: item.description, group: item.group });
+      item.photoId = result.id;
       item.thumbnail = `/photos/${result.id}/w400.webp`;
       item.status = 'done'; ok++;
       if (result.warning) warnings.push(item.file.name + '：' + result.warning);

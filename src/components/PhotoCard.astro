@@ -1,8 +1,8 @@
 ---
 /**
  * 单张照片卡片（M3 / T3.1–T3.2）
- * - 已知宽高 + aspect-ratio 预留空间，杜绝加载跳动（CLS）
- * - 主色占位背景，解码完成后图片淡入
+ * - 固定卡片高度，在图片加载前预留空间
+ * - 圆角底框为完整画幅留白，解码完成后图片淡入
  * - 整卡为可聚焦的灯箱入口（Enter/Space 打开），hash 深链由 Lightbox 处理
  * - 说明文字叠在照片底部，鼠标悬停或键盘聚焦时浮现；触屏设备常显
  */
@@ -15,23 +15,23 @@ interface Props {
   eager?: boolean;
   priority?: boolean;
   photoOnly?: boolean;
-  sizes?: string;
 }
 
-const {
-  photo, eager = false, priority = false, photoOnly = false,
-  sizes = '(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw',
-} = Astro.props;
+const { photo, eager = false, priority = false, photoOnly = false } = Astro.props;
+const ratio = photo.width / photo.height;
+const sizes = photoOnly
+  ? `(min-width: 640px) min(100vw, calc(11rem * ${ratio})), min(100vw, calc(7rem * ${ratio}))`
+  : '(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw';
 
 const displayDate = photo.takenAt.replaceAll('-', '.');
 ---
 
-<li class="photo-grid__item" data-photo-reveal={!eager ? 'true' : undefined}> 
+<li class:list={['photo-grid__item', { 'photo-grid__item--natural': photoOnly }]}
+    style={photoOnly ? `--photo-ratio: ${ratio}` : undefined}
+    data-photo-reveal={!eager ? 'true' : undefined}>
   <button class="photo-card" type="button" data-photo-id={photo.id}
-    data-portrait={!photoOnly && photo.height > photo.width ? 'true' : undefined}
     data-captioned={!photoOnly ? 'true' : undefined}
-    aria-haspopup="dialog"
-    style={`--card-color: ${photo.dominantColor}; aspect-ratio: ${photoOnly ? `${photo.width} / ${photo.height}` : 'var(--photo-thumb-ratio)'}`}>
+    aria-haspopup="dialog">
     <span class="visually-hidden">查看大图：</span>
     <span class="photo-card__media">
       <picture>
@@ -73,6 +73,7 @@ const displayDate = photo.takenAt.replaceAll('-', '.');
   .photo-card {
     display: block;
     width: 100%;
+    height: var(--photo-thumb-height-mobile);
     padding: 0;
     border: 0;
     background: none;
@@ -82,29 +83,50 @@ const displayDate = photo.takenAt.replaceAll('-', '.');
     transition: transform var(--dur-hover) var(--ease-out);
   }
 
+  @media (min-width: 640px) {
+    .photo-card { height: var(--photo-thumb-height); }
+  }
+
   .photo-card__media {
     position: relative;
     display: block;
     width: 100%;
     height: 100%;
+    padding: var(--space-2);
     overflow: hidden;
     border-radius: var(--radius-card);
-    background-color: var(--card-color, var(--color-surface-muted));
+    background-color: var(--color-surface-muted);
     transition: box-shadow var(--dur-hover) var(--ease-out);
   }
 
   .photo-card__media picture,
   .photo-card__media img {
+    display: block;
     width: 100%;
     height: 100%;
   }
 
-  .photo-card__media img {
-    object-fit: cover;
-    transition: transform var(--dur-hover) var(--ease-out);
+  .photo-card__media img { object-fit: contain; }
+
+  .photo-grid__item--natural {
+    flex: none;
+    width: min(100%, calc(var(--photo-thumb-height-mobile) * var(--photo-ratio)));
   }
 
-  .photo-card[data-portrait] img { object-position: var(--portrait-crop-position); }
+  @media (min-width: 640px) {
+    .photo-grid__item--natural {
+      width: min(100%, calc(var(--photo-thumb-height) * var(--photo-ratio)));
+    }
+  }
+
+  .photo-grid__item--natural .photo-card,
+  .photo-grid__item--natural .photo-card__media,
+  .photo-grid__item--natural picture,
+  .photo-grid__item--natural img {
+    height: auto;
+  }
+
+  .photo-grid__item--natural .photo-card__media { padding: 0; }
 
   .photo-card__media img[data-photo-loaded] {
     animation: var(--duration-base) var(--ease-out) both editorial-fade-in;
@@ -155,8 +177,6 @@ const displayDate = photo.takenAt.replaceAll('-', '.');
     .photo-card:hover:not(:active) { transform: translateY(var(--motion-lift)); }
     .photo-card:hover .photo-card__media,
     .photo-card:focus-visible .photo-card__media { box-shadow: var(--shadow-md); }
-    .photo-card:hover img { transform: scale(var(--scale-photo-hover)); }
-    .photo-card:focus-visible img { transform: scale(var(--scale-photo-hover)); }
 
     /* 说明默认收起，悬停/聚焦时从底部柔和浮现 */
     .photo-card[data-captioned] .photo-card__caption {
