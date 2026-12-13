@@ -7552,6 +7552,826 @@
       },
       "dominantColor": "#4b5150",
       "addedAt": "2026-12-13T07:13:26.743Z"
+    },
+    {
+      "id": "crafts/56f808be-a5e8-467b-acfc-9a02f1cff092",
+      "category": "crafts",
+      "filename": "56f808be-a5e8-467b-acfc-9a02f1cff092.jpeg",
+      "title": "IMG_6086",
+      "alt": "IMG_6086",
+      "description": "",
+      "featured": false,
+      "takenAt": "2024-01-30",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/56f808be-a5e8-467b-acfc-9a02f1cff092/w400.avif",
+          "webp": "/photos/crafts/56f808be-a5e8-467b-acfc-9a02f1cff092/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/56f808be-a5e8-467b-acfc-9a02f1cff092/w800.avif",
+          "webp": "/photos/crafts/56f808be-a5e8-467b-acfc-9a02f1cff092/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/56f808be-a5e8-467b-acfc-9a02f1cff092/w1200.avif",
+          "webp": "/photos/crafts/56f808be-a5e8-467b-acfc-9a02f1cff092/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/56f808be-a5e8-467b-acfc-9a02f1cff092/w1600.avif",
+          "webp": "/photos/crafts/56f808be-a5e8-467b-acfc-9a02f1cff092/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/56f808be-a5e8-467b-acfc-9a02f1cff092/w2400.avif",
+          "webp": "/photos/crafts/56f808be-a5e8-467b-acfc-9a02f1cff092/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/crafts/56f808be-a5e8-467b-acfc-9a02f1cff092/w3000.avif",
+          "webp": "/photos/crafts/56f808be-a5e8-467b-acfc-9a02f1cff092/w3000.webp"
+        }
+      },
+      "dominantColor": "#726553",
+      "addedAt": "2026-12-13T07:23:01.236Z"
+    },
+    {
+      "id": "crafts/4a857d82-6c0f-4f5f-b474-c7d9f558a805",
+      "category": "crafts",
+      "filename": "4a857d82-6c0f-4f5f-b474-c7d9f558a805.jpeg",
+      "title": "IMG_6088",
+      "alt": "IMG_6088",
+      "description": "",
+      "featured": false,
+      "takenAt": "2024-01-30",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/4a857d82-6c0f-4f5f-b474-c7d9f558a805/w400.avif",
+          "webp": "/photos/crafts/4a857d82-6c0f-4f5f-b474-c7d9f558a805/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/4a857d82-6c0f-4f5f-b474-c7d9f558a805/w800.avif",
+          "webp": "/photos/crafts/4a857d82-6c0f-4f5f-b474-c7d9f558a805/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/4a857d82-6c0f-4f5f-b474-c7d9f558a805/w1200.avif",
+          "webp": "/photos/crafts/4a857d82-6c0f-4f5f-b474-c7d9f558a805/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/4a857d82-6c0f-4f5f-b474-c7d9f558a805/w1600.avif",
+          "webp": "/photos/crafts/4a857d82-6c0f-4f5f-b474-c7d9f558a805/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/4a857d82-6c0f-4f5f-b474-c7d9f558a805/w2400.avif",
+          "webp": "/photos/crafts/4a857d82-6c0f-4f5f-b474-c7d9f558a805/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/crafts/4a857d82-6c0f-4f5f-b474-c7d9f558a805/w3000.avif",
+          "webp": "/photos/crafts/4a857d82-6c0f-4f5f-b474-c7d9f558a805/w3000.webp"
+        }
+      },
+      "dominantColor": "#726b5e",
+      "addedAt": "2026-12-13T07:23:05.965Z"
+    },
+    {
+      "id": "crafts/7c0ff090-91f8-40b8-a612-82f80a6bbeba",
+      "category": "crafts",
+      "filename": "7c0ff090-91f8-40b8-a612-82f80a6bbeba.jpeg",
+      "title": "IMG_6095",
+      "alt": "IMG_6095",
+      "description": "",
+      "featured": false,
+      "takenAt": "2024-01-31",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/7c0ff090-91f8-40b8-a612-82f80a6bbeba/w400.avif",
+          "webp": "/photos/crafts/7c0ff090-91f8-40b8-a612-82f80a6bbeba/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/7c0ff090-91f8-40b8-a612-82f80a6bbeba/w800.avif",
+          "webp": "/photos/crafts/7c0ff090-91f8-40b8-a612-82f80a6bbeba/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/7c0ff090-91f8-40b8-a612-82f80a6bbeba/w1200.avif",
+          "webp": "/photos/crafts/7c0ff090-91f8-40b8-a612-82f80a6bbeba/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/7c0ff090-91f8-40b8-a612-82f80a6bbeba/w1600.avif",
+          "webp": "/photos/crafts/7c0ff090-91f8-40b8-a612-82f80a6bbeba/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/7c0ff090-91f8-40b8-a612-82f80a6bbeba/w2400.avif",
+          "webp": "/photos/crafts/7c0ff090-91f8-40b8-a612-82f80a6bbeba/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/crafts/7c0ff090-91f8-40b8-a612-82f80a6bbeba/w4000.avif",
+          "webp": "/photos/crafts/7c0ff090-91f8-40b8-a612-82f80a6bbeba/w4000.webp"
+        }
+      },
+      "dominantColor": "#787065",
+      "addedAt": "2026-12-13T07:23:10.204Z"
+    },
+    {
+      "id": "crafts/60f4cb82-1808-45a4-ad9d-e93fee8b5f5d",
+      "category": "crafts",
+      "filename": "60f4cb82-1808-45a4-ad9d-e93fee8b5f5d.jpeg",
+      "title": "IMG_6140",
+      "alt": "IMG_6140",
+      "description": "",
+      "featured": false,
+      "takenAt": "2024-02-01",
+      "dateSource": "exif",
+      "width": 3088,
+      "height": 2316,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/60f4cb82-1808-45a4-ad9d-e93fee8b5f5d/w400.avif",
+          "webp": "/photos/crafts/60f4cb82-1808-45a4-ad9d-e93fee8b5f5d/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/60f4cb82-1808-45a4-ad9d-e93fee8b5f5d/w800.avif",
+          "webp": "/photos/crafts/60f4cb82-1808-45a4-ad9d-e93fee8b5f5d/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/60f4cb82-1808-45a4-ad9d-e93fee8b5f5d/w1200.avif",
+          "webp": "/photos/crafts/60f4cb82-1808-45a4-ad9d-e93fee8b5f5d/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/60f4cb82-1808-45a4-ad9d-e93fee8b5f5d/w1600.avif",
+          "webp": "/photos/crafts/60f4cb82-1808-45a4-ad9d-e93fee8b5f5d/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/60f4cb82-1808-45a4-ad9d-e93fee8b5f5d/w2400.avif",
+          "webp": "/photos/crafts/60f4cb82-1808-45a4-ad9d-e93fee8b5f5d/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/crafts/60f4cb82-1808-45a4-ad9d-e93fee8b5f5d/w3000.avif",
+          "webp": "/photos/crafts/60f4cb82-1808-45a4-ad9d-e93fee8b5f5d/w3000.webp"
+        }
+      },
+      "dominantColor": "#80766d",
+      "addedAt": "2026-12-13T07:23:13.353Z"
+    },
+    {
+      "id": "crafts/fb536d31-83d5-417d-9203-7703a4a1f1fa",
+      "category": "crafts",
+      "filename": "fb536d31-83d5-417d-9203-7703a4a1f1fa.jpeg",
+      "title": "IMG_6232",
+      "alt": "IMG_6232",
+      "description": "",
+      "featured": false,
+      "takenAt": "2024-02-08",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/fb536d31-83d5-417d-9203-7703a4a1f1fa/w400.avif",
+          "webp": "/photos/crafts/fb536d31-83d5-417d-9203-7703a4a1f1fa/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/fb536d31-83d5-417d-9203-7703a4a1f1fa/w800.avif",
+          "webp": "/photos/crafts/fb536d31-83d5-417d-9203-7703a4a1f1fa/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/fb536d31-83d5-417d-9203-7703a4a1f1fa/w1200.avif",
+          "webp": "/photos/crafts/fb536d31-83d5-417d-9203-7703a4a1f1fa/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/fb536d31-83d5-417d-9203-7703a4a1f1fa/w1600.avif",
+          "webp": "/photos/crafts/fb536d31-83d5-417d-9203-7703a4a1f1fa/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/fb536d31-83d5-417d-9203-7703a4a1f1fa/w2400.avif",
+          "webp": "/photos/crafts/fb536d31-83d5-417d-9203-7703a4a1f1fa/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/crafts/fb536d31-83d5-417d-9203-7703a4a1f1fa/w4000.avif",
+          "webp": "/photos/crafts/fb536d31-83d5-417d-9203-7703a4a1f1fa/w4000.webp"
+        }
+      },
+      "dominantColor": "#726656",
+      "addedAt": "2026-12-13T07:23:17.199Z"
+    },
+    {
+      "id": "crafts/aa410a59-ff98-4043-9bf0-486bf108c0d2",
+      "category": "crafts",
+      "filename": "aa410a59-ff98-4043-9bf0-486bf108c0d2.jpeg",
+      "title": "IMG_6245",
+      "alt": "IMG_6245",
+      "description": "",
+      "featured": false,
+      "takenAt": "2024-02-10",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/aa410a59-ff98-4043-9bf0-486bf108c0d2/w400.avif",
+          "webp": "/photos/crafts/aa410a59-ff98-4043-9bf0-486bf108c0d2/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/aa410a59-ff98-4043-9bf0-486bf108c0d2/w800.avif",
+          "webp": "/photos/crafts/aa410a59-ff98-4043-9bf0-486bf108c0d2/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/aa410a59-ff98-4043-9bf0-486bf108c0d2/w1200.avif",
+          "webp": "/photos/crafts/aa410a59-ff98-4043-9bf0-486bf108c0d2/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/aa410a59-ff98-4043-9bf0-486bf108c0d2/w1600.avif",
+          "webp": "/photos/crafts/aa410a59-ff98-4043-9bf0-486bf108c0d2/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/aa410a59-ff98-4043-9bf0-486bf108c0d2/w2400.avif",
+          "webp": "/photos/crafts/aa410a59-ff98-4043-9bf0-486bf108c0d2/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/crafts/aa410a59-ff98-4043-9bf0-486bf108c0d2/w3000.avif",
+          "webp": "/photos/crafts/aa410a59-ff98-4043-9bf0-486bf108c0d2/w3000.webp"
+        }
+      },
+      "dominantColor": "#818274",
+      "addedAt": "2026-12-13T07:23:22.373Z"
+    },
+    {
+      "id": "crafts/c942468c-c2ea-4b5d-b9b1-82ef08317dda",
+      "category": "crafts",
+      "filename": "c942468c-c2ea-4b5d-b9b1-82ef08317dda.jpeg",
+      "title": "IMG_6433",
+      "alt": "IMG_6433",
+      "description": "",
+      "featured": false,
+      "takenAt": "2024-02-18",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/c942468c-c2ea-4b5d-b9b1-82ef08317dda/w400.avif",
+          "webp": "/photos/crafts/c942468c-c2ea-4b5d-b9b1-82ef08317dda/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/c942468c-c2ea-4b5d-b9b1-82ef08317dda/w800.avif",
+          "webp": "/photos/crafts/c942468c-c2ea-4b5d-b9b1-82ef08317dda/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/c942468c-c2ea-4b5d-b9b1-82ef08317dda/w1200.avif",
+          "webp": "/photos/crafts/c942468c-c2ea-4b5d-b9b1-82ef08317dda/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/c942468c-c2ea-4b5d-b9b1-82ef08317dda/w1600.avif",
+          "webp": "/photos/crafts/c942468c-c2ea-4b5d-b9b1-82ef08317dda/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/c942468c-c2ea-4b5d-b9b1-82ef08317dda/w2400.avif",
+          "webp": "/photos/crafts/c942468c-c2ea-4b5d-b9b1-82ef08317dda/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/crafts/c942468c-c2ea-4b5d-b9b1-82ef08317dda/w3000.avif",
+          "webp": "/photos/crafts/c942468c-c2ea-4b5d-b9b1-82ef08317dda/w3000.webp"
+        }
+      },
+      "dominantColor": "#8c867b",
+      "addedAt": "2026-12-13T07:23:26.284Z"
+    },
+    {
+      "id": "crafts/6d73b990-e8da-413d-9716-93d08f78107c",
+      "category": "crafts",
+      "filename": "6d73b990-e8da-413d-9716-93d08f78107c.jpeg",
+      "title": "IMG_6441",
+      "alt": "IMG_6441",
+      "description": "",
+      "featured": false,
+      "takenAt": "2024-02-18",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/6d73b990-e8da-413d-9716-93d08f78107c/w400.avif",
+          "webp": "/photos/crafts/6d73b990-e8da-413d-9716-93d08f78107c/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/6d73b990-e8da-413d-9716-93d08f78107c/w800.avif",
+          "webp": "/photos/crafts/6d73b990-e8da-413d-9716-93d08f78107c/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/6d73b990-e8da-413d-9716-93d08f78107c/w1200.avif",
+          "webp": "/photos/crafts/6d73b990-e8da-413d-9716-93d08f78107c/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/6d73b990-e8da-413d-9716-93d08f78107c/w1600.avif",
+          "webp": "/photos/crafts/6d73b990-e8da-413d-9716-93d08f78107c/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/6d73b990-e8da-413d-9716-93d08f78107c/w2400.avif",
+          "webp": "/photos/crafts/6d73b990-e8da-413d-9716-93d08f78107c/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/crafts/6d73b990-e8da-413d-9716-93d08f78107c/w3000.avif",
+          "webp": "/photos/crafts/6d73b990-e8da-413d-9716-93d08f78107c/w3000.webp"
+        }
+      },
+      "dominantColor": "#746c5a",
+      "addedAt": "2026-12-13T07:23:30.221Z"
+    },
+    {
+      "id": "crafts/c844556b-15f4-40ba-a8f2-5e5e2a033c61",
+      "category": "crafts",
+      "filename": "c844556b-15f4-40ba-a8f2-5e5e2a033c61.jpeg",
+      "title": "IMG_3642",
+      "alt": "IMG_3642",
+      "description": "",
+      "featured": false,
+      "takenAt": "2023-12-07",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/c844556b-15f4-40ba-a8f2-5e5e2a033c61/w400.avif",
+          "webp": "/photos/crafts/c844556b-15f4-40ba-a8f2-5e5e2a033c61/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/c844556b-15f4-40ba-a8f2-5e5e2a033c61/w800.avif",
+          "webp": "/photos/crafts/c844556b-15f4-40ba-a8f2-5e5e2a033c61/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/c844556b-15f4-40ba-a8f2-5e5e2a033c61/w1200.avif",
+          "webp": "/photos/crafts/c844556b-15f4-40ba-a8f2-5e5e2a033c61/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/c844556b-15f4-40ba-a8f2-5e5e2a033c61/w1600.avif",
+          "webp": "/photos/crafts/c844556b-15f4-40ba-a8f2-5e5e2a033c61/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/c844556b-15f4-40ba-a8f2-5e5e2a033c61/w2400.avif",
+          "webp": "/photos/crafts/c844556b-15f4-40ba-a8f2-5e5e2a033c61/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/crafts/c844556b-15f4-40ba-a8f2-5e5e2a033c61/w3000.avif",
+          "webp": "/photos/crafts/c844556b-15f4-40ba-a8f2-5e5e2a033c61/w3000.webp"
+        }
+      },
+      "dominantColor": "#8d8d8a",
+      "addedAt": "2026-12-13T07:27:27.858Z"
+    },
+    {
+      "id": "crafts/3ec5634e-fc88-41df-bf72-85b325776379",
+      "category": "crafts",
+      "filename": "3ec5634e-fc88-41df-bf72-85b325776379.jpeg",
+      "title": "IMG_6086",
+      "alt": "IMG_6086",
+      "description": "",
+      "featured": false,
+      "takenAt": "2024-01-30",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/3ec5634e-fc88-41df-bf72-85b325776379/w400.avif",
+          "webp": "/photos/crafts/3ec5634e-fc88-41df-bf72-85b325776379/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/3ec5634e-fc88-41df-bf72-85b325776379/w800.avif",
+          "webp": "/photos/crafts/3ec5634e-fc88-41df-bf72-85b325776379/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/3ec5634e-fc88-41df-bf72-85b325776379/w1200.avif",
+          "webp": "/photos/crafts/3ec5634e-fc88-41df-bf72-85b325776379/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/3ec5634e-fc88-41df-bf72-85b325776379/w1600.avif",
+          "webp": "/photos/crafts/3ec5634e-fc88-41df-bf72-85b325776379/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/3ec5634e-fc88-41df-bf72-85b325776379/w2400.avif",
+          "webp": "/photos/crafts/3ec5634e-fc88-41df-bf72-85b325776379/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/crafts/3ec5634e-fc88-41df-bf72-85b325776379/w3000.avif",
+          "webp": "/photos/crafts/3ec5634e-fc88-41df-bf72-85b325776379/w3000.webp"
+        }
+      },
+      "dominantColor": "#726553",
+      "addedAt": "2026-12-13T07:27:32.526Z"
+    },
+    {
+      "id": "crafts/dc9bb4d4-3376-420f-9b5f-36e1017b7c5e",
+      "category": "crafts",
+      "filename": "dc9bb4d4-3376-420f-9b5f-36e1017b7c5e.jpeg",
+      "title": "IMG_6088",
+      "alt": "IMG_6088",
+      "description": "",
+      "featured": false,
+      "takenAt": "2024-01-30",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/dc9bb4d4-3376-420f-9b5f-36e1017b7c5e/w400.avif",
+          "webp": "/photos/crafts/dc9bb4d4-3376-420f-9b5f-36e1017b7c5e/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/dc9bb4d4-3376-420f-9b5f-36e1017b7c5e/w800.avif",
+          "webp": "/photos/crafts/dc9bb4d4-3376-420f-9b5f-36e1017b7c5e/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/dc9bb4d4-3376-420f-9b5f-36e1017b7c5e/w1200.avif",
+          "webp": "/photos/crafts/dc9bb4d4-3376-420f-9b5f-36e1017b7c5e/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/dc9bb4d4-3376-420f-9b5f-36e1017b7c5e/w1600.avif",
+          "webp": "/photos/crafts/dc9bb4d4-3376-420f-9b5f-36e1017b7c5e/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/dc9bb4d4-3376-420f-9b5f-36e1017b7c5e/w2400.avif",
+          "webp": "/photos/crafts/dc9bb4d4-3376-420f-9b5f-36e1017b7c5e/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/crafts/dc9bb4d4-3376-420f-9b5f-36e1017b7c5e/w3000.avif",
+          "webp": "/photos/crafts/dc9bb4d4-3376-420f-9b5f-36e1017b7c5e/w3000.webp"
+        }
+      },
+      "dominantColor": "#726b5e",
+      "addedAt": "2026-12-13T07:27:36.446Z"
+    },
+    {
+      "id": "crafts/86b06945-53ad-4771-9f26-534b647770d7",
+      "category": "crafts",
+      "filename": "86b06945-53ad-4771-9f26-534b647770d7.jpeg",
+      "title": "IMG_6095",
+      "alt": "IMG_6095",
+      "description": "",
+      "featured": false,
+      "takenAt": "2024-01-31",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/86b06945-53ad-4771-9f26-534b647770d7/w400.avif",
+          "webp": "/photos/crafts/86b06945-53ad-4771-9f26-534b647770d7/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/86b06945-53ad-4771-9f26-534b647770d7/w800.avif",
+          "webp": "/photos/crafts/86b06945-53ad-4771-9f26-534b647770d7/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/86b06945-53ad-4771-9f26-534b647770d7/w1200.avif",
+          "webp": "/photos/crafts/86b06945-53ad-4771-9f26-534b647770d7/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/86b06945-53ad-4771-9f26-534b647770d7/w1600.avif",
+          "webp": "/photos/crafts/86b06945-53ad-4771-9f26-534b647770d7/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/86b06945-53ad-4771-9f26-534b647770d7/w2400.avif",
+          "webp": "/photos/crafts/86b06945-53ad-4771-9f26-534b647770d7/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/crafts/86b06945-53ad-4771-9f26-534b647770d7/w4000.avif",
+          "webp": "/photos/crafts/86b06945-53ad-4771-9f26-534b647770d7/w4000.webp"
+        }
+      },
+      "dominantColor": "#787065",
+      "addedAt": "2026-12-13T07:27:40.394Z"
+    },
+    {
+      "id": "crafts/0a614bed-e7bd-49f5-9a46-60bc8dfec349",
+      "category": "crafts",
+      "filename": "0a614bed-e7bd-49f5-9a46-60bc8dfec349.jpeg",
+      "title": "IMG_6140",
+      "alt": "IMG_6140",
+      "description": "",
+      "featured": false,
+      "takenAt": "2024-02-01",
+      "dateSource": "exif",
+      "width": 3088,
+      "height": 2316,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/0a614bed-e7bd-49f5-9a46-60bc8dfec349/w400.avif",
+          "webp": "/photos/crafts/0a614bed-e7bd-49f5-9a46-60bc8dfec349/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/0a614bed-e7bd-49f5-9a46-60bc8dfec349/w800.avif",
+          "webp": "/photos/crafts/0a614bed-e7bd-49f5-9a46-60bc8dfec349/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/0a614bed-e7bd-49f5-9a46-60bc8dfec349/w1200.avif",
+          "webp": "/photos/crafts/0a614bed-e7bd-49f5-9a46-60bc8dfec349/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/0a614bed-e7bd-49f5-9a46-60bc8dfec349/w1600.avif",
+          "webp": "/photos/crafts/0a614bed-e7bd-49f5-9a46-60bc8dfec349/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/0a614bed-e7bd-49f5-9a46-60bc8dfec349/w2400.avif",
+          "webp": "/photos/crafts/0a614bed-e7bd-49f5-9a46-60bc8dfec349/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/crafts/0a614bed-e7bd-49f5-9a46-60bc8dfec349/w3000.avif",
+          "webp": "/photos/crafts/0a614bed-e7bd-49f5-9a46-60bc8dfec349/w3000.webp"
+        }
+      },
+      "dominantColor": "#80766d",
+      "addedAt": "2026-12-13T07:27:43.441Z"
+    },
+    {
+      "id": "crafts/5a369017-2314-41bb-9c26-d6053860182d",
+      "category": "crafts",
+      "filename": "5a369017-2314-41bb-9c26-d6053860182d.jpeg",
+      "title": "IMG_6232",
+      "alt": "IMG_6232",
+      "description": "",
+      "featured": false,
+      "takenAt": "2024-02-08",
+      "dateSource": "exif",
+      "width": 4032,
+      "height": 3024,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/5a369017-2314-41bb-9c26-d6053860182d/w400.avif",
+          "webp": "/photos/crafts/5a369017-2314-41bb-9c26-d6053860182d/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/5a369017-2314-41bb-9c26-d6053860182d/w800.avif",
+          "webp": "/photos/crafts/5a369017-2314-41bb-9c26-d6053860182d/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/5a369017-2314-41bb-9c26-d6053860182d/w1200.avif",
+          "webp": "/photos/crafts/5a369017-2314-41bb-9c26-d6053860182d/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/5a369017-2314-41bb-9c26-d6053860182d/w1600.avif",
+          "webp": "/photos/crafts/5a369017-2314-41bb-9c26-d6053860182d/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/5a369017-2314-41bb-9c26-d6053860182d/w2400.avif",
+          "webp": "/photos/crafts/5a369017-2314-41bb-9c26-d6053860182d/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/crafts/5a369017-2314-41bb-9c26-d6053860182d/w4000.avif",
+          "webp": "/photos/crafts/5a369017-2314-41bb-9c26-d6053860182d/w4000.webp"
+        }
+      },
+      "dominantColor": "#726656",
+      "addedAt": "2026-12-13T07:27:47.195Z"
+    },
+    {
+      "id": "crafts/ae57ed6d-86aa-4a9e-87b4-916954e9a01f",
+      "category": "crafts",
+      "filename": "ae57ed6d-86aa-4a9e-87b4-916954e9a01f.jpeg",
+      "title": "IMG_6245",
+      "alt": "IMG_6245",
+      "description": "",
+      "featured": false,
+      "takenAt": "2024-02-10",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/ae57ed6d-86aa-4a9e-87b4-916954e9a01f/w400.avif",
+          "webp": "/photos/crafts/ae57ed6d-86aa-4a9e-87b4-916954e9a01f/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/ae57ed6d-86aa-4a9e-87b4-916954e9a01f/w800.avif",
+          "webp": "/photos/crafts/ae57ed6d-86aa-4a9e-87b4-916954e9a01f/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/ae57ed6d-86aa-4a9e-87b4-916954e9a01f/w1200.avif",
+          "webp": "/photos/crafts/ae57ed6d-86aa-4a9e-87b4-916954e9a01f/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/ae57ed6d-86aa-4a9e-87b4-916954e9a01f/w1600.avif",
+          "webp": "/photos/crafts/ae57ed6d-86aa-4a9e-87b4-916954e9a01f/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/ae57ed6d-86aa-4a9e-87b4-916954e9a01f/w2400.avif",
+          "webp": "/photos/crafts/ae57ed6d-86aa-4a9e-87b4-916954e9a01f/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/crafts/ae57ed6d-86aa-4a9e-87b4-916954e9a01f/w3000.avif",
+          "webp": "/photos/crafts/ae57ed6d-86aa-4a9e-87b4-916954e9a01f/w3000.webp"
+        }
+      },
+      "dominantColor": "#818274",
+      "addedAt": "2026-12-13T07:27:52.353Z"
+    },
+    {
+      "id": "crafts/2868528f-568f-46c7-83f7-78be8bb0048e",
+      "category": "crafts",
+      "filename": "2868528f-568f-46c7-83f7-78be8bb0048e.jpeg",
+      "title": "IMG_6433",
+      "alt": "IMG_6433",
+      "description": "",
+      "featured": false,
+      "takenAt": "2024-02-18",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/2868528f-568f-46c7-83f7-78be8bb0048e/w400.avif",
+          "webp": "/photos/crafts/2868528f-568f-46c7-83f7-78be8bb0048e/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/2868528f-568f-46c7-83f7-78be8bb0048e/w800.avif",
+          "webp": "/photos/crafts/2868528f-568f-46c7-83f7-78be8bb0048e/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/2868528f-568f-46c7-83f7-78be8bb0048e/w1200.avif",
+          "webp": "/photos/crafts/2868528f-568f-46c7-83f7-78be8bb0048e/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/2868528f-568f-46c7-83f7-78be8bb0048e/w1600.avif",
+          "webp": "/photos/crafts/2868528f-568f-46c7-83f7-78be8bb0048e/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/2868528f-568f-46c7-83f7-78be8bb0048e/w2400.avif",
+          "webp": "/photos/crafts/2868528f-568f-46c7-83f7-78be8bb0048e/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/crafts/2868528f-568f-46c7-83f7-78be8bb0048e/w3000.avif",
+          "webp": "/photos/crafts/2868528f-568f-46c7-83f7-78be8bb0048e/w3000.webp"
+        }
+      },
+      "dominantColor": "#8c867b",
+      "addedAt": "2026-12-13T07:27:56.213Z"
+    },
+    {
+      "id": "crafts/9422278d-6c66-4d64-a50b-c9ac55ddffe0",
+      "category": "crafts",
+      "filename": "9422278d-6c66-4d64-a50b-c9ac55ddffe0.jpeg",
+      "title": "IMG_6441",
+      "alt": "IMG_6441",
+      "description": "",
+      "featured": false,
+      "takenAt": "2024-02-18",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/9422278d-6c66-4d64-a50b-c9ac55ddffe0/w400.avif",
+          "webp": "/photos/crafts/9422278d-6c66-4d64-a50b-c9ac55ddffe0/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/9422278d-6c66-4d64-a50b-c9ac55ddffe0/w800.avif",
+          "webp": "/photos/crafts/9422278d-6c66-4d64-a50b-c9ac55ddffe0/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/9422278d-6c66-4d64-a50b-c9ac55ddffe0/w1200.avif",
+          "webp": "/photos/crafts/9422278d-6c66-4d64-a50b-c9ac55ddffe0/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/9422278d-6c66-4d64-a50b-c9ac55ddffe0/w1600.avif",
+          "webp": "/photos/crafts/9422278d-6c66-4d64-a50b-c9ac55ddffe0/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/9422278d-6c66-4d64-a50b-c9ac55ddffe0/w2400.avif",
+          "webp": "/photos/crafts/9422278d-6c66-4d64-a50b-c9ac55ddffe0/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/crafts/9422278d-6c66-4d64-a50b-c9ac55ddffe0/w3000.avif",
+          "webp": "/photos/crafts/9422278d-6c66-4d64-a50b-c9ac55ddffe0/w3000.webp"
+        }
+      },
+      "dominantColor": "#746c5a",
+      "addedAt": "2026-12-13T07:27:59.816Z"
+    },
+    {
+      "id": "crafts/c3577718-53e8-4753-ab8a-8fd006ef1e2d",
+      "category": "crafts",
+      "filename": "c3577718-53e8-4753-ab8a-8fd006ef1e2d.jpeg",
+      "title": "IMG_3817",
+      "alt": "IMG_3817",
+      "description": "",
+      "featured": false,
+      "takenAt": "2025-05-28",
+      "dateSource": "exif",
+      "width": 4284,
+      "height": 5712,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/c3577718-53e8-4753-ab8a-8fd006ef1e2d/w400.avif",
+          "webp": "/photos/crafts/c3577718-53e8-4753-ab8a-8fd006ef1e2d/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/c3577718-53e8-4753-ab8a-8fd006ef1e2d/w800.avif",
+          "webp": "/photos/crafts/c3577718-53e8-4753-ab8a-8fd006ef1e2d/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/c3577718-53e8-4753-ab8a-8fd006ef1e2d/w1200.avif",
+          "webp": "/photos/crafts/c3577718-53e8-4753-ab8a-8fd006ef1e2d/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/c3577718-53e8-4753-ab8a-8fd006ef1e2d/w1600.avif",
+          "webp": "/photos/crafts/c3577718-53e8-4753-ab8a-8fd006ef1e2d/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/c3577718-53e8-4753-ab8a-8fd006ef1e2d/w2400.avif",
+          "webp": "/photos/crafts/c3577718-53e8-4753-ab8a-8fd006ef1e2d/w2400.webp"
+        },
+        "4200": {
+          "avif": "/photos/crafts/c3577718-53e8-4753-ab8a-8fd006ef1e2d/w4200.avif",
+          "webp": "/photos/crafts/c3577718-53e8-4753-ab8a-8fd006ef1e2d/w4200.webp"
+        }
+      },
+      "dominantColor": "#5f594f",
+      "addedAt": "2026-12-13T07:28:06.581Z"
+    },
+    {
+      "id": "crafts/d4e6d0b7-343a-40ae-b7cb-384f56393e26",
+      "category": "crafts",
+      "filename": "d4e6d0b7-343a-40ae-b7cb-384f56393e26.jpeg",
+      "title": "IMG_3818",
+      "alt": "IMG_3818",
+      "description": "",
+      "featured": false,
+      "takenAt": "2025-05-28",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/d4e6d0b7-343a-40ae-b7cb-384f56393e26/w400.avif",
+          "webp": "/photos/crafts/d4e6d0b7-343a-40ae-b7cb-384f56393e26/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/d4e6d0b7-343a-40ae-b7cb-384f56393e26/w800.avif",
+          "webp": "/photos/crafts/d4e6d0b7-343a-40ae-b7cb-384f56393e26/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/d4e6d0b7-343a-40ae-b7cb-384f56393e26/w1200.avif",
+          "webp": "/photos/crafts/d4e6d0b7-343a-40ae-b7cb-384f56393e26/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/d4e6d0b7-343a-40ae-b7cb-384f56393e26/w1600.avif",
+          "webp": "/photos/crafts/d4e6d0b7-343a-40ae-b7cb-384f56393e26/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/d4e6d0b7-343a-40ae-b7cb-384f56393e26/w2400.avif",
+          "webp": "/photos/crafts/d4e6d0b7-343a-40ae-b7cb-384f56393e26/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/crafts/d4e6d0b7-343a-40ae-b7cb-384f56393e26/w3000.avif",
+          "webp": "/photos/crafts/d4e6d0b7-343a-40ae-b7cb-384f56393e26/w3000.webp"
+        }
+      },
+      "dominantColor": "#726758",
+      "addedAt": "2026-12-13T07:28:11.326Z"
+    },
+    {
+      "id": "crafts/460b2524-be44-4a7f-b39b-7d5dfaaac97d",
+      "category": "crafts",
+      "filename": "460b2524-be44-4a7f-b39b-7d5dfaaac97d.jpeg",
+      "title": "IMG_3819",
+      "alt": "IMG_3819",
+      "description": "",
+      "featured": false,
+      "takenAt": "2025-05-28",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/460b2524-be44-4a7f-b39b-7d5dfaaac97d/w400.avif",
+          "webp": "/photos/crafts/460b2524-be44-4a7f-b39b-7d5dfaaac97d/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/460b2524-be44-4a7f-b39b-7d5dfaaac97d/w800.avif",
+          "webp": "/photos/crafts/460b2524-be44-4a7f-b39b-7d5dfaaac97d/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/460b2524-be44-4a7f-b39b-7d5dfaaac97d/w1200.avif",
+          "webp": "/photos/crafts/460b2524-be44-4a7f-b39b-7d5dfaaac97d/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/460b2524-be44-4a7f-b39b-7d5dfaaac97d/w1600.avif",
+          "webp": "/photos/crafts/460b2524-be44-4a7f-b39b-7d5dfaaac97d/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/460b2524-be44-4a7f-b39b-7d5dfaaac97d/w2400.avif",
+          "webp": "/photos/crafts/460b2524-be44-4a7f-b39b-7d5dfaaac97d/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/crafts/460b2524-be44-4a7f-b39b-7d5dfaaac97d/w3000.avif",
+          "webp": "/photos/crafts/460b2524-be44-4a7f-b39b-7d5dfaaac97d/w3000.webp"
+        }
+      },
+      "dominantColor": "#65634f",
+      "addedAt": "2026-12-13T07:28:15.736Z"
     }
   ]
 }
