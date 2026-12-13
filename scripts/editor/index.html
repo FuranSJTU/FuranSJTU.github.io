@@ -130,7 +130,7 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
   <section class="panel"><h2>添加照片</h2>
     <div class="fields" style="margin-bottom:12px">
       <label>加入分组<select id="upload-group"></select></label>
-      <label class="wide drop" id="drop" for="file-input">点击选择或多张拖到这里（JPG / PNG / WebP / TIFF / HEIC，单张 ≤ 40 MB）<input id="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.heic,.heif,image/jpeg,image/png,image/webp,image/tiff,image/heic,image/heif" multiple></label>
+      <label class="wide drop" id="drop" for="file-input">点击选择或拖入照片和同名 MOV（JPG / PNG / WebP / TIFF / HEIC，单个文件 ≤ 40 MB）<input id="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.heic,.heif,.mov,image/jpeg,image/png,image/webp,image/tiff,image/heic,image/heif,video/quicktime" multiple></label>
     </div>
     <div id="queue" class="grid"></div>
     <div class="actions"><button id="start-upload" class="primary" disabled>开始添加</button><span id="upload-status" class="status"></span></div>
@@ -252,6 +252,10 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
     <label>分组<select name="group"></select></label>
     <label class="wide">画面描述（可选）<textarea name="alt"></textarea></label>
     <label class="wide">单张说明（可选）<textarea name="description"></textarea></label>
+    <label class="wide">配套实况 MOV（可选）
+      <input id="photo-live-file" type="file" accept=".mov,video/quicktime" aria-describedby="photo-live-status">
+      <span id="photo-live-status" class="status"></span>
+    </label>
     <div class="actions wide"><button class="primary">保存照片</button><button id="photo-cancel" type="button">取消</button></div>
   </form></dialog>
 <dialog id="share-dialog" aria-labelledby="share-title">

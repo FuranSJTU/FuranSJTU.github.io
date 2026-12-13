@@ -13,7 +13,7 @@ await fs.mkdir(blogDir, { recursive: true });
 await fs.mkdir(path.join(tmp, 'scripts/editor'), { recursive: true });
 await fs.mkdir(path.join(tmp, 'originals'), { recursive: true });
 await fs.mkdir(path.join(tmp, 'public/photos'), { recursive: true });
-for (const f of ['lib.mjs', 'actions.mjs', 'posts.mjs']) await fs.copyFile(path.join(repo, 'scripts/editor', f), path.join(tmp, 'scripts/editor', f));
+for (const f of ['lib.mjs', 'actions.mjs', 'posts.mjs', 'live.mjs']) await fs.copyFile(path.join(repo, 'scripts/editor', f), path.join(tmp, 'scripts/editor', f));
 
 const base = JSON.parse(await fs.readFile(path.join(repo, 'src/data/photos.json'), 'utf8'));
 const groups = JSON.parse(await fs.readFile(path.join(repo, 'src/data/album-sections.json'), 'utf8'));

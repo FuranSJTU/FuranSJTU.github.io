@@ -248,8 +248,11 @@ for (const slug of subDirs) {
     // 这样有原图的照片在灯箱里能按 1:1 显示，同时不必把原图本身发布到线上。
     const fullWidth = Math.floor(width / 100) * 100;
     const widths = fullWidth > WIDTHS[WIDTHS.length - 1] ? [...WIDTHS, fullWidth] : WIDTHS;
-    rmSync(assetDir, { recursive: true, force: true });
     mkdirSync(assetDir, { recursive: true });
+    for (const name of readdirSync(assetDir)) {
+      if (existing?.live && name === 'live.mp4') continue;
+      rmSync(path.join(assetDir, name), { recursive: true, force: true });
+    }
 
     const src = {};
     // autoOrient 将 EXIF 方向烘焙进像素数据，不保留容器旋转标记。
@@ -355,7 +358,7 @@ for (const slug of subDirs) {
       dominantColor: color,
     };
     // 重新处理已有照片时保留手工编辑字段（管线会重建整个条目）
-    if (existing) for (const k of ['title', 'alt', 'description', 'featured', 'order', 'addedAt']) if (k in existing) entry[k] = existing[k];
+    if (existing) for (const k of ['title', 'alt', 'description', 'featured', 'order', 'addedAt', 'live']) if (k in existing) entry[k] = existing[k];
     byId.set(id, entry);
     if (!existing) added += 1;
     else updated += 1;

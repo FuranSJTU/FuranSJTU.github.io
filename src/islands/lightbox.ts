@@ -5,6 +5,8 @@
 
 import { animateLightbox, animatePanel, flyPhoto, motionDuration, motionEnabled } from './lightbox-motion';
 
+import { createLivePlayback } from './live-playback';
+
 export interface LightboxTier { avif: string; webp: string }
 
 export interface LightboxPhoto {
@@ -16,6 +18,7 @@ export interface LightboxPhoto {
   width: number;
   height: number;
   reflection?: string;
+  liveVideo?: string;
   thumb: LightboxTier;
   large: LightboxTier;
   /** 全部派生档位，键为宽度（400/800/1200/1600/2400） */
@@ -89,6 +92,7 @@ export function initLightbox(root: HTMLElement): void {
   let focusables: HTMLElement[] = [];
   let media: HTMLDivElement;
   let layers: HTMLDivElement;
+  let livePlayback: ReturnType<typeof createLivePlayback>;
   let previousPreview: HTMLImageElement;
   let nextPreview: HTMLImageElement;
   let mirrorImage: HTMLImageElement;
@@ -178,6 +182,7 @@ export function initLightbox(root: HTMLElement): void {
     });
 
     media.append(layers);
+    livePlayback = createLivePlayback(media, layers);
     function sidePreview(side: 'previous' | 'next') {
       const preview = document.createElement('img');
       preview.className = `lightbox__side lightbox__side--${side}`;
@@ -542,6 +547,7 @@ export function initLightbox(root: HTMLElement): void {
     high.alt = '';
     high.setAttribute('aria-hidden', 'true');
     highImage = high;
+    livePlayback.setSource(photo.liveVideo);
     layers.replaceChildren(picture, high);
 
     const mirror = document.createElement('img');
@@ -599,6 +605,7 @@ export function initLightbox(root: HTMLElement): void {
     if (dialogEl.open) fitMedia(photo.width, photo.height);
     updateSidePreviews();
     syncPager();
+    if (dialogEl.open) updateFocusables();
     dialogEl.setAttribute('aria-label', `照片查看器：${photo.title}`);
 
     if (opts.updateHash !== false) {
@@ -725,6 +732,7 @@ export function initLightbox(root: HTMLElement): void {
   function close(clearHash = true): void {
     if (!dialogEl?.open || closing) return;
     const dialog = dialogEl;
+    livePlayback.stop();
     const finish = () => {
       closing = false;
       sequence++;

@@ -25,6 +25,7 @@ const islandPhotos = photos.map((p) => {
     takenAt: p.takenAt,
     width: p.width,
     height: p.height,
+    liveVideo: p.live ? withBase(`/photos/${p.id}/live.mp4`) : undefined,
     thumb: tiers[400],
     reflection: reflections[p.id],
     tiers,

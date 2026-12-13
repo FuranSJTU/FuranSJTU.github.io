@@ -6,6 +6,8 @@ import {
   assets, dataPath, groupsPath, now, originals, readJson, required, SLUG_RE, slugify, text, trash, transaction, writeJson,
 } from './lib.mjs';
 
+import { renderLiveVideo, withUploadScratch } from './live.mjs';
+
 export const load = async () => Promise.all([readJson(dataPath), readJson(groupsPath)]);
 
 /** 照片在相册内的展示顺序：自定义 order 优先，其次拍摄日期倒序 */
@@ -153,9 +155,20 @@ export async function photoAction(request, data, groups) {
     photo.alt = String(request.alt ?? '').trim() || photo.title;
     photo.description = String(request.description ?? '').trim();
     setGroup(photo, request.group, groups);
-    return transaction(async (tx) => {
+    const save = (scratch) => transaction(async (tx) => {
+      if (scratch) {
+        const destination = path.join(assets, photo.id, 'live.mp4');
+        await tx.move(destination, path.join(scratch, 'previous.mp4'), true);
+        await tx.move(path.join(scratch, 'live.mp4'), destination);
+        photo.live = true;
+      }
       await tx.write(dataPath, data);
       await tx.write(groupsPath, groups);
+    });
+    if (request.live === undefined) return save();
+    return withUploadScratch(async (scratch) => {
+      await renderLiveVideo(request.live, scratch, path.join(scratch, 'live.mp4'));
+      return save(scratch);
     });
   }
 

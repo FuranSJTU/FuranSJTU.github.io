@@ -11,9 +11,9 @@ import { assets, dataPath, groupsPath, now, originals, readJson, root, transacti
 import { albumAction, groupAction, load, photoAction, trashList, trashPurge, trashRestore } from './actions.mjs';
 import { deletePost, listPosts, photoReferences, readPost, savePost } from './posts.mjs';
 import { changeShares, listShares, maxShareBodyBytes, shareTarget } from './shares.mjs';
+import { maxLiveBytes, renderLiveVideo, withUploadScratch } from './live.mjs';
 
 const run = promisify(execFile);
-const staging = path.join(root, '.album-editor-staging');
 const port = Number(process.env.ALBUM_EDITOR_PORT || 4324);
 const host = `127.0.0.1:${port}`;
 const origin = `http://${host}`;
@@ -23,7 +23,7 @@ let target;
 let publishing = false;
 let pushing = false;
 const maxPhotoBytes = 40 * 1024 * 1024;
-const maxUploadBodyBytes = 4 * Math.ceil(maxPhotoBytes / 3) + 1024 * 1024;
+const maxUploadBodyBytes = 4 * (Math.ceil(maxPhotoBytes / 3) + Math.ceil(maxLiveBytes / 3)) + 1024 * 1024;
 
 export async function ingest(request, category, data, groups) {
   const ext = path.extname(String(request.filename)).toLowerCase();
@@ -34,9 +34,7 @@ export async function ingest(request, category, data, groups) {
   const stem = randomUUID();
   // HEIC 统一转成 JPEG 落库：sharp 的 libvips 不带 HEIC 解码，靠 macOS sips 转码
   const filename = stem + (heic ? '.jpeg' : ext === '.tif' ? '.tiff' : ext);
-  await fs.mkdir(staging, { recursive: true, mode: 0o700 });
-  const scratch = await fs.mkdtemp(path.join(staging, 'upload-'));
-  try {
+  return withUploadScratch(async (scratch) => {
     const source = path.join(scratch, 'originals', category, filename);
     await fs.mkdir(path.dirname(source), { recursive: true });
     await fs.mkdir(path.join(scratch, 'src/data'), { recursive: true });
@@ -66,6 +64,11 @@ export async function ingest(request, category, data, groups) {
     const photo = generated.photos[0];
     applyPhoto(photo, request, groups);
     photo.addedAt = now();
+    const variants = path.join(scratch, 'public/photos', category, stem);
+    if (request.live !== undefined) {
+      await renderLiveVideo(request.live, scratch, path.join(variants, 'live.mp4'));
+      photo.live = true;
+    }
     data.photos.push(photo);
     // 低分辨率护栏：最高派生档位不足 1600px 时给出提示，避免在大屏 / Retina 上发虚
     const maxTier = Math.max(...Object.keys(photo.src).map(Number));
@@ -74,18 +77,13 @@ export async function ingest(request, category, data, groups) {
       : undefined;
     await transaction(async (tx) => {
       await tx.move(source, path.join(originals, category, filename));
-      await tx.move(path.join(scratch, 'public/photos', category, stem), path.join(assets, category, stem));
+      await tx.move(variants, path.join(assets, category, stem));
       await tx.write(dataPath, data);
       await tx.write(groupsPath, groups);
       await validateLibrary();
     });
     return { id: photo.id, title: photo.title, ...(warning ? { warning } : {}) };
-  } finally {
-    // 暂存目录清理失败不能覆盖已提交的导入结果，也不能掩盖原本的处理错误。
-    await fs.rm(scratch, { recursive: true, force: true }).catch((error) => {
-      console.warn(`[上传] 未清理暂存目录 ${scratch}`, error.message);
-    });
-  }
+  });
 }
 
 function applyPhoto(photo, request, groups) {

@@ -93,6 +93,10 @@ for (const p of photos) {
     if (!Number.isInteger(p[k]) || p[k] <= 0) err(`${where}：${k} 必须为正整数，实际为 ${JSON.stringify(p[k])}`);
   }
 
+  if (p.live !== undefined && (p.live !== true || !existsSync(path.join(root, 'public/photos', p.id, 'live.mp4')))) {
+    err(`${where}：实况标记无效或缺少 live.mp4`);
+  }
+
   // 7/8. src 档位与文件存在性
   const src = p.src || {};
   if (!src[400]) err(`${where}：src 缺少 w400 档位`);

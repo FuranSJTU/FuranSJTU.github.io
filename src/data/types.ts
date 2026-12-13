@@ -55,6 +55,8 @@ export interface PhotoEntry {
    * 由构建时按浏览器偏好选择格式。
    */
   src: Record<number, { avif: string; webp: string }>;
+  /** 有配套实况视频，文件位于照片派生目录下的 live.mp4 */
+  live?: true;
   /** 主色（取图中心区域均值），用作加载占位背景，#RRGGBB */
   dominantColor: string;
 }

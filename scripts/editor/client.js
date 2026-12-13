@@ -10,6 +10,7 @@ let dragMode = false;
 let page = 0;
 let queue = [];
 let busy = false;
+let uploadingPhotos = false;
 const objectURLs = new Map();
 
 const groups = () => library.groups[category.value] ?? [];
@@ -127,6 +128,7 @@ function renderPhotos() {
       el('small', { text: [photo.takenAt, groupName(groupOf(photo))].filter(Boolean).join(' · ') }),
       refs.length ? el('span', { class: 'badge ref', text: `文章 ×${refs.length}` }) : null,
       photo.featured ? el('span', { class: 'badge feat', text: '精选' }) : null,
+      photo.live ? el('span', { class: 'badge', text: '实况' }) : null,
     );
     card.dataset.id = photo.id;
     const selectCard = () => {
@@ -168,7 +170,7 @@ function syncControls() {
   $('sel-count').textContent = n ? `已选 ${n} 张` : '';
   for (const id of ['batch-share', 'batch-move', 'batch-group', 'batch-feature', 'batch-unfeature', 'batch-remove']) $(id).disabled = !n || busy;
   $('drag-toggle').textContent = dragMode ? '结束拖拽排序' : '开启拖拽排序';
-  $('start-upload').disabled = !queue.some((q) => q.status === 'pending' || q.status === 'failed') || busy;
+  $('start-upload').disabled = !queue.some((q) => q.status === 'pending' || q.status === 'failed') || busy || uploadingPhotos;
   $('git-push').disabled = busy;
 }
 
@@ -179,14 +181,24 @@ function openPhoto(photo) {
   options(form.elements.group, groups().map((g) => [g.id, g.title]), '其他照片');
   form.elements.group.value = groupOf(photo);
   for (const name of ['title', 'description', 'alt']) form.elements.namedItem(name).value = photo[name] ?? '';
+  $('photo-live-file').value = '';
+  $('photo-live-status').textContent = photo.live ? '已有实况，可选择新的 MOV 替换。' : '选择这张照片对应的 MOV。';
   $('photo-dialog').showModal();
 }
 
 $('photo-form').addEventListener('submit', async (e) => {
   e.preventDefault();
+  const form = e.currentTarget;
+  const save = form.querySelector('button[type="submit"], button:not([type])');
+  if (save.disabled) return;
+  save.disabled = true;
   try {
-    await submit({ action: 'photo-edit', id: editingPhoto, ...Object.fromEntries(new FormData(e.target)) }, () => $('photo-dialog').close());
+    const request = { action: 'photo-edit', id: editingPhoto, ...Object.fromEntries(new FormData(form)) };
+    const file = $('photo-live-file').files[0];
+    if (file) request.live = await readLiveFile(file);
+    await submit(request, () => $('photo-dialog').close());
   } catch (error) { $('photo-notice').textContent = error.message; }
+  finally { save.disabled = false; }
 });
 $('photo-cancel').addEventListener('click', () => $('photo-dialog').close());
 
@@ -412,14 +424,44 @@ $('drop').addEventListener('drop', (e) => {
 });
 fileInput.addEventListener('change', () => { addFiles(fileInput.files); fileInput.value = ''; });
 
+const fileStem = (file) => file.name.replace(/\.[^.]+$/, '');
+const isLiveMovie = (file) => /\.mov$/i.test(file.name);
+
+async function readLiveFile(file) {
+  if (!isLiveMovie(file) || !file.size || file.size > 40 * 1024 * 1024) {
+    throw new Error('请选择有效的配套 MOV，文件不能超过 40 MB。');
+  }
+  return { filename: file.name, video: await readPhotoFile(file) };
+}
+
 function addFiles(list) {
-  for (const file of list) {
-    const item = { file, title: file.name.replace(/\.[^.]+$/, ''), alt: '', description: '', group: $('upload-group').value, status: 'pending', error: '' };
+  if (uploadingPhotos) return;
+  const files = Array.from(list);
+  for (const file of files.filter((file) => !isLiveMovie(file))) {
+    const item = { file, title: fileStem(file), alt: '', description: '', group: $('upload-group').value, status: 'pending', error: '' };
     if (!/\.(jpe?g|png|webp|tiff?|heic|heif)$/i.test(file.name)) { item.status = 'failed'; item.error = '不支持的格式（可用 JPG / PNG / WebP / TIFF / HEIC）'; }
     if (file.size > 40 * 1024 * 1024) { item.status = 'failed'; item.error = '超过 40 MB'; }
     objectURLs.set(item, URL.createObjectURL(file));
     queue.push(item);
   }
+  const movies = new Map();
+  for (const movie of files.filter(isLiveMovie)) {
+    const stem = fileStem(movie).toLowerCase();
+    const candidates = movies.get(stem) ?? [];
+    candidates.push(movie);
+    movies.set(stem, candidates);
+  }
+  const unmatched = [];
+  for (const [stem, candidates] of movies) {
+    const matches = queue.filter((item) =>
+      ['pending', 'failed'].includes(item.status) && fileStem(item.file).toLowerCase() === stem);
+    if (candidates.length !== 1 || matches.length !== 1 || matches[0].live) {
+      unmatched.push(...candidates.map((movie) => movie.name));
+    } else {
+      matches[0].live = candidates[0];
+    }
+  }
+  if (unmatched.length) notice(`无法唯一配对的 MOV：${unmatched.join('、')}。请选取同名原图，或在已有照片中单独补加。`);
   renderQueue();
 }
 function releaseUploadPreview(item) {
@@ -452,6 +494,7 @@ function renderQueue() {
       : `${(item.file.size / 1024 / 1024).toFixed(1)} MB`;
     const card = el('article', { class: 'card', style: 'cursor:default' },
       preview, dimensions,
+      item.live ? el('small', { text: `实况 · ${item.live.name}` }) : null,
       el('input', { value: item.title, placeholder: '标题', 'aria-label': '标题', oninput: (e) => { item.title = e.target.value; } }),
       el('textarea', { value: item.alt, placeholder: '画面描述（可选）', 'aria-label': '画面描述', oninput: (e) => { item.alt = e.target.value; } }),
       el('textarea', { value: item.description, placeholder: '说明（可选）', 'aria-label': '说明', oninput: (e) => { item.description = e.target.value; } }),
@@ -460,21 +503,25 @@ function renderQueue() {
       button('移除', () => { releaseUploadPreview(item); queue.splice(index, 1); renderQueue(); }, 'danger'),
     );
     card.querySelector('select').value = item.group;
-    if (item.status !== 'pending' && item.status !== 'failed') card.querySelectorAll('input,textarea,select,button').forEach((n) => { n.disabled = true; });
+    if (uploadingPhotos || (item.status !== 'pending' && item.status !== 'failed')) card.querySelectorAll('input,textarea,select,button').forEach((n) => { n.disabled = true; });
     box.append(card);
   }
   syncControls();
 }
 
 $('start-upload').addEventListener('click', async () => {
+  if (uploadingPhotos || busy) return;
   const pending = queue.filter((q) => q.status === 'pending' || q.status === 'failed');
+  const target = category.value;
+  uploadingPhotos = true;
   let ok = 0, fail = 0;
   const warnings = [];
   for (const item of pending) {
     item.status = 'uploading'; renderQueue();
     try {
       const image = await readPhotoFile(item.file);
-      const result = await api('/api/library', { action: 'upload', category: category.value, filename: item.file.name, image, title: item.title, alt: item.alt, description: item.description, group: item.group });
+      const live = item.live ? await readLiveFile(item.live) : undefined;
+      const result = await api('/api/library', { action: 'upload', category: target, filename: item.file.name, image, title: item.title, alt: item.alt, description: item.description, group: item.group, live });
       item.photoId = result.id;
       item.thumbnail = `/photos/${result.id}/w400.webp`;
       item.status = 'done'; ok++;
@@ -483,6 +530,8 @@ $('start-upload').addEventListener('click', async () => {
     } catch (error) { item.status = 'failed'; item.error = error.message; fail++; }
     renderQueue();
   }
+  uploadingPhotos = false;
+  renderQueue();
   await refresh(); renderAll();
   $('upload-status').textContent = [`完成：成功 ${ok} 张，失败 ${fail} 张。`, ...warnings].join(' ');
 });
