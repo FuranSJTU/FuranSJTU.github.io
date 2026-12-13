@@ -4,11 +4,14 @@ import { promisify } from 'node:util';
 const execute = promisify(execFile);
 
 const MAX_MESSAGE = 200;
+const GIT_TIMEOUT = 120_000;
+const COMMIT_TIMEOUT = 60_000;
+const PUSH_TIMEOUT = 10 * 60_000;
 
 /**
  * 执行 git 命令。任何需要交互的环节都直接失败，避免编辑器请求挂死。
  */
-async function git(root, args, { env = process.env, timeout = 120_000 } = {}) {
+async function git(root, args, { env = process.env, timeout = GIT_TIMEOUT } = {}) {
   const result = await execute('git', args, {
     cwd: root,
     env: { ...env, GIT_TERMINAL_PROMPT: '0', GIT_ASKPASS: '', SSH_ASKPASS: '', GIT_PAGER: 'cat' },
@@ -27,12 +30,15 @@ async function tryGit(root, args, options) {
 }
 
 /** 把 git 的原始报错翻译成用户能看懂的一句话。 */
-function explain(error, stage) {
+function explain(error, stage, timeout = GIT_TIMEOUT) {
+  if (error.code === 'ETIMEDOUT' || (error.killed && error.signal === 'SIGTERM')) {
+    return new Error(`${stage}超时（超过 ${timeout / 60_000} 分钟）。请确认网络后重试。`);
+  }
   const raw = `${error.stderr ?? ''}\n${error.stdout ?? ''}\n${error.message ?? ''}`;
   if (/could not read Username|terminal prompts disabled|Authentication failed|Permission denied \(publickey\)|403 Forbidden|Invalid username or password/i.test(raw)) {
     return new Error('这台电脑还没有登录 GitHub。请先在「终端」运行 gh auth login 完成一次授权，再回来推送。');
   }
-  if (/rejected|non-fast-forward|fetch first|failed to push some refs/i.test(raw)) {
+  if (/non-fast-forward|fetch first/i.test(raw)) {
     return new Error('远端有本地没有的新提交，推送被拒绝。请先在终端运行 git pull --rebase 后再推送。');
   }
   if (/Could not resolve host|Connection timed out|Failed to connect|network is unreachable/i.test(raw)) {
@@ -40,9 +46,6 @@ function explain(error, stage) {
   }
   if (/not a git repository/i.test(raw)) {
     return new Error('这个目录不是 Git 仓库，无法推送。');
-  }
-  if (error.code === 'ETIMEDOUT' || error.killed) {
-    return new Error(`${stage}超时（超过 2 分钟）。请确认网络后重试。`);
   }
   const first = raw.split('\n').map((line) => line.trim()).filter(Boolean)[0];
   return new Error(`${stage}失败${first ? '：' + first : '。'}`);
@@ -95,7 +98,6 @@ export async function gitSync(root, { message, env = process.env } = {}) {
   }
 
   const text = String(message ?? '').trim().replace(/\s+/g, ' ').slice(0, MAX_MESSAGE);
-  let commit = '';
   let files = 0;
 
   const staged = info.changeCount > 0;
@@ -107,9 +109,9 @@ export async function gitSync(root, { message, env = process.env } = {}) {
     }
     const message2 = text || `更新相册内容（${info.changeCount} 个文件）`;
     try {
-      commit = await git(root, ['commit', '-m', message2], { env, timeout: 60_000 });
+      await git(root, ['commit', '-m', message2], { env, timeout: COMMIT_TIMEOUT });
     } catch (error) {
-      throw explain(error, '提交');
+      throw explain(error, '提交', COMMIT_TIMEOUT);
     }
     files = info.changeCount;
   }
@@ -120,11 +122,11 @@ export async function gitSync(root, { message, env = process.env } = {}) {
   }
 
   try {
-    if (after.upstream) await git(root, ['push', 'origin', after.branch], { env, timeout: 180_000 });
-    else await git(root, ['push', '-u', 'origin', after.branch], { env, timeout: 180_000 });
+    if (after.upstream) await git(root, ['push', 'origin', after.branch], { env, timeout: PUSH_TIMEOUT });
+    else await git(root, ['push', '-u', 'origin', after.branch], { env, timeout: PUSH_TIMEOUT });
   } catch (error) {
-    const detail = explain(error, '推送');
-    detail.message += commit && files ? '（本地提交已创建，但还没进入 GitHub。）' : '';
+    const detail = explain(error, '推送', PUSH_TIMEOUT);
+    detail.message += '（本地提交已保留，可以再次推送。）';
     throw detail;
   }
 
