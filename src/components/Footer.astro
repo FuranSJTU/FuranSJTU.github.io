@@ -10,6 +10,27 @@ const year = new Date().getFullYear();
       <a class="site-footer__brand" href={withBase('/')}>{site.name}</a>
       <p class="site-footer__note">{site.description}</p>
     </div>
+    <nav class="site-footer__socials" aria-label="社交媒体">
+      {site.socials.map((social) => (
+        <a
+          class="site-footer__social-link"
+          href={social.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${social.label}：${social.handle}`}
+          title={`${social.label}：${social.handle}`}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            {social.label === 'X' && <path d="M5 4 19 20M19 4 5 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />}
+            {social.label === 'Facebook' && <path d="M14.2 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.8-.1-1.6-.2-2.4-.2-2.7 0-4.5 1.6-4.5 4.6V10H8v3h2.6v8h3.6Z" fill="currentColor" />}
+            {social.label === 'Instagram' && <><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="17.7" cy="6.7" r="1.2" /></>}
+            {social.label === '小红书' && <><rect x="1.5" y="5" width="21" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.7" /><text x="12" y="14.7" text-anchor="middle" font-size="6.4" font-weight="700" fill="currentColor">小红书</text></>}
+            {social.label === '抖音' && <path d="M14 3h3c.3 2.2 1.6 3.8 4 4.4v3.1a10 10 0 0 1-4-1.5v6.2a6 6 0 1 1-5.8-6v3.2a2.8 2.8 0 1 0 2.8 2.8V3Z" fill="currentColor" />}
+            {social.label === '哔哩哔哩' && <><path d="m7 5-2-3m12 3 2-3M4 7h16v12H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M9 12v3m6-3v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></>}
+          </svg>
+        </a>
+      ))}
+    </nav>
     <div class="site-footer__links">
       <a class="site-footer__link motion-link" href={`mailto:${site.email}`}>{site.email}</a>
       <a class="site-footer__link motion-link" href={withBase('/rss.xml')}>RSS 订阅</a>
@@ -58,6 +79,34 @@ const year = new Date().getFullYear();
     overflow-wrap: anywhere;
   }
 
+  .site-footer__socials {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .site-footer__social-link {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--color-text-muted);
+    border: var(--stroke) solid transparent;
+    border-radius: var(--radius-full);
+    transition: color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .site-footer__social-link svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .site-footer__social-link:is(:hover, :focus-visible) {
+    color: var(--color-text);
+    background-color: var(--color-surface-muted);
+  }
+
   .site-footer__link {
     color: var(--color-text-muted);
     text-decoration: none;
@@ -74,10 +123,18 @@ const year = new Date().getFullYear();
   @media (min-width: 768px) {
     .site-footer__inner {
       grid-template-columns: minmax(0, 1fr) auto;
-      align-items: end;
+      grid-template-areas: "brand socials" "links links";
+      align-items: center;
       gap: var(--space-4);
     }
 
-    .site-footer__links { justify-content: flex-end; }
+    .site-footer__brandline { grid-area: brand; }
+    .site-footer__socials { grid-area: socials; justify-content: flex-end; }
+    .site-footer__links {
+      grid-area: links;
+      justify-content: flex-end;
+      padding-block-start: var(--space-3);
+      border-block-start: var(--stroke) solid var(--color-border);
+    }
   }
 </style>

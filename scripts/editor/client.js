@@ -394,6 +394,7 @@ $('share-refresh').addEventListener('click', () => loadShares());
 
 // 选择器对话框
 let picker;
+let confirmPhotoSelection = null;
 function openPicker(title, body, onPick) {
   picker = onPick;
   $('pick-title').textContent = title;
@@ -401,6 +402,79 @@ function openPicker(title, body, onPick) {
   $('pick-dialog').showModal();
 }
 $('pick-cancel').addEventListener('click', () => $('pick-dialog').close());
+function openPhotoPicker({ title, onPick, initialCategory = '', initialGroup = '', multi = false }) {
+  $('pick-title').textContent = title;
+  const body = $('pick-body');
+  const selected = new Set();
+  confirmPhotoSelection = multi ? () => {
+    if (!selected.size) return;
+    const photos = [...selected].map(id => library.photos.find(p => p.id === id)).filter(Boolean);
+    onPick(photos);
+    $('pick-dialog').close();
+  } : null;
+  $('pick-confirm').hidden = !multi;
+  $('pick-confirm').textContent = '插入已选照片（0）';
+  const category = el('select', { 'aria-label': '选择相册' });
+  category.add(new Option('选择相册…', ''));
+  category.add(new Option('全部相册 · 最近一周', '__recent_week__'));
+  for (const c of library.categories) category.add(new Option(c.label + '（' + photosIn(c.slug).length + ' 张）', c.slug));
+  category.value = initialCategory;
+  const group = el('select', { 'aria-label': '选择分组' });
+  const month = el('select', { 'aria-label': '按月份筛选' });
+  const search = el('input', { type: 'search', placeholder: '搜索照片标题', 'aria-label': '搜索照片标题' });
+  const tools = el('div', { class: 'photo-picker-tools' }, category, group, month, search);
+  const results = el('div', { class: 'grid photo-picker-grid' });
+  function render() {
+    const slug = category.value;
+    const allAlbumsRecent = slug === '__recent_week__';
+    const sections = allAlbumsRecent ? [] : library.groups[slug] ?? [];
+    group.replaceChildren(new Option('全部照片', '*'), new Option('其他照片', ''));
+    for (const g of sections) group.add(new Option(g.title + '（' + g.photoIds.length + ' 张）', g.id));
+    group.disabled = allAlbumsRecent;
+    month.disabled = allAlbumsRecent;
+    if (initialGroup && [...group.options].some(o => o.value === initialGroup)) group.value = initialGroup;
+    initialGroup = '';
+    const albumPhotos = allAlbumsRecent ? library.photos : slug ? photosIn(slug) : [];
+    const selectedMonth = month.value;
+    const months = [...new Set(albumPhotos.map(p=>p.takenAt.slice(0,7)).filter(Boolean))].sort().reverse();
+    month.replaceChildren(new Option('全部月份', '*'), ...months.map(m=>new Option(m.slice(0,4)+' 年 '+Number(m.slice(5,7))+' 月',m)));
+    if (months.includes(selectedMonth)) month.value=selectedMonth;
+    const ids = group.value === '*' ? null : new Set(sections.find(g => g.id === group.value)?.photoIds ?? []);
+    const query = search.value.trim().toLocaleLowerCase();
+    const cutoff=new Date();cutoff.setDate(cutoff.getDate()-6);
+    const recentFrom=[cutoff.getFullYear(),String(cutoff.getMonth()+1).padStart(2,'0'),String(cutoff.getDate()).padStart(2,'0')].join('-');
+    const photos = albumPhotos.filter(p => (!allAlbumsRecent || p.takenAt >= recentFrom) && (allAlbumsRecent || !ids || ids.has(p.id)) && (allAlbumsRecent || month.value==='*'||p.takenAt.startsWith(month.value)) && (!query || (p.title + ' ' + p.description + ' ' + p.alt).toLocaleLowerCase().includes(query)));
+    results.replaceChildren(...photos.map(p => el('button', {
+      type:'button', class:'card' + (selected.has(p.id) ? ' photo-picker-selected' : ''),
+      'aria-pressed':String(selected.has(p.id)),
+      onclick:()=>{
+        if (!multi) { onPick(p); $('pick-dialog').close(); return; }
+        if (selected.has(p.id)) selected.delete(p.id); else selected.add(p.id);
+        $('pick-confirm').textContent='插入已选照片（'+selected.size+'）';
+        render();
+      },
+    }, el('img',{src:p.src[400].webp,alt:p.alt,loading:'lazy'}), el('strong',{text:p.title}), ...(selected.has(p.id)?[el('small',{text:'已选择'})]:[]))));
+    if (!photos.length) results.append(el('p',{class:'status',text:allAlbumsRecent?'最近 7 天没有拍摄的照片。':slug?'这个分组没有匹配的照片。':'请先选择相册。'}));
+  }
+  category.addEventListener('change',()=>{group.value='*';render()});
+  for(const select of [group,month]) select.addEventListener('change',render);
+  search.addEventListener('input',render);
+  body.replaceChildren(tools,results);
+  render();
+  $('pick-dialog').showModal();
+}
+function syncPostCover() {
+  const id = $('post-form').elements.coverPhoto.value;
+  const photo = library.photos.find(p=>p.id===id);
+  $('post-cover-label').textContent = photo ? library.categories.find(c=>c.slug===photo.category)?.label + ' / ' + photo.title : '不设置封面';
+}
+$('post-cover-pick').addEventListener('click',()=>openPhotoPicker({
+  title:'选择文章封面', initialCategory:library.photos.find(p=>p.id===$('post-form').elements.coverPhoto.value)?.category ?? '',
+  onPick:p=>{$('post-form').elements.coverPhoto.value=p.id;syncPostCover()},
+}));
+$('pick-confirm').addEventListener('click',()=>{
+  confirmPhotoSelection?.();
+});
 function pickAlbum(title, onPick) {
   const items = library.categories.map((c) => el('button', { type: 'button', class: 'card', onclick: () => { $('pick-dialog').close(); onPick(c.slug); } },
     el('strong', { text: c.label }), el('small', { text: `${photosIn(c.slug).length} 张照片 · /${c.slug}` })));
@@ -700,8 +774,8 @@ async function openPost(id) {
   form.elements.tags.value = '';
   form.elements.draft.checked = false;
   form.elements.body.value = '';
-  options(form.elements.coverPhoto, library.photos.map((p) => [p.id, `${p.title}（${library.categories.find((c) => c.slug === p.category)?.label}）`]), '不设置封面');
   form.elements.coverPhoto.value = '';
+  syncPostCover();
   renderPreview();
   $('post-editor').scrollIntoView({ behavior: 'smooth' });
   if (id) {
@@ -712,6 +786,7 @@ async function openPost(id) {
       form.elements.description.value = post.meta.description ?? '';
       form.elements.published.value = post.meta.published ?? '';
       form.elements.coverPhoto.value = post.meta.coverPhoto ?? '';
+      syncPostCover();
       form.elements.tags.value = (post.meta.tags ?? []).join(', ');
       form.elements.draft.checked = post.meta.draft === 'true';
       form.elements.body.value = post.body;
@@ -741,8 +816,10 @@ document.querySelectorAll('.toolbar [data-insert]').forEach((b) => b.addEventLis
   ta.focus(); renderPreview();
 }));
 $('insert-photo').addEventListener('click', () => {
-  const items = library.photos.map((p) => el('button', { type: 'button', class: 'card', onclick: () => { insertAtCursor(`[[photo:${p.id}]]`); $('pick-dialog').close(); } }, el('img', { src: p.src[400].webp, alt: p.alt }), el('strong', { text: p.title })));
-  openPicker('插入照片', items, null);
+  openPhotoPicker({ title:'插入照片', multi:true, onPick:photos=>{
+    $('post-form').elements.body.focus();
+    insertAtCursor(photos.map(p=>'[[photo:'+p.id+']]').join('\n\n'));
+  } });
 });
 $('insert-group').addEventListener('click', () => {
   const items = Object.entries(library.groups).flatMap(([slug, list]) => list.map((g) => button(`${library.categories.find((c) => c.slug === slug)?.label} / ${g.title}（${g.photoIds.length}）`, () => { insertAtCursor(`[[group:${slug}/${g.id}]]`); $('pick-dialog').close(); })));

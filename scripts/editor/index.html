@@ -61,6 +61,7 @@ img{display:block;width:85px;height:72px;object-fit:cover;border-radius:8px;back
   transition:box-shadow var(--dur-hover) ease,transform var(--dur-hover) var(--ease-out)}
 .card:hover{box-shadow:0 4px 16px rgb(0 0 0 / 8%)}
 .card.selected{box-shadow:0 0 0 2px var(--blue)}
+.photo-picker-selected{border-color:var(--blue);box-shadow:0 0 0 2px rgb(0 113 227 / 22%);background:#f1f7ff}
 .card img{width:100%;height:110px}
 #queue{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
 #queue .card img{height:190px;object-fit:contain}
@@ -112,6 +113,10 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
   *{transition:none!important;animation:none!important}
   nav.tabs .seg__thumb{transition:none}
 }
+#pick-body{display:block}
+.photo-picker-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.photo-picker-grid{max-height:min(58vh,560px);overflow:auto;padding:2px}
+@media(max-width:520px){.photo-picker-tools{grid-template-columns:1fr 1fr}.photo-picker-tools input{grid-column:1/-1}}
 </style>
 <script type="module" src="/client.js"></script>
 </head>
@@ -204,7 +209,7 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
         <label>文件名标识<input name="id" class="mono" pattern="[A-Za-z0-9][A-Za-z0-9-_]*" placeholder="例如：shanghai-walk（留空自动生成）"></label>
         <label>发布日期<input name="published" type="date" required></label>
         <label>标题<input name="title" maxlength="120" required></label>
-        <label>封面照片<select name="coverPhoto"></select></label>
+        <div class="wide"><label>封面照片</label><input type="hidden" name="coverPhoto"><div class="actions"><button type="button" id="post-cover-pick">按相册选择封面…</button><span id="post-cover-label" class="status">不设置封面</span></div></div>
         <label class="wide">摘要<input name="description" maxlength="300" required></label>
         <label class="wide">标签（逗号分隔）<input name="tags" placeholder="上海, 夜景"></label>
         <label class="wide" style="flex-direction:row;align-items:center"><input name="draft" type="checkbox" style="width:auto"> 保存为草稿（不公开）</label>
@@ -249,7 +254,7 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
 
 <p role="status" id="notice"></p>
 <dialog id="pick-dialog"><h2 id="pick-title">选择</h2><div id="pick-body" class="grid"></div>
-  <div class="actions"><button id="pick-cancel">取消</button></div></dialog>
+  <div class="actions"><button id="pick-cancel">取消</button><button type="button" id="pick-confirm" class="primary" hidden>插入已选照片（0）</button></div></dialog>
 <dialog id="photo-dialog"><h2>编辑照片</h2><p id="photo-notice" role="status" class="status"></p>
   <form id="photo-form" class="fields">
     <label>标题<input name="title" maxlength="120" required></label>
