@@ -2,11 +2,13 @@
 import { withBase } from '@/data/urls';
 import type { CollectionEntry } from 'astro:content';
 import Base from '@/layouts/Base.astro';
-import BlogCover from '@/components/BlogCover.astro';
 import BlogCard from '@/components/BlogCard.astro';
+import PhotoGrid from '@/components/PhotoGrid.astro';
+import Lightbox from '@/components/Lightbox.astro';
 import { blogCover, blogDate, blogHref, getPublishedPosts, relatedPosts, tableOfContents, tagHref } from '@/data/blog';
 import { renderMarkdown } from '@/data/markdown';
 import photosData from '@/data/photos.json';
+import sectionsData from '@/data/album-sections.json';
 import '@/styles/article.css';
 
 export async function getStaticPaths() {
@@ -22,13 +24,21 @@ const ogImagePath = cover ? (cover.src[1600] ?? cover.src[800] ?? cover.src[400]
 const posts = await getPublishedPosts();
 const toc = tableOfContents(post.body);
 const related = relatedPosts(post, posts);
-const referenced = [...new Set([coverPhoto, ...[...(post.body ?? '').matchAll(/\[\[photo:([^\]]+)\]\]/g)].map((m) => m[1])].filter((id): id is string => Boolean(id)))]
+const articleBody = post.body ?? '';
+const photoIds = [
+  ...[...articleBody.matchAll(/\[\[photo:([^\]]+)\]\]/g)].map((m) => m[1]),
+  ...[...articleBody.matchAll(/\[\[group:([^\]]+)\/([^\]]+)\]\]/g)].flatMap(([, slug, gid]) => {
+    const group = (sectionsData as Record<string, { id: string; title: string; photoIds: string[] }[]>)[slug]?.find((item) => item.id === gid);
+    return group?.photoIds ?? [];
+  }),
+];
+const referenced = [...new Set([coverPhoto, ...photoIds].filter((id): id is string => Boolean(id)))]
   .map((id) => photosData.photos.find((p) => p.id === id)).filter((p): p is NonNullable<typeof p> => Boolean(p));
 const index = posts.findIndex((p) => p.id === post.id);
 const newer = posts[index - 1];
 const older = posts[index + 1];
-const readingMinutes = Math.max(1, Math.round((post.body ?? '').replace(/\[\[[^\]]+\]\]/g, '').length / 400));
-const bodyHtml = renderMarkdown(post.body ?? '');
+const readingMinutes = Math.max(1, Math.round(articleBody.replace(/\[\[[^\]]+\]\]/g, '').length / 400));
+const bodyHtml = renderMarkdown(articleBody.replace(/\[\[(?:photo|group):[^\]]+\]\]/g, ''));
 ---
 
 <Base
@@ -55,12 +65,6 @@ const bodyHtml = renderMarkdown(post.body ?? '');
           {tags.map((tag) => <li><a href={tagHref(tag)}>#{tag}</a></li>)}        </ul>
       )}
     </header>
-    {cover && (
-      <figure class="blog-post__cover">
-        <BlogCover photo={cover} eager sizes="(min-width: 768px) 672px, 100vw" />
-        <figcaption><a href={withBase(`/photo/${cover.id}/`)}>{cover.title}</a></figcaption>
-      </figure>
-    )}
     {toc.length >= 2 && (
       <nav class="blog-post__toc" aria-labelledby="toc-title">
         <p id="toc-title">目录</p>
@@ -75,11 +79,7 @@ const bodyHtml = renderMarkdown(post.body ?? '');
     {referenced.length > 0 && (
       <aside class="blog-post__photos" aria-labelledby="ref-title">
         <p id="ref-title">本文照片</p>
-        <ul role="list">
-          {referenced.map((photo) => (
-            <li><a href={withBase(`/photo/${photo.id}/`)} title={photo.title}><img src={withBase(photo.src[400].webp)} alt={photo.alt} loading="lazy" width={photo.width} height={photo.height} /></a></li>
-          ))}
-        </ul>
+        <PhotoGrid photos={referenced} horizontal eagerLimit={0} group={`blog-${post.id}`} />
       </aside>
     )}
     {(newer || older) && (
@@ -97,6 +97,7 @@ const bodyHtml = renderMarkdown(post.body ?? '');
       </div>
     </section>
   )}
+  <Lightbox photos={referenced} />
 </Base>
 
 <script>
@@ -130,8 +131,8 @@ const bodyHtml = renderMarkdown(post.body ?? '');
   .blog-post__toc a:hover { color: var(--color-accent); }
   .blog-post__photos { margin-block-start: var(--space-6); padding-top: var(--space-5); border-top: var(--stroke) solid var(--color-border); }
   .blog-post__photos p { margin: 0 0 var(--space-3); font-size: var(--text-xs); letter-spacing: var(--tracking-meta); color: var(--color-text-muted); }
-  .blog-post__photos ul { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
-  .blog-post__photos img { width: 72px; height: 72px; object-fit: cover; border-radius: var(--radius-photo); display: block; }
+  .blog-post__photos { --photo-thumb-height-mobile: 6rem; --photo-thumb-height: 7rem; --grid-gap: var(--space-2); }
+  .blog-post__photos :global(.photo-shelf) { --shelf-photo-height: 6rem; }
   .blog-post__pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-block-start: var(--space-7); padding-top: var(--space-5); border-top: var(--stroke) solid var(--color-border); }
   .blog-post__pager-link { display: grid; gap: var(--space-1); color: var(--color-text); text-decoration: none; padding: var(--space-3); border-radius: var(--radius-md); }
   .blog-post__pager-link:hover { background: var(--color-surface); color: var(--color-accent); }
