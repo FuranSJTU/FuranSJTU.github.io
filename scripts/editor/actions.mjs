@@ -167,7 +167,7 @@ export async function photoAction(request, data, groups) {
     });
     if (request.live === undefined) return save();
     return withUploadScratch(async (scratch) => {
-      await renderLiveVideo(request.live, scratch, path.join(scratch, 'live.mp4'));
+      await renderLiveVideo(request.live, scratch, path.join(scratch, 'live.mp4'), path.join(assets, photo.id, 'w400.webp'));
       return save(scratch);
     });
   }

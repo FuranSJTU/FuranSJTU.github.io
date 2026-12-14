@@ -12,6 +12,7 @@ export const site = {
   email: '350256278@qq.com',
   nav: [
     { label: '首页', href: '/' },
+    { label: '时间轴', href: '/timeline/' },
     { label: '博客', href: '/blog/' },
     { label: '关于', href: '/about' },
   ] satisfies NavItem[],

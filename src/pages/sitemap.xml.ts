@@ -26,9 +26,11 @@ export async function GET({ site }: Params) {
 
   const urls: Array<{ loc: string; lastmod: string }> = [
     { loc: joinUrl(site, withBase('/')), lastmod: buildDate },
+    { loc: joinUrl(site, withBase('/timeline/')), lastmod: buildDate },
     { loc: joinUrl(site, withBase('/about/')), lastmod: buildDate },
   ];
   for (const c of photosData.categories) {
+    urls.push({ loc: joinUrl(site, withBase(`/category/${c.slug}/timeline/`)), lastmod: buildDate });
     urls.push({
       loc: joinUrl(site, withBase(`/category/${c.slug}/`)),
       lastmod: latestByCategory.get(c.slug) ?? buildDate,

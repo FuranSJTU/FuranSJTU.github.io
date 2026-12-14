@@ -1,0 +1,86 @@
+---
+import PhotoGrid from '@/components/PhotoGrid.astro';
+import type { PhotoEntry } from '@/data/types';
+import { withBase } from '@/data/urls';
+
+const { photos, label, back } = Astro.props as { photos: PhotoEntry[]; label?: string; back?: string };
+const years = new Map<string, Map<string, PhotoEntry[]>>();
+for (const photo of photos) {
+  const [year, month] = photo.takenAt.split('-');
+  const months = years.get(year) ?? new Map<string, PhotoEntry[]>();
+  const entries = months.get(month) ?? [];
+  entries.push(photo);
+  months.set(month, entries);
+  years.set(year, months);
+}
+const fallback = photos.filter(p => p.dateSource === 'mtime').length;
+let eager = 6;
+---
+  <div class="container archive">
+    {back && <a href={withBase(back)}>← 返回相册</a>}
+    <h1>{label ? label + ' · ' : ''}时间轴</h1>
+    <p>共 {photos.length} 张照片{fallback > 0 && `，其中 ${fallback} 张按文件修改日期排列`}</p>
+    {years.size > 0 && <nav aria-label="按年份跳转">
+      {[...years.keys()].map(year => <a href={`#year-${year}`}>{year}</a>)}
+    </nav>}
+    {[...years].map(([year, months]) => (
+      <section id={`year-${year}`}>
+        <h2>{year}</h2>
+        {[...months].map(([month, entries]) => {
+          const limit = eager;
+          eager = Math.max(0, eager - entries.length);
+          return (
+            <div class="month">
+              <h3><time datetime={`${year}-${month}`}>{Number(month)} 月</time><span>{entries.length} 张</span></h3>
+              <PhotoGrid photos={entries} horizontal eagerLimit={limit} />
+            </div>
+          );
+        })}
+      </section>
+    ))}
+  </div>
+<style>
+  .archive { padding-block: var(--space-7); }
+  h1, h2 { font-family: var(--font-editorial); margin: 0; }
+  h1 { font-size: var(--text-display); }
+  h2 { font-size: var(--text-2xl); margin-bottom: var(--space-4); }
+  p, span { color: var(--color-text-muted); font-size: var(--text-sm); font-weight: normal; }
+  nav {
+    display: flex;
+    gap: var(--space-4);
+    overflow-x: auto;
+    position: sticky;
+    top: var(--header-height);
+    background: var(--color-bg);
+    border-bottom: var(--stroke) solid var(--color-border);
+    z-index: 5;
+  }
+  a { padding: var(--space-3) var(--space-1); color: inherit; text-decoration: none; }
+  a:hover, a:focus-visible { text-decoration: underline; }
+  section {
+    margin-top: var(--space-6);
+    scroll-margin-top: calc(var(--header-height) + var(--space-8));
+  }
+  .month {
+    border-left: var(--stroke) solid var(--color-border);
+    padding: 0 0 var(--space-6) var(--space-4);
+  }
+  h3 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-md);
+  }
+  h3::before {
+    content: '';
+    position: absolute;
+    left: calc(-1 * var(--space-4));
+    transform: translateX(-50%);
+    width: var(--brand-mark);
+    height: var(--brand-mark);
+    border-radius: var(--radius-full);
+    background: var(--color-text);
+  }
+</style>

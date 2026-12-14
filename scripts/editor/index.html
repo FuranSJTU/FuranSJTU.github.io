@@ -74,6 +74,7 @@ img{display:block;width:85px;height:72px;object-fit:cover;border-radius:8px;back
 .drop{border:1.5px dashed var(--line-strong);border-radius:12px;padding:24px;text-align:center;color:var(--muted);cursor:pointer;
   transition:border-color var(--dur-hover) ease,background-color var(--dur-hover) ease}
 #drop{position:relative}
+#auto-live{width:auto;vertical-align:middle;accent-color:var(--blue)}
 #file-input{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
 #drop:focus-within{outline:3px solid rgb(0 113 227 / 45%);outline-offset:2px}
 .drop:hover{background:#fafafc}
@@ -130,9 +131,12 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
   <section class="panel"><h2>添加照片</h2>
     <div class="fields" style="margin-bottom:12px">
       <label>加入分组<select id="upload-group"></select></label>
+      <label class="wide"><input id="auto-live" type="checkbox" checked> 自动匹配 Mac 照片图库中的实况</label>
+      <small class="wide">同名 MOV 优先。自动匹配时会核对画面和拍摄日期，无法确认时只保存静态照片。实况视频可能包含声音。</small>
       <label class="wide drop" id="drop" for="file-input">点击选择或拖入照片和同名 MOV（JPG / PNG / WebP / TIFF / HEIC，单个文件 ≤ 40 MB）<input id="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.heic,.heif,.mov,image/jpeg,image/png,image/webp,image/tiff,image/heic,image/heif,video/quicktime" multiple></label>
     </div>
     <div id="queue" class="grid"></div>
+    <div class="actions"><button type="button" id="scan-live">扫描全部相册，补齐实况</button><span role="status" id="scan-result"></span></div>
     <div class="actions"><button id="start-upload" class="primary" disabled>开始添加</button><span id="upload-status" class="status"></span></div>
   </section>
   <section class="panel"><h2>已有照片</h2>

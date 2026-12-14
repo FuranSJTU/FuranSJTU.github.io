@@ -11,6 +11,7 @@ import { assets, dataPath, groupsPath, now, originals, readJson, root, transacti
 import { albumAction, groupAction, load, photoAction, trashList, trashPurge, trashRestore } from './actions.mjs';
 import { deletePost, listPosts, photoReferences, readPost, savePost } from './posts.mjs';
 import { changeShares, listShares, maxShareBodyBytes, shareTarget } from './shares.mjs';
+import { pair, scan } from './pair.mjs';
 import { maxLiveBytes, renderLiveVideo, withUploadScratch } from './live.mjs';
 
 const run = promisify(execFile);
@@ -65,10 +66,23 @@ export async function ingest(request, category, data, groups) {
     applyPhoto(photo, request, groups);
     photo.addedAt = now();
     const variants = path.join(scratch, 'public/photos', category, stem);
+    let liveStatus = "manual";
     if (request.live !== undefined) {
-      await renderLiveVideo(request.live, scratch, path.join(variants, 'live.mp4'));
+      await renderLiveVideo(request.live, scratch, path.join(variants, 'live.mp4'), path.join(variants, 'w400.webp'));
       photo.live = true;
-    }
+    } else if (process.platform === 'darwin' && request.autoLive !== false) {
+      try {
+        [liveStatus] = await pair([{photo, image:source, name:path.parse(request.filename).name}], async (_, live) => {
+          const out = path.join(scratch, 'auto.mp4');
+          await renderLiveVideo(live, scratch, out, path.join(variants, 'w400.webp'));
+          await fs.rename(out, path.join(variants, 'live.mp4'));
+          photo.live = true;
+        });
+      } catch (error) {
+        console.warn('自动实况配对未完成', error.message);
+        liveStatus = 'unavailable';
+      }
+    } else liveStatus = 'disabled';
     data.photos.push(photo);
     // 低分辨率护栏：最高派生档位不足 1600px 时给出提示，避免在大屏 / Retina 上发虚
     const maxTier = Math.max(...Object.keys(photo.src).map(Number));
@@ -82,7 +96,7 @@ export async function ingest(request, category, data, groups) {
       await tx.write(groupsPath, groups);
       await validateLibrary();
     });
-    return { id: photo.id, title: photo.title, ...(warning ? { warning } : {}) };
+    return { id: photo.id, title: photo.title, liveStatus, live: !!photo.live, ...(warning ? { warning } : {}) };
   });
 }
 
@@ -108,6 +122,7 @@ function required(value, label, min = 1) {
 export async function mutate(request) {
   const [data, groups] = await load();
   const { action } = request;
+  if (action === 'scan-live') return scan(data, validateLibrary);
   if (action === 'upload') {
     const category = request.category;
     if (!/^[a-z0-9][a-z0-9-]*$/.test(category) || !data.categories.some(({ slug }) => slug === category)) throw new Error('请选择有效的相册。');

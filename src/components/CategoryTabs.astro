@@ -16,6 +16,9 @@ const counts: Record<string, number> = {};
 for (const p of photosData.photos) counts[p.category] = (counts[p.category] || 0) + 1;
 ---
 
+{currentNorm.startsWith('/category/') && (
+  <a class="motion-link timeline-link" href={withBase(currentNorm + '/timeline/')}>本相册时间轴 →</a>
+)}
 <div class="cat-tabs-frame">
 <nav class="cat-tabs" aria-label="照片分类">
   <a
@@ -65,6 +68,7 @@ for (const p of photosData.photos) counts[p.category] = (counts[p.category] || 0
 </script>
 
 <style>
+  .timeline-link { display: inline-block; margin-block: var(--space-3); }
   .cat-tabs-frame { position: relative; }
   .cat-tabs-frame::before,
   .cat-tabs-frame::after {

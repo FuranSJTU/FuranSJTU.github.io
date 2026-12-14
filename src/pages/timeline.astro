@@ -1,0 +1,15 @@
+---
+import Base from '@/layouts/Base.astro';
+import Timeline from '@/components/Timeline.astro';
+import Lightbox from '@/components/Lightbox.astro';
+import data from '@/data/photos.json';
+import type { PhotoEntry } from '@/data/types';
+
+const photos = [...(data.photos as unknown as PhotoEntry[])].sort(
+  (a, b) => b.takenAt.localeCompare(a.takenAt) || a.id.localeCompare(b.id),
+);
+---
+<Base title="时间轴 · 光隙照片集" current="/timeline/" description="按年月回看光隙照片集里的照片。">
+  <Timeline photos={photos} />
+  <Lightbox photos={photos} />
+</Base>

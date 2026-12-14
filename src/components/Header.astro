@@ -136,6 +136,11 @@ const { current = '/' } = Astro.props;
   .site-header__link--active { color: var(--color-text); }
   .site-header__link--active::after { transform: scaleX(1); }
 
+  @media (max-width: 390px) {
+    .site-header__inner, .site-header__nav { gap: var(--space-1); }
+    .site-header__link { padding-inline: var(--space-1); }
+  }
+
   @media (min-width: 768px) {
     .site-header__inner { gap: var(--space-4); }
     .site-header__nav { gap: var(--space-3); }

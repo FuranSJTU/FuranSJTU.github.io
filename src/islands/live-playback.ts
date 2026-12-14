@@ -35,6 +35,12 @@ export function createLivePlayback(media: HTMLElement, layers: HTMLElement) {
     player.className = 'lightbox__live-video';
     player.playsInline = true;
     player.muted = true;
+    player.addEventListener('loadedmetadata', () => {
+      // A landscape crop of a portrait Live Photo should keep the still's frame.
+      if ((player.videoWidth > player.videoHeight) !== (media.clientWidth > media.clientHeight)) {
+        player.style.objectFit = 'cover';
+      }
+    });
     player.src = source;
     player.setAttribute('aria-hidden', 'true');
     player.addEventListener('playing', () => player.classList.add('is-playing'));

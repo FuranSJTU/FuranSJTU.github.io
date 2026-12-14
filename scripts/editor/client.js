@@ -11,6 +11,7 @@ let page = 0;
 let queue = [];
 let busy = false;
 let uploadingPhotos = false;
+let scanningLive = false;
 const objectURLs = new Map();
 
 const groups = () => library.groups[category.value] ?? [];
@@ -170,7 +171,9 @@ function syncControls() {
   $('sel-count').textContent = n ? `已选 ${n} 张` : '';
   for (const id of ['batch-share', 'batch-move', 'batch-group', 'batch-feature', 'batch-unfeature', 'batch-remove']) $(id).disabled = !n || busy;
   $('drag-toggle').textContent = dragMode ? '结束拖拽排序' : '开启拖拽排序';
-  $('start-upload').disabled = !queue.some((q) => q.status === 'pending' || q.status === 'failed') || busy || uploadingPhotos;
+  $('auto-live').disabled = uploadingPhotos || scanningLive;
+  $('scan-live').disabled = uploadingPhotos || scanningLive || busy;
+  $('start-upload').disabled = scanningLive || !queue.some((q) => q.status === 'pending' || q.status === 'failed') || busy || uploadingPhotos;
   $('git-push').disabled = busy;
 }
 
@@ -425,6 +428,20 @@ $('drop').addEventListener('drop', (e) => {
 fileInput.addEventListener('change', () => { addFiles(fileInput.files); fileInput.value = ''; });
 
 const fileStem = (file) => file.name.replace(/\.[^.]+$/, '');
+$('auto-live').addEventListener('change', () => renderQueue());
+$('scan-live').addEventListener('click', async () => {
+  if (scanningLive || uploadingPhotos || busy) return;
+  const status = $('scan-result');
+  scanningLive = true; syncControls();
+  status.textContent = '正在逐张比对，已有实况会保留。扫描期间其他保存操作将排队。';
+  try {
+    const r = await api('/api/library', {action:'scan-live'});
+    status.textContent = `扫描 ${r.scanned} 张，补齐 ${r.added} 张，多个候选 ${r.ambiguous} 张，处理失败 ${r.failed} 张，其余未找到匹配。`;
+    await refresh(); renderAll();
+  } catch (error) { status.textContent = error.message; }
+  finally { scanningLive = false; syncControls(); }
+});
+
 const isLiveMovie = (file) => /\.mov$/i.test(file.name);
 
 async function readLiveFile(file) {
@@ -494,7 +511,7 @@ function renderQueue() {
       : `${(item.file.size / 1024 / 1024).toFixed(1)} MB`;
     const card = el('article', { class: 'card', style: 'cursor:default' },
       preview, dimensions,
-      item.live ? el('small', { text: `实况 · ${item.live.name}` }) : null,
+      el('small', { text: item.live ? `实况 · ${item.live.name}` : item.liveLabel || ($('auto-live').checked ? '添加时自动匹配实况' : '静态照片') }),
       el('input', { value: item.title, placeholder: '标题', 'aria-label': '标题', oninput: (e) => { item.title = e.target.value; } }),
       el('textarea', { value: item.alt, placeholder: '画面描述（可选）', 'aria-label': '画面描述', oninput: (e) => { item.alt = e.target.value; } }),
       el('textarea', { value: item.description, placeholder: '说明（可选）', 'aria-label': '说明', oninput: (e) => { item.description = e.target.value; } }),
@@ -521,7 +538,11 @@ $('start-upload').addEventListener('click', async () => {
     try {
       const image = await readPhotoFile(item.file);
       const live = item.live ? await readLiveFile(item.live) : undefined;
-      const result = await api('/api/library', { action: 'upload', category: target, filename: item.file.name, image, title: item.title, alt: item.alt, description: item.description, group: item.group, live });
+      const result = await api('/api/library', { action: 'upload', category: target, filename: item.file.name, image, title: item.title, alt: item.alt, description: item.description, group: item.group, live, autoLive: $('auto-live').checked });
+      item.liveLabel = result.live ? '实况 · 自动匹配成功' : '静态照片';
+      if (['ambiguous','unavailable','error'].includes(result.liveStatus)) {
+        warnings.push(item.file.name + (result.liveStatus === 'ambiguous' ? '：多个候选，已保留静态照片。' : '：自动配对未完成，已保存静态照片，可稍后重新扫描。'));
+      }
       item.photoId = result.id;
       item.thumbnail = `/photos/${result.id}/w400.webp`;
       item.status = 'done'; ok++;

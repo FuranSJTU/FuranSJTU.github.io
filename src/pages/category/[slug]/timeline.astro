@@ -1,0 +1,37 @@
+---
+/**
+ * 分类静态页（M4 / T4.2）
+ * 每个分类生成独立 URL（/category/<slug>），对搜索引擎与分享友好，
+ * 直接访问、刷新、前进后退均正常，关闭 JS 也能正常跳转与浏览。
+ */
+import Base from '@/layouts/Base.astro';
+import Timeline from '@/components/Timeline.astro';
+import Lightbox from '@/components/Lightbox.astro';
+import { getAlbumSections } from '@/data/album';
+import type { PhotoEntry } from '@/data/types';
+import photosData from '@/data/photos.json';
+
+export function getStaticPaths() {
+  const slugs = new Set(photosData.categories.map((c) => c.slug));
+  // 数据中出现过、但未登记为分类的 slug 也兜底生成（防御）
+  for (const p of photosData.photos) slugs.add(p.category);
+  return [...slugs].map(slug => ({ params: { slug } }));
+}
+
+const slug = Astro.params.slug;
+const category = photosData.categories.find((c) => c.slug === slug);
+const label = category?.label ?? slug;
+const photos = (photosData.photos as unknown as PhotoEntry[])
+  .filter((p) => p.category === slug)
+  .sort((a, b) => b.takenAt.localeCompare(a.takenAt) || a.id.localeCompare(b.id));
+const current = `/category/${slug}/`;
+const sections = getAlbumSections(slug, photos);
+const reflections = Object.fromEntries((sections ?? []).flatMap(({ photos, reflection }) =>
+  reflection?.trim() ? photos.map(({ id }) => [id, reflection]) : [],
+));
+---
+
+<Base title={label + ' · 时间轴'} current={current}>
+  <Timeline photos={photos} label={label} back={current} />
+  <Lightbox photos={photos} reflections={reflections} />
+</Base>

@@ -78,7 +78,8 @@
           "webp": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w4200.webp"
         }
       },
-      "dominantColor": "#816e48"
+      "dominantColor": "#816e48",
+      "live": true
     },
     {
       "id": "disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1",
@@ -118,7 +119,8 @@
           "webp": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w5700.webp"
         }
       },
-      "dominantColor": "#815344"
+      "dominantColor": "#815344",
+      "live": true
     },
     {
       "id": "garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac",
@@ -146,7 +148,8 @@
           "webp": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w1600.webp"
         }
       },
-      "dominantColor": "#6d5847"
+      "dominantColor": "#6d5847",
+      "live": true
     },
     {
       "id": "garden/d3d10bd9-3e54-4022-be12-586b4552a0a5",
@@ -186,7 +189,8 @@
           "webp": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w5700.webp"
         }
       },
-      "dominantColor": "#8e735f"
+      "dominantColor": "#8e735f",
+      "live": true
     },
     {
       "id": "garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601",
@@ -226,7 +230,8 @@
           "webp": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w5700.webp"
         }
       },
-      "dominantColor": "#a87c5f"
+      "dominantColor": "#a87c5f",
+      "live": true
     },
     {
       "id": "disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0",
@@ -267,7 +272,8 @@
         }
       },
       "dominantColor": "#032655",
-      "addedAt": "2026-12-03T13:34:59.918Z"
+      "addedAt": "2026-12-03T13:34:59.918Z",
+      "live": true
     },
     {
       "id": "disney/872c7143-9d58-4db2-9481-5f199a2179cb",
@@ -308,7 +314,8 @@
         }
       },
       "dominantColor": "#02184f",
-      "addedAt": "2026-12-03T13:35:26.685Z"
+      "addedAt": "2026-12-03T13:35:26.685Z",
+      "live": true
     },
     {
       "id": "disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2",
@@ -349,7 +356,8 @@
         }
       },
       "dominantColor": "#7b8495",
-      "addedAt": "2026-12-03T17:15:21.540Z"
+      "addedAt": "2026-12-03T17:15:21.540Z",
+      "live": true
     },
     {
       "id": "disney/719a12ca-aebd-4ded-a51c-a8b1255b35e3",
@@ -415,7 +423,8 @@
         }
       },
       "dominantColor": "#a5a9ae",
-      "addedAt": "2026-12-03T17:15:49.770Z"
+      "addedAt": "2026-12-03T17:15:49.770Z",
+      "live": true
     },
     {
       "id": "disney/e6d938b8-7b8f-46b6-8e09-cc8deec3a916",
@@ -456,7 +465,8 @@
         }
       },
       "dominantColor": "#89868b",
-      "addedAt": "2026-12-03T17:16:35.633Z"
+      "addedAt": "2026-12-03T17:16:35.633Z",
+      "live": true
     },
     {
       "id": "disney/2c54c07b-b971-422f-8f03-03baa613b44a",
@@ -497,7 +507,8 @@
         }
       },
       "dominantColor": "#908b89",
-      "addedAt": "2026-12-03T17:17:00.534Z"
+      "addedAt": "2026-12-03T17:17:00.534Z",
+      "live": true
     },
     {
       "id": "album-mx76yy20/dedd0e63-e470-43e0-83a1-8f38556e1d38",
@@ -538,7 +549,8 @@
         }
       },
       "dominantColor": "#a28672",
-      "addedAt": "2026-12-03T17:19:42.490Z"
+      "addedAt": "2026-12-03T17:19:42.490Z",
+      "live": true
     },
     {
       "id": "album-mx76yy20/63159301-d81a-4ab2-b79b-aebbc9514c1f",
@@ -579,7 +591,8 @@
         }
       },
       "dominantColor": "#8f613e",
-      "addedAt": "2026-12-03T17:20:01.349Z"
+      "addedAt": "2026-12-03T17:20:01.349Z",
+      "live": true
     },
     {
       "id": "album-mx76yy20/767f32ab-c0fc-4885-8a2c-1926213582c2",
@@ -620,7 +633,8 @@
         }
       },
       "dominantColor": "#966d57",
-      "addedAt": "2026-12-03T17:20:18.524Z"
+      "addedAt": "2026-12-03T17:20:18.524Z",
+      "live": true
     },
     {
       "id": "photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e",
@@ -661,7 +675,8 @@
         }
       },
       "dominantColor": "#7389a6",
-      "addedAt": "2026-12-04T09:37:20.003Z"
+      "addedAt": "2026-12-04T09:37:20.003Z",
+      "live": true
     },
     {
       "id": "photography/1d0609ce-6047-4458-b689-784da82085b1",
@@ -702,7 +717,8 @@
         }
       },
       "dominantColor": "#637b9c",
-      "addedAt": "2026-12-04T09:37:31.639Z"
+      "addedAt": "2026-12-04T09:37:31.639Z",
+      "live": true
     },
     {
       "id": "photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee",
@@ -743,7 +759,8 @@
         }
       },
       "dominantColor": "#84888d",
-      "addedAt": "2026-12-04T09:37:57.154Z"
+      "addedAt": "2026-12-04T09:37:57.154Z",
+      "live": true
     },
     {
       "id": "photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3",
@@ -784,7 +801,8 @@
         }
       },
       "dominantColor": "#7a8798",
-      "addedAt": "2026-12-04T09:38:18.640Z"
+      "addedAt": "2026-12-04T09:38:18.640Z",
+      "live": true
     },
     {
       "id": "album-mx76yy20/4c8b6a4d-87ba-42a1-9d10-a5d3e005379e",
@@ -825,7 +843,8 @@
         }
       },
       "dominantColor": "#9d7d54",
-      "addedAt": "2026-12-05T13:42:30.423Z"
+      "addedAt": "2026-12-05T13:42:30.423Z",
+      "live": true
     },
     {
       "id": "album-mx76yy20/ec533838-8e65-47a5-aed7-241a05ed7ac4",
@@ -866,7 +885,8 @@
         }
       },
       "dominantColor": "#a47550",
-      "addedAt": "2026-12-05T13:43:16.798Z"
+      "addedAt": "2026-12-05T13:43:16.798Z",
+      "live": true
     },
     {
       "id": "album-mx76yy20/9d37039c-3203-4b6d-bd78-08bb36975e77",
@@ -907,7 +927,8 @@
         }
       },
       "dominantColor": "#9f7759",
-      "addedAt": "2026-12-05T13:43:45.204Z"
+      "addedAt": "2026-12-05T13:43:45.204Z",
+      "live": true
     },
     {
       "id": "album-mx76yy20/b73a939b-29d8-48d9-b5ee-0b319be04300",
@@ -948,7 +969,8 @@
         }
       },
       "dominantColor": "#996c55",
-      "addedAt": "2026-12-05T13:44:58.907Z"
+      "addedAt": "2026-12-05T13:44:58.907Z",
+      "live": true
     },
     {
       "id": "cycling/16e14bf2-04bc-4f76-ba4f-16de4b65190b",
@@ -1059,8 +1081,8 @@
       "featured": false,
       "takenAt": "2024-01-24",
       "dateSource": "exif",
-      "width": 1024,
-      "height": 768,
+      "width": 4032,
+      "height": 3024,
       "src": {
         "400": {
           "avif": "/photos/travel/c370cde7-f742-4f65-a121-f7a9f956db11/w400.avif",
@@ -1069,6 +1091,22 @@
         "800": {
           "avif": "/photos/travel/c370cde7-f742-4f65-a121-f7a9f956db11/w800.avif",
           "webp": "/photos/travel/c370cde7-f742-4f65-a121-f7a9f956db11/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/c370cde7-f742-4f65-a121-f7a9f956db11/w1200.avif",
+          "webp": "/photos/travel/c370cde7-f742-4f65-a121-f7a9f956db11/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/c370cde7-f742-4f65-a121-f7a9f956db11/w1600.avif",
+          "webp": "/photos/travel/c370cde7-f742-4f65-a121-f7a9f956db11/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/c370cde7-f742-4f65-a121-f7a9f956db11/w2400.avif",
+          "webp": "/photos/travel/c370cde7-f742-4f65-a121-f7a9f956db11/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/travel/c370cde7-f742-4f65-a121-f7a9f956db11/w4000.avif",
+          "webp": "/photos/travel/c370cde7-f742-4f65-a121-f7a9f956db11/w4000.webp"
         }
       },
       "dominantColor": "#686267",
@@ -1085,8 +1123,8 @@
       "featured": true,
       "takenAt": "2024-01-24",
       "dateSource": "exif",
-      "width": 1024,
-      "height": 768,
+      "width": 4032,
+      "height": 3024,
       "src": {
         "400": {
           "avif": "/photos/travel/8f870b86-ce99-4be7-b1f0-6a1123f76969/w400.avif",
@@ -1095,11 +1133,28 @@
         "800": {
           "avif": "/photos/travel/8f870b86-ce99-4be7-b1f0-6a1123f76969/w800.avif",
           "webp": "/photos/travel/8f870b86-ce99-4be7-b1f0-6a1123f76969/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/8f870b86-ce99-4be7-b1f0-6a1123f76969/w1200.avif",
+          "webp": "/photos/travel/8f870b86-ce99-4be7-b1f0-6a1123f76969/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/8f870b86-ce99-4be7-b1f0-6a1123f76969/w1600.avif",
+          "webp": "/photos/travel/8f870b86-ce99-4be7-b1f0-6a1123f76969/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/8f870b86-ce99-4be7-b1f0-6a1123f76969/w2400.avif",
+          "webp": "/photos/travel/8f870b86-ce99-4be7-b1f0-6a1123f76969/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/travel/8f870b86-ce99-4be7-b1f0-6a1123f76969/w4000.avif",
+          "webp": "/photos/travel/8f870b86-ce99-4be7-b1f0-6a1123f76969/w4000.webp"
         }
       },
       "dominantColor": "#5f81ab",
       "addedAt": "2026-12-05T13:56:14.464Z",
-      "order": 0
+      "order": 0,
+      "live": true
     },
     {
       "id": "travel/2afe9140-b9f9-4f8b-83ad-dcc8f58cab85",
@@ -1111,12 +1166,32 @@
       "featured": true,
       "takenAt": "2024-01-24",
       "dateSource": "exif",
-      "width": 768,
-      "height": 1024,
+      "width": 3024,
+      "height": 4032,
       "src": {
         "400": {
           "avif": "/photos/travel/2afe9140-b9f9-4f8b-83ad-dcc8f58cab85/w400.avif",
           "webp": "/photos/travel/2afe9140-b9f9-4f8b-83ad-dcc8f58cab85/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/2afe9140-b9f9-4f8b-83ad-dcc8f58cab85/w800.avif",
+          "webp": "/photos/travel/2afe9140-b9f9-4f8b-83ad-dcc8f58cab85/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/2afe9140-b9f9-4f8b-83ad-dcc8f58cab85/w1200.avif",
+          "webp": "/photos/travel/2afe9140-b9f9-4f8b-83ad-dcc8f58cab85/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/2afe9140-b9f9-4f8b-83ad-dcc8f58cab85/w1600.avif",
+          "webp": "/photos/travel/2afe9140-b9f9-4f8b-83ad-dcc8f58cab85/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/2afe9140-b9f9-4f8b-83ad-dcc8f58cab85/w2400.avif",
+          "webp": "/photos/travel/2afe9140-b9f9-4f8b-83ad-dcc8f58cab85/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/travel/2afe9140-b9f9-4f8b-83ad-dcc8f58cab85/w3000.avif",
+          "webp": "/photos/travel/2afe9140-b9f9-4f8b-83ad-dcc8f58cab85/w3000.webp"
         }
       },
       "dominantColor": "#546a85",
@@ -1133,8 +1208,8 @@
       "featured": false,
       "takenAt": "2024-01-24",
       "dateSource": "exif",
-      "width": 1536,
-      "height": 2048,
+      "width": 3024,
+      "height": 4032,
       "src": {
         "400": {
           "avif": "/photos/travel/ddef697d-cf55-4b8d-a7d8-4e979739349e/w400.avif",
@@ -1147,9 +1222,21 @@
         "1200": {
           "avif": "/photos/travel/ddef697d-cf55-4b8d-a7d8-4e979739349e/w1200.avif",
           "webp": "/photos/travel/ddef697d-cf55-4b8d-a7d8-4e979739349e/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/ddef697d-cf55-4b8d-a7d8-4e979739349e/w1600.avif",
+          "webp": "/photos/travel/ddef697d-cf55-4b8d-a7d8-4e979739349e/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/ddef697d-cf55-4b8d-a7d8-4e979739349e/w2400.avif",
+          "webp": "/photos/travel/ddef697d-cf55-4b8d-a7d8-4e979739349e/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/travel/ddef697d-cf55-4b8d-a7d8-4e979739349e/w3000.avif",
+          "webp": "/photos/travel/ddef697d-cf55-4b8d-a7d8-4e979739349e/w3000.webp"
         }
       },
-      "dominantColor": "#607b99",
+      "dominantColor": "#617b9a",
       "addedAt": "2026-12-05T13:56:20.028Z",
       "order": 1
     },
@@ -1163,8 +1250,8 @@
       "featured": false,
       "takenAt": "2024-01-24",
       "dateSource": "exif",
-      "width": 1536,
-      "height": 2048,
+      "width": 3024,
+      "height": 4032,
       "src": {
         "400": {
           "avif": "/photos/travel/d5e4105a-350c-43da-9316-aaf182268aaa/w400.avif",
@@ -1177,6 +1264,18 @@
         "1200": {
           "avif": "/photos/travel/d5e4105a-350c-43da-9316-aaf182268aaa/w1200.avif",
           "webp": "/photos/travel/d5e4105a-350c-43da-9316-aaf182268aaa/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/d5e4105a-350c-43da-9316-aaf182268aaa/w1600.avif",
+          "webp": "/photos/travel/d5e4105a-350c-43da-9316-aaf182268aaa/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/d5e4105a-350c-43da-9316-aaf182268aaa/w2400.avif",
+          "webp": "/photos/travel/d5e4105a-350c-43da-9316-aaf182268aaa/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/travel/d5e4105a-350c-43da-9316-aaf182268aaa/w3000.avif",
+          "webp": "/photos/travel/d5e4105a-350c-43da-9316-aaf182268aaa/w3000.webp"
         }
       },
       "dominantColor": "#61758d",
@@ -1193,8 +1292,8 @@
       "featured": false,
       "takenAt": "2026-09-17",
       "dateSource": "exif",
-      "width": 1024,
-      "height": 768,
+      "width": 5712,
+      "height": 4284,
       "src": {
         "400": {
           "avif": "/photos/crafts/8d07388f-aa7c-434b-b497-1ef875585db8/w400.avif",
@@ -1203,10 +1302,27 @@
         "800": {
           "avif": "/photos/crafts/8d07388f-aa7c-434b-b497-1ef875585db8/w800.avif",
           "webp": "/photos/crafts/8d07388f-aa7c-434b-b497-1ef875585db8/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/8d07388f-aa7c-434b-b497-1ef875585db8/w1200.avif",
+          "webp": "/photos/crafts/8d07388f-aa7c-434b-b497-1ef875585db8/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/8d07388f-aa7c-434b-b497-1ef875585db8/w1600.avif",
+          "webp": "/photos/crafts/8d07388f-aa7c-434b-b497-1ef875585db8/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/8d07388f-aa7c-434b-b497-1ef875585db8/w2400.avif",
+          "webp": "/photos/crafts/8d07388f-aa7c-434b-b497-1ef875585db8/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/crafts/8d07388f-aa7c-434b-b497-1ef875585db8/w5700.avif",
+          "webp": "/photos/crafts/8d07388f-aa7c-434b-b497-1ef875585db8/w5700.webp"
         }
       },
-      "dominantColor": "#6a8479",
-      "addedAt": "2026-12-12T15:35:05.571Z"
+      "dominantColor": "#6a837a",
+      "addedAt": "2026-12-12T15:35:05.571Z",
+      "live": true
     },
     {
       "id": "crafts/a734acbf-780d-4576-b2af-6f3751dd7339",
@@ -1218,8 +1334,8 @@
       "featured": false,
       "takenAt": "2026-09-18",
       "dateSource": "exif",
-      "width": 1024,
-      "height": 768,
+      "width": 5712,
+      "height": 4284,
       "src": {
         "400": {
           "avif": "/photos/crafts/a734acbf-780d-4576-b2af-6f3751dd7339/w400.avif",
@@ -1228,10 +1344,27 @@
         "800": {
           "avif": "/photos/crafts/a734acbf-780d-4576-b2af-6f3751dd7339/w800.avif",
           "webp": "/photos/crafts/a734acbf-780d-4576-b2af-6f3751dd7339/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/crafts/a734acbf-780d-4576-b2af-6f3751dd7339/w1200.avif",
+          "webp": "/photos/crafts/a734acbf-780d-4576-b2af-6f3751dd7339/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/a734acbf-780d-4576-b2af-6f3751dd7339/w1600.avif",
+          "webp": "/photos/crafts/a734acbf-780d-4576-b2af-6f3751dd7339/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/crafts/a734acbf-780d-4576-b2af-6f3751dd7339/w2400.avif",
+          "webp": "/photos/crafts/a734acbf-780d-4576-b2af-6f3751dd7339/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/crafts/a734acbf-780d-4576-b2af-6f3751dd7339/w5700.avif",
+          "webp": "/photos/crafts/a734acbf-780d-4576-b2af-6f3751dd7339/w5700.webp"
         }
       },
-      "dominantColor": "#678279",
-      "addedAt": "2026-12-12T15:35:06.646Z"
+      "dominantColor": "#67827a",
+      "addedAt": "2026-12-12T15:35:06.646Z",
+      "live": true
     },
     {
       "id": "crafts/a55912e4-a37c-4468-83ab-8dcf4fe833e4",
@@ -1272,7 +1405,8 @@
         }
       },
       "dominantColor": "#4b8992",
-      "addedAt": "2026-12-12T15:35:27.669Z"
+      "addedAt": "2026-12-12T15:35:27.669Z",
+      "live": true
     },
     {
       "id": "crafts/8aaf3032-85e9-4098-85c6-e40dbfc625ad",
@@ -1313,7 +1447,8 @@
         }
       },
       "dominantColor": "#36909c",
-      "addedAt": "2026-12-12T15:35:50.158Z"
+      "addedAt": "2026-12-12T15:35:50.158Z",
+      "live": true
     },
     {
       "id": "disney/688051e1-de71-4802-9a0b-896ba9bf6fff",
@@ -1325,8 +1460,8 @@
       "featured": false,
       "takenAt": "2026-12-12",
       "dateSource": "exif",
-      "width": 2048,
-      "height": 1536,
+      "width": 4032,
+      "height": 3024,
       "src": {
         "400": {
           "avif": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w400.avif",
@@ -1343,10 +1478,19 @@
         "1600": {
           "avif": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w1600.avif",
           "webp": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w2400.avif",
+          "webp": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w2400.webp"
+        },
+        "4000": {
+          "avif": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w4000.avif",
+          "webp": "/photos/disney/688051e1-de71-4802-9a0b-896ba9bf6fff/w4000.webp"
         }
       },
-      "dominantColor": "#a7a09c",
-      "addedAt": "2026-12-12T15:46:33.359Z"
+      "dominantColor": "#a8a09d",
+      "addedAt": "2026-12-12T15:46:33.359Z",
+      "live": true
     },
     {
       "id": "disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa",
@@ -1358,8 +1502,8 @@
       "featured": false,
       "takenAt": "2026-12-12",
       "dateSource": "exif",
-      "width": 2048,
-      "height": 1536,
+      "width": 5712,
+      "height": 4284,
       "src": {
         "400": {
           "avif": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w400.avif",
@@ -1376,9 +1520,17 @@
         "1600": {
           "avif": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w1600.avif",
           "webp": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w2400.avif",
+          "webp": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w5700.avif",
+          "webp": "/photos/disney/6e52f4aa-cefa-487a-aba1-c43b5a638faa/w5700.webp"
         }
       },
-      "dominantColor": "#4c3f36",
+      "dominantColor": "#4c3f37",
       "addedAt": "2026-12-12T15:46:37.658Z"
     },
     {
@@ -1391,8 +1543,8 @@
       "featured": true,
       "takenAt": "2026-12-12",
       "dateSource": "exif",
-      "width": 2048,
-      "height": 1536,
+      "width": 5712,
+      "height": 4284,
       "src": {
         "400": {
           "avif": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w400.avif",
@@ -1409,10 +1561,19 @@
         "1600": {
           "avif": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w1600.avif",
           "webp": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w2400.avif",
+          "webp": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w5700.avif",
+          "webp": "/photos/disney/1a0ba3ac-78a6-486b-aab0-d515887752c9/w5700.webp"
         }
       },
-      "dominantColor": "#261d15",
-      "addedAt": "2026-12-12T15:46:41.254Z"
+      "dominantColor": "#271d15",
+      "addedAt": "2026-12-12T15:46:41.254Z",
+      "live": true
     },
     {
       "id": "crafts/e602d1f5-efe1-48a6-9a4c-9c7bc2b7ba15",
@@ -1453,7 +1614,8 @@
         }
       },
       "dominantColor": "#68acaa",
-      "addedAt": "2026-12-12T15:50:26.792Z"
+      "addedAt": "2026-12-12T15:50:26.792Z",
+      "live": true
     },
     {
       "id": "garden/b2156a8e-d5fb-44fc-bf86-13c3cd3451a9",
@@ -1494,7 +1656,8 @@
         }
       },
       "dominantColor": "#525766",
-      "addedAt": "2026-12-12T16:18:36.494Z"
+      "addedAt": "2026-12-12T16:18:36.494Z",
+      "live": true
     },
     {
       "id": "garden/fb101731-9d20-4aa4-8981-c93cdb5f1f5d",
@@ -1535,7 +1698,8 @@
         }
       },
       "dominantColor": "#78624b",
-      "addedAt": "2026-12-12T16:18:59.922Z"
+      "addedAt": "2026-12-12T16:18:59.922Z",
+      "live": true
     },
     {
       "id": "garden/c09c8186-8b1b-4840-b0a9-3e006375cad6",
@@ -1609,7 +1773,8 @@
         }
       },
       "dominantColor": "#897558",
-      "addedAt": "2026-12-12T16:27:03.546Z"
+      "addedAt": "2026-12-12T16:27:03.546Z",
+      "live": true
     },
     {
       "id": "garden/a6183672-dae0-4ad0-ba99-2914e49d5adc",
@@ -1650,7 +1815,8 @@
         }
       },
       "dominantColor": "#757270",
-      "addedAt": "2026-12-12T16:27:14.671Z"
+      "addedAt": "2026-12-12T16:27:14.671Z",
+      "live": true
     },
     {
       "id": "garden/700e0027-3590-43cb-aadb-a35dfa8f3dd0",
@@ -1691,7 +1857,8 @@
         }
       },
       "dominantColor": "#857269",
-      "addedAt": "2026-12-12T16:27:33.162Z"
+      "addedAt": "2026-12-12T16:27:33.162Z",
+      "live": true
     },
     {
       "id": "garden/1227479a-00f5-4b43-893c-3fe979a6fe87",
@@ -1732,7 +1899,8 @@
         }
       },
       "dominantColor": "#857269",
-      "addedAt": "2026-12-12T16:28:42.983Z"
+      "addedAt": "2026-12-12T16:28:42.983Z",
+      "live": true
     },
     {
       "id": "travel/c7d5b379-d6a7-436c-a6c5-7889ee6ab06f",
@@ -1774,7 +1942,8 @@
       },
       "dominantColor": "#7e8891",
       "addedAt": "2026-12-12T16:30:17.616Z",
-      "order": 5
+      "order": 5,
+      "live": true
     },
     {
       "id": "travel/aa2d4d45-4ee9-479f-802f-476db3c22161",
@@ -1816,7 +1985,8 @@
       },
       "dominantColor": "#8e8c8a",
       "addedAt": "2026-12-12T16:31:33.988Z",
-      "order": 10
+      "order": 10,
+      "live": true
     },
     {
       "id": "travel/fbf53c60-2289-4151-ad23-f6417b656f18",
@@ -1858,7 +2028,8 @@
       },
       "dominantColor": "#a59e98",
       "addedAt": "2026-12-12T16:32:44.714Z",
-      "order": 12
+      "order": 12,
+      "live": true
     },
     {
       "id": "travel/841c220d-d6c7-4144-80a3-66522372ed8e",
@@ -1900,7 +2071,8 @@
       },
       "dominantColor": "#857e7d",
       "addedAt": "2026-12-12T16:33:30.473Z",
-      "order": 8
+      "order": 8,
+      "live": true
     },
     {
       "id": "travel/b1b5fab2-4e59-4fcd-9ac1-3aa902927b43",
@@ -1942,7 +2114,8 @@
       },
       "dominantColor": "#92877a",
       "addedAt": "2026-12-12T16:34:17.029Z",
-      "order": 7
+      "order": 7,
+      "live": true
     },
     {
       "id": "travel/a9c3fa73-73c3-4e73-82f2-199ef42dcecc",
@@ -1984,7 +2157,8 @@
       },
       "dominantColor": "#979ca1",
       "addedAt": "2026-12-12T16:34:50.300Z",
-      "order": 9
+      "order": 9,
+      "live": true
     },
     {
       "id": "travel/d2fcaabf-8114-4461-ae1c-a85592bf9595",
@@ -2026,7 +2200,8 @@
       },
       "dominantColor": "#6e8396",
       "addedAt": "2026-12-12T16:36:01.384Z",
-      "order": 6
+      "order": 6,
+      "live": true
     },
     {
       "id": "garden/327444c8-d425-4c13-a19c-67179a0b2a8c",
@@ -2067,7 +2242,8 @@
         }
       },
       "dominantColor": "#717076",
-      "addedAt": "2026-12-12T16:38:18.163Z"
+      "addedAt": "2026-12-12T16:38:18.163Z",
+      "live": true
     },
     {
       "id": "travel/7511c1fb-be66-49c4-ba18-2eef269c0368",
@@ -2149,7 +2325,8 @@
         }
       },
       "dominantColor": "#686e67",
-      "addedAt": "2026-12-12T16:59:09.318Z"
+      "addedAt": "2026-12-12T16:59:09.318Z",
+      "live": true
     },
     {
       "id": "travel/fae2cabe-8152-4859-947b-061f2b3b3028",
@@ -2190,7 +2367,8 @@
         }
       },
       "dominantColor": "#7a8790",
-      "addedAt": "2026-12-12T16:59:12.952Z"
+      "addedAt": "2026-12-12T16:59:12.952Z",
+      "live": true
     },
     {
       "id": "travel/ff1762f5-63f3-486d-86d8-0359e513bd2d",
@@ -2231,7 +2409,8 @@
         }
       },
       "dominantColor": "#798c9d",
-      "addedAt": "2026-12-12T16:59:15.887Z"
+      "addedAt": "2026-12-12T16:59:15.887Z",
+      "live": true
     },
     {
       "id": "travel/51fcc8ee-f4b5-4e7b-9905-2455ae4a5a61",
@@ -2272,7 +2451,8 @@
         }
       },
       "dominantColor": "#828c90",
-      "addedAt": "2026-12-12T16:59:19.523Z"
+      "addedAt": "2026-12-12T16:59:19.523Z",
+      "live": true
     },
     {
       "id": "travel/a18f5042-81cc-4184-ab33-64dd6741032b",
@@ -2313,7 +2493,8 @@
         }
       },
       "dominantColor": "#868471",
-      "addedAt": "2026-12-12T16:59:24.635Z"
+      "addedAt": "2026-12-12T16:59:24.635Z",
+      "live": true
     },
     {
       "id": "travel/e2ef8c97-a8f8-4ef7-b262-0bde19b3179f",
@@ -2325,15 +2506,35 @@
       "featured": false,
       "takenAt": "2026-12-12",
       "dateSource": "mtime",
-      "width": 768,
-      "height": 1024,
+      "width": 3024,
+      "height": 4032,
       "src": {
         "400": {
           "avif": "/photos/travel/e2ef8c97-a8f8-4ef7-b262-0bde19b3179f/w400.avif",
           "webp": "/photos/travel/e2ef8c97-a8f8-4ef7-b262-0bde19b3179f/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/e2ef8c97-a8f8-4ef7-b262-0bde19b3179f/w800.avif",
+          "webp": "/photos/travel/e2ef8c97-a8f8-4ef7-b262-0bde19b3179f/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/e2ef8c97-a8f8-4ef7-b262-0bde19b3179f/w1200.avif",
+          "webp": "/photos/travel/e2ef8c97-a8f8-4ef7-b262-0bde19b3179f/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/e2ef8c97-a8f8-4ef7-b262-0bde19b3179f/w1600.avif",
+          "webp": "/photos/travel/e2ef8c97-a8f8-4ef7-b262-0bde19b3179f/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/e2ef8c97-a8f8-4ef7-b262-0bde19b3179f/w2400.avif",
+          "webp": "/photos/travel/e2ef8c97-a8f8-4ef7-b262-0bde19b3179f/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/travel/e2ef8c97-a8f8-4ef7-b262-0bde19b3179f/w3000.avif",
+          "webp": "/photos/travel/e2ef8c97-a8f8-4ef7-b262-0bde19b3179f/w3000.webp"
         }
       },
-      "dominantColor": "#7f8593",
+      "dominantColor": "#7f8693",
       "addedAt": "2026-12-12T17:00:46.836Z"
     },
     {
@@ -2375,7 +2576,8 @@
         }
       },
       "dominantColor": "#938c84",
-      "addedAt": "2026-12-12T17:14:27.117Z"
+      "addedAt": "2026-12-12T17:14:27.117Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/20bf8aef-87a5-456a-8322-d076a8480c06",
@@ -2416,7 +2618,8 @@
         }
       },
       "dominantColor": "#8b7d80",
-      "addedAt": "2026-12-12T17:14:29.888Z"
+      "addedAt": "2026-12-12T17:14:29.888Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/ddd1686e-05be-45a6-a93b-3ac2ef9902f3",
@@ -2457,7 +2660,8 @@
         }
       },
       "dominantColor": "#777e83",
-      "addedAt": "2026-12-12T17:14:34.239Z"
+      "addedAt": "2026-12-12T17:14:34.239Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/3ad90c7b-2131-4f8b-8045-2e02dad46cb9",
@@ -2498,7 +2702,8 @@
         }
       },
       "dominantColor": "#6f6151",
-      "addedAt": "2026-12-12T17:14:37.577Z"
+      "addedAt": "2026-12-12T17:14:37.577Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/04ef41da-4cde-4dee-8f68-9fab87940789",
@@ -2539,7 +2744,8 @@
         }
       },
       "dominantColor": "#9b8e7c",
-      "addedAt": "2026-12-12T17:14:41.015Z"
+      "addedAt": "2026-12-12T17:14:41.015Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/25cc29fe-7a80-4f71-bc3f-fc9c6312d49d",
@@ -2621,7 +2827,8 @@
         }
       },
       "dominantColor": "#88937b",
-      "addedAt": "2026-12-12T17:14:48.895Z"
+      "addedAt": "2026-12-12T17:14:48.895Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/eab185e5-97d9-4c04-bad4-bb35197c91f0",
@@ -2662,7 +2869,8 @@
         }
       },
       "dominantColor": "#899074",
-      "addedAt": "2026-12-12T17:14:54.170Z"
+      "addedAt": "2026-12-12T17:14:54.170Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/8f4767e6-6274-4a63-9938-f6264afe05f6",
@@ -2744,7 +2952,8 @@
         }
       },
       "dominantColor": "#6d5d4b",
-      "addedAt": "2026-12-12T17:15:03.640Z"
+      "addedAt": "2026-12-12T17:15:03.640Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/ad054bbb-488d-4cb7-bcb5-4c872d83a8dd",
@@ -2785,7 +2994,8 @@
         }
       },
       "dominantColor": "#6e5d4c",
-      "addedAt": "2026-12-12T17:15:07.584Z"
+      "addedAt": "2026-12-12T17:15:07.584Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/974e7c56-1ef6-4e78-9bc3-6e53eca5fae5",
@@ -2826,7 +3036,8 @@
         }
       },
       "dominantColor": "#8b917b",
-      "addedAt": "2026-12-12T17:15:12.035Z"
+      "addedAt": "2026-12-12T17:15:12.035Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/33307db9-03e3-4d39-a66f-fb221fd092d2",
@@ -2867,7 +3078,8 @@
         }
       },
       "dominantColor": "#6d8470",
-      "addedAt": "2026-12-12T17:15:16.746Z"
+      "addedAt": "2026-12-12T17:15:16.746Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/d1ed3a29-6647-4035-a122-63093d275a6a",
@@ -2908,7 +3120,8 @@
         }
       },
       "dominantColor": "#3c3822",
-      "addedAt": "2026-12-12T17:15:20.973Z"
+      "addedAt": "2026-12-12T17:15:20.973Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/16934675-e15e-408c-af99-53022c499f93",
@@ -2949,7 +3162,8 @@
         }
       },
       "dominantColor": "#366068",
-      "addedAt": "2026-12-12T17:15:25.039Z"
+      "addedAt": "2026-12-12T17:15:25.039Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/cfceb2de-8ab4-4014-982c-9102219e066e",
@@ -2990,7 +3204,8 @@
         }
       },
       "dominantColor": "#687278",
-      "addedAt": "2026-12-12T17:15:29.096Z"
+      "addedAt": "2026-12-12T17:15:29.096Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/bdb7e1ac-c8ce-404a-9e96-a85ae497d7ef",
@@ -3031,7 +3246,8 @@
         }
       },
       "dominantColor": "#858377",
-      "addedAt": "2026-12-12T17:15:33.426Z"
+      "addedAt": "2026-12-12T17:15:33.426Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/12c20dbc-63ea-445f-a382-3ae36246677b",
@@ -3072,7 +3288,8 @@
         }
       },
       "dominantColor": "#53798e",
-      "addedAt": "2026-12-12T17:15:37.715Z"
+      "addedAt": "2026-12-12T17:15:37.715Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/57c530c5-c397-4bba-a6fe-adc469579caa",
@@ -3113,7 +3330,8 @@
         }
       },
       "dominantColor": "#738360",
-      "addedAt": "2026-12-12T17:15:42.696Z"
+      "addedAt": "2026-12-12T17:15:42.696Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/88bc7834-085f-4e2b-b2b0-5cbfd016d1d0",
@@ -3154,7 +3372,8 @@
         }
       },
       "dominantColor": "#727a77",
-      "addedAt": "2026-12-12T17:15:45.864Z"
+      "addedAt": "2026-12-12T17:15:45.864Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/9f4c549a-897a-4db2-8740-8cac844e7015",
@@ -3195,7 +3414,8 @@
         }
       },
       "dominantColor": "#70836d",
-      "addedAt": "2026-12-12T17:15:49.872Z"
+      "addedAt": "2026-12-12T17:15:49.872Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/6ff69716-be23-4c59-87b8-e0d1c000bace",
@@ -3236,7 +3456,8 @@
         }
       },
       "dominantColor": "#58674a",
-      "addedAt": "2026-12-12T17:15:56.099Z"
+      "addedAt": "2026-12-12T17:15:56.099Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/098402e3-303e-43c0-8908-9fade92769c6",
@@ -3277,7 +3498,8 @@
         }
       },
       "dominantColor": "#728a70",
-      "addedAt": "2026-12-12T17:16:01.166Z"
+      "addedAt": "2026-12-12T17:16:01.166Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/dfbe99c2-95e8-450a-8652-d9656c48e434",
@@ -3318,7 +3540,8 @@
         }
       },
       "dominantColor": "#738982",
-      "addedAt": "2026-12-12T17:16:06.697Z"
+      "addedAt": "2026-12-12T17:16:06.697Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/f0d6c5f7-ee47-4c18-b1b3-7eb5d3817927",
@@ -3359,7 +3582,8 @@
         }
       },
       "dominantColor": "#7e7a6a",
-      "addedAt": "2026-12-12T17:16:09.598Z"
+      "addedAt": "2026-12-12T17:16:09.598Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/1e137f82-331a-45de-b3b0-be12800fea41",
@@ -3400,7 +3624,8 @@
         }
       },
       "dominantColor": "#767b67",
-      "addedAt": "2026-12-12T17:16:12.641Z"
+      "addedAt": "2026-12-12T17:16:12.641Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/2a200106-5f96-4615-ae09-97682990bcbf",
@@ -3433,7 +3658,8 @@
         }
       },
       "dominantColor": "#7b6751",
-      "addedAt": "2026-12-12T17:16:14.402Z"
+      "addedAt": "2026-12-12T17:16:14.402Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/bb8d3c6e-4bc4-41ab-a59e-059248d05b33",
@@ -3474,7 +3700,8 @@
         }
       },
       "dominantColor": "#6f7b5b",
-      "addedAt": "2026-12-12T17:16:20.381Z"
+      "addedAt": "2026-12-12T17:16:20.381Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/cdee0c05-2757-494a-aa24-b96b7ad58286",
@@ -3515,7 +3742,8 @@
         }
       },
       "dominantColor": "#4e736c",
-      "addedAt": "2026-12-12T17:16:24.810Z"
+      "addedAt": "2026-12-12T17:16:24.810Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/c7762fbb-b77e-4d7a-985e-8b8bb10e8e08",
@@ -3556,7 +3784,8 @@
         }
       },
       "dominantColor": "#648276",
-      "addedAt": "2026-12-12T17:16:28.710Z"
+      "addedAt": "2026-12-12T17:16:28.710Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/5768573b-5678-4545-b7ae-e9349df60f9e",
@@ -3597,7 +3826,8 @@
         }
       },
       "dominantColor": "#767157",
-      "addedAt": "2026-12-12T17:16:34.911Z"
+      "addedAt": "2026-12-12T17:16:34.911Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/45b59079-712e-4e08-8e86-981333962688",
@@ -3638,7 +3868,8 @@
         }
       },
       "dominantColor": "#796a57",
-      "addedAt": "2026-12-12T17:16:38.983Z"
+      "addedAt": "2026-12-12T17:16:38.983Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/420f7a76-a39c-4a8a-bc70-a7b800cf2142",
@@ -3679,7 +3910,8 @@
         }
       },
       "dominantColor": "#7e8575",
-      "addedAt": "2026-12-12T17:16:43.620Z"
+      "addedAt": "2026-12-12T17:16:43.620Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/bac6ddf4-82a1-427d-8a42-c3a5f37005a3",
@@ -3720,7 +3952,8 @@
         }
       },
       "dominantColor": "#888781",
-      "addedAt": "2026-12-12T17:16:47.931Z"
+      "addedAt": "2026-12-12T17:16:47.931Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/a010558c-8e18-4d10-8826-da4a6425718d",
@@ -3761,7 +3994,8 @@
         }
       },
       "dominantColor": "#818b91",
-      "addedAt": "2026-12-12T17:16:53.791Z"
+      "addedAt": "2026-12-12T17:16:53.791Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/37a1fce8-27b5-4bfa-8db7-48483e586d03",
@@ -3802,7 +4036,8 @@
         }
       },
       "dominantColor": "#755b41",
-      "addedAt": "2026-12-12T17:16:57.535Z"
+      "addedAt": "2026-12-12T17:16:57.535Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/cdee1fac-21ee-400c-adee-9091559d67f0",
@@ -3843,7 +4078,8 @@
         }
       },
       "dominantColor": "#74856d",
-      "addedAt": "2026-12-12T17:17:01.950Z"
+      "addedAt": "2026-12-12T17:17:01.950Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/446243da-7fb5-44a2-a61e-58f93e18b5d0",
@@ -3884,7 +4120,8 @@
         }
       },
       "dominantColor": "#8f7a61",
-      "addedAt": "2026-12-12T17:17:07.867Z"
+      "addedAt": "2026-12-12T17:17:07.867Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/fc3351dd-e64d-49bb-89c7-ef8ade68e2bf",
@@ -3925,7 +4162,8 @@
         }
       },
       "dominantColor": "#5b6063",
-      "addedAt": "2026-12-12T17:17:12.631Z"
+      "addedAt": "2026-12-12T17:17:12.631Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/ed593651-d965-497e-85c2-bc5adf3921ba",
@@ -3966,7 +4204,8 @@
         }
       },
       "dominantColor": "#70876d",
-      "addedAt": "2026-12-12T17:17:17.279Z"
+      "addedAt": "2026-12-12T17:17:17.279Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/dc09b3d2-21ff-4297-a624-9820ef07a339",
@@ -4048,7 +4287,8 @@
         }
       },
       "dominantColor": "#5d8480",
-      "addedAt": "2026-12-12T17:17:26.482Z"
+      "addedAt": "2026-12-12T17:17:26.482Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/972e9b1c-3389-49e5-8fb7-6969d11ba28d",
@@ -4089,7 +4329,8 @@
         }
       },
       "dominantColor": "#616a4c",
-      "addedAt": "2026-12-12T17:17:30.395Z"
+      "addedAt": "2026-12-12T17:17:30.395Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/3b4c3c8d-0291-4403-b2bd-5b1ffdf248f7",
@@ -4130,7 +4371,8 @@
         }
       },
       "dominantColor": "#697368",
-      "addedAt": "2026-12-12T17:17:36.979Z"
+      "addedAt": "2026-12-12T17:17:36.979Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/4fc26960-e614-4968-96c4-f18c3204fc41",
@@ -4171,7 +4413,8 @@
         }
       },
       "dominantColor": "#5a785d",
-      "addedAt": "2026-12-12T17:17:43.145Z"
+      "addedAt": "2026-12-12T17:17:43.145Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/64003d77-7e3b-4635-8cbd-0e6ee632e932",
@@ -4212,7 +4455,8 @@
         }
       },
       "dominantColor": "#687673",
-      "addedAt": "2026-12-12T17:17:49.017Z"
+      "addedAt": "2026-12-12T17:17:49.017Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/68bd525d-e5d5-4323-80f1-e9ab76ac9668",
@@ -4253,7 +4497,8 @@
         }
       },
       "dominantColor": "#7d7a4f",
-      "addedAt": "2026-12-12T17:17:54.760Z"
+      "addedAt": "2026-12-12T17:17:54.760Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/27c908a4-8cc0-43e0-9229-acc58a02c01c",
@@ -4294,7 +4539,8 @@
         }
       },
       "dominantColor": "#7d8962",
-      "addedAt": "2026-12-12T17:18:00.409Z"
+      "addedAt": "2026-12-12T17:18:00.409Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/d942e97c-5723-41b7-b5e7-c32b0482bddb",
@@ -4335,7 +4581,8 @@
         }
       },
       "dominantColor": "#757b63",
-      "addedAt": "2026-12-12T17:18:05.908Z"
+      "addedAt": "2026-12-12T17:18:05.908Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/db040561-64c0-4dd9-ae3e-f592a0e27f2d",
@@ -4376,7 +4623,8 @@
         }
       },
       "dominantColor": "#75736c",
-      "addedAt": "2026-12-12T17:18:12.305Z"
+      "addedAt": "2026-12-12T17:18:12.305Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/750f96c7-31da-4120-9791-59e4e11045f5",
@@ -4417,7 +4665,8 @@
         }
       },
       "dominantColor": "#898a6a",
-      "addedAt": "2026-12-12T17:18:17.345Z"
+      "addedAt": "2026-12-12T17:18:17.345Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/dab55700-dcb1-4bf8-b207-ad0063eeb0d8",
@@ -4458,7 +4707,8 @@
         }
       },
       "dominantColor": "#7f8380",
-      "addedAt": "2026-12-12T17:18:22.532Z"
+      "addedAt": "2026-12-12T17:18:22.532Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/858edbb7-74fe-4748-9806-a19cd857205c",
@@ -4499,7 +4749,8 @@
         }
       },
       "dominantColor": "#839954",
-      "addedAt": "2026-12-12T17:18:26.088Z"
+      "addedAt": "2026-12-12T17:18:26.088Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/205817d7-bdc2-4b3d-89c1-0d47affbdc05",
@@ -4540,7 +4791,8 @@
         }
       },
       "dominantColor": "#71734c",
-      "addedAt": "2026-12-12T17:18:32.746Z"
+      "addedAt": "2026-12-12T17:18:32.746Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/c94db969-265d-4f51-ab66-1eae209de9e2",
@@ -4581,7 +4833,8 @@
         }
       },
       "dominantColor": "#80896f",
-      "addedAt": "2026-12-12T17:18:37.859Z"
+      "addedAt": "2026-12-12T17:18:37.859Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/29155173-81dc-4365-88db-b939fcba7caf",
@@ -4622,7 +4875,8 @@
         }
       },
       "dominantColor": "#8a9b54",
-      "addedAt": "2026-12-12T17:18:43.913Z"
+      "addedAt": "2026-12-12T17:18:43.913Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/04b654df-e8e0-4562-96fd-cd646a0220ff",
@@ -4663,7 +4917,8 @@
         }
       },
       "dominantColor": "#503d2e",
-      "addedAt": "2026-12-12T22:59:27.015Z"
+      "addedAt": "2026-12-12T22:59:27.015Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/d3b63d27-4c52-411b-89f2-91a2f5da9e0a",
@@ -4704,7 +4959,8 @@
         }
       },
       "dominantColor": "#3b362d",
-      "addedAt": "2026-12-12T22:59:33.462Z"
+      "addedAt": "2026-12-12T22:59:33.462Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/f8704b7b-89ff-4ab8-9cf5-55f8d7051e0b",
@@ -4745,7 +5001,8 @@
         }
       },
       "dominantColor": "#7a7f73",
-      "addedAt": "2026-12-12T22:59:37.765Z"
+      "addedAt": "2026-12-12T22:59:37.765Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/011fb8b1-3d79-4be7-b813-4f3fadbc7a6d",
@@ -4786,7 +5043,8 @@
         }
       },
       "dominantColor": "#8093a9",
-      "addedAt": "2026-12-12T22:59:43.891Z"
+      "addedAt": "2026-12-12T22:59:43.891Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/5ea49537-1988-4c87-b669-b885d0cbe7b0",
@@ -4868,7 +5126,8 @@
         }
       },
       "dominantColor": "#808a75",
-      "addedAt": "2026-12-12T22:59:59.250Z"
+      "addedAt": "2026-12-12T22:59:59.250Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/57ce8aac-d5e1-49b7-bf91-a438725131b9",
@@ -4909,7 +5168,8 @@
         }
       },
       "dominantColor": "#906c4e",
-      "addedAt": "2026-12-12T23:00:04.063Z"
+      "addedAt": "2026-12-12T23:00:04.063Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/ce6b8a92-5b24-4c09-996f-984fdaaff676",
@@ -4950,7 +5210,8 @@
         }
       },
       "dominantColor": "#877d48",
-      "addedAt": "2026-12-12T23:00:09.441Z"
+      "addedAt": "2026-12-12T23:00:09.441Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/bdb35c17-0ee1-4387-8636-d791435a53f8",
@@ -4991,7 +5252,8 @@
         }
       },
       "dominantColor": "#6a5f5a",
-      "addedAt": "2026-12-12T23:00:18.150Z"
+      "addedAt": "2026-12-12T23:00:18.150Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/8f5ca647-5d1d-45b4-88bc-bcc78b33f959",
@@ -5032,7 +5294,8 @@
         }
       },
       "dominantColor": "#5f4a27",
-      "addedAt": "2026-12-12T23:00:26.255Z"
+      "addedAt": "2026-12-12T23:00:26.255Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/462e743a-ca18-40ce-bf38-71d7c536b24e",
@@ -5073,7 +5336,8 @@
         }
       },
       "dominantColor": "#857a6d",
-      "addedAt": "2026-12-12T23:00:32.174Z"
+      "addedAt": "2026-12-12T23:00:32.174Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/ae9fb771-ee1f-4179-9a38-c8aca309493b",
@@ -5114,7 +5378,8 @@
         }
       },
       "dominantColor": "#6d7677",
-      "addedAt": "2026-12-12T23:00:38.280Z"
+      "addedAt": "2026-12-12T23:00:38.280Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/ac07581b-84f4-454c-ab48-0825bb490def",
@@ -5155,7 +5420,8 @@
         }
       },
       "dominantColor": "#6a5f5a",
-      "addedAt": "2026-12-12T23:01:10.263Z"
+      "addedAt": "2026-12-12T23:01:10.263Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/84630016-13b0-4ae5-8d41-b92bea7625d5",
@@ -5196,7 +5462,8 @@
         }
       },
       "dominantColor": "#5f4a27",
-      "addedAt": "2026-12-12T23:01:18.418Z"
+      "addedAt": "2026-12-12T23:01:18.418Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/f638b2f4-3f72-42d9-8fee-6f4b50d2bbc8",
@@ -5237,7 +5504,8 @@
         }
       },
       "dominantColor": "#857a6d",
-      "addedAt": "2026-12-12T23:01:24.425Z"
+      "addedAt": "2026-12-12T23:01:24.425Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/fc1ecf38-c830-40bb-831e-2db764604e42",
@@ -5278,7 +5546,8 @@
         }
       },
       "dominantColor": "#6d7677",
-      "addedAt": "2026-12-12T23:01:30.772Z"
+      "addedAt": "2026-12-12T23:01:30.772Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/f3b0d80d-4a20-4117-b93b-0a685a55b6ec",
@@ -5319,7 +5588,8 @@
         }
       },
       "dominantColor": "#6e8b7c",
-      "addedAt": "2026-12-12T23:01:36.564Z"
+      "addedAt": "2026-12-12T23:01:36.564Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/f36226fc-fb79-483f-b98b-9f08504c75e2",
@@ -5360,7 +5630,8 @@
         }
       },
       "dominantColor": "#7c7f7a",
-      "addedAt": "2026-12-12T23:01:44.052Z"
+      "addedAt": "2026-12-12T23:01:44.052Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/d0aca559-018b-4443-85fe-414fe8329ac6",
@@ -5442,7 +5713,8 @@
         }
       },
       "dominantColor": "#7b807b",
-      "addedAt": "2026-12-12T23:09:45.614Z"
+      "addedAt": "2026-12-12T23:09:45.614Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/9a4b55e4-4d64-4516-b262-15ce882aec1b",
@@ -5483,7 +5755,8 @@
         }
       },
       "dominantColor": "#6e8caf",
-      "addedAt": "2026-12-12T23:09:48.897Z"
+      "addedAt": "2026-12-12T23:09:48.897Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/46c72c05-a141-49b0-8d7f-0028992f943f",
@@ -5524,7 +5797,8 @@
         }
       },
       "dominantColor": "#828594",
-      "addedAt": "2026-12-12T23:09:52.407Z"
+      "addedAt": "2026-12-12T23:09:52.407Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/e03b3fa8-e766-48d4-b473-f4ddc2e75d34",
@@ -5565,7 +5839,8 @@
         }
       },
       "dominantColor": "#748bab",
-      "addedAt": "2026-12-12T23:09:56.238Z"
+      "addedAt": "2026-12-12T23:09:56.238Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/cfb06f66-be49-4fd1-b156-4f9267799a33",
@@ -5606,7 +5881,8 @@
         }
       },
       "dominantColor": "#697c91",
-      "addedAt": "2026-12-12T23:10:01.251Z"
+      "addedAt": "2026-12-12T23:10:01.251Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/bc7c0543-deff-4bc2-bbc4-74b0ca22b52b",
@@ -5647,7 +5923,8 @@
         }
       },
       "dominantColor": "#504940",
-      "addedAt": "2026-12-12T23:10:06.627Z"
+      "addedAt": "2026-12-12T23:10:06.627Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/a4d6f38e-b7fc-467f-b97e-654369cfc828",
@@ -5688,7 +5965,8 @@
         }
       },
       "dominantColor": "#70604d",
-      "addedAt": "2026-12-12T23:10:11.504Z"
+      "addedAt": "2026-12-12T23:10:11.504Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/1219d1d4-8014-46fa-bf15-3d36b49cb189",
@@ -5729,7 +6007,8 @@
         }
       },
       "dominantColor": "#737673",
-      "addedAt": "2026-12-12T23:10:15.750Z"
+      "addedAt": "2026-12-12T23:10:15.750Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/cafae43e-9bdc-4bc9-893d-1498bd7a9310",
@@ -5762,7 +6041,8 @@
         }
       },
       "dominantColor": "#789778",
-      "addedAt": "2026-12-12T23:10:17.207Z"
+      "addedAt": "2026-12-12T23:10:17.207Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/1e10ebe3-45d6-41a6-8e5a-11680b2e2f42",
@@ -5803,7 +6083,8 @@
         }
       },
       "dominantColor": "#4f4133",
-      "addedAt": "2026-12-12T23:10:21.818Z"
+      "addedAt": "2026-12-12T23:10:21.818Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/f53a40b8-b1d3-4718-b92f-73c2d80eec87",
@@ -5844,7 +6125,8 @@
         }
       },
       "dominantColor": "#a37e67",
-      "addedAt": "2026-12-12T23:15:35.766Z"
+      "addedAt": "2026-12-12T23:15:35.766Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/e0636d08-4ea4-4c13-b273-7af5dcfd8c02",
@@ -5885,7 +6167,8 @@
         }
       },
       "dominantColor": "#9f9584",
-      "addedAt": "2026-12-12T23:15:41.395Z"
+      "addedAt": "2026-12-12T23:15:41.395Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/75755dc7-7e52-4d10-9a57-c82b154e7899",
@@ -5926,7 +6209,8 @@
         }
       },
       "dominantColor": "#979184",
-      "addedAt": "2026-12-12T23:15:45.924Z"
+      "addedAt": "2026-12-12T23:15:45.924Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/9d5481f3-17e0-41e0-9bc9-fdb50334fb40",
@@ -5967,7 +6251,8 @@
         }
       },
       "dominantColor": "#9c8d7f",
-      "addedAt": "2026-12-12T23:15:49.942Z"
+      "addedAt": "2026-12-12T23:15:49.942Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/785c8f68-09b3-494d-97a3-2fa0effed8bb",
@@ -6008,7 +6293,8 @@
         }
       },
       "dominantColor": "#676056",
-      "addedAt": "2026-12-12T23:15:56.383Z"
+      "addedAt": "2026-12-12T23:15:56.383Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/5d39b5f2-6ef6-4653-8d4d-9227cefe491e",
@@ -6049,7 +6335,8 @@
         }
       },
       "dominantColor": "#6d7882",
-      "addedAt": "2026-12-12T23:16:03.131Z"
+      "addedAt": "2026-12-12T23:16:03.131Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/b1392d67-d06b-452d-91f7-59cc2d4ffeef",
@@ -6090,7 +6377,8 @@
         }
       },
       "dominantColor": "#646a5c",
-      "addedAt": "2026-12-12T23:16:10.573Z"
+      "addedAt": "2026-12-12T23:16:10.573Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/5239a279-a3cc-45e8-a79b-98416726fc2e",
@@ -6131,7 +6419,8 @@
         }
       },
       "dominantColor": "#5f4e47",
-      "addedAt": "2026-12-12T23:16:14.879Z"
+      "addedAt": "2026-12-12T23:16:14.879Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/79e38c33-f328-4b4a-8525-bf1341d83b97",
@@ -6172,7 +6461,8 @@
         }
       },
       "dominantColor": "#746861",
-      "addedAt": "2026-12-12T23:16:18.750Z"
+      "addedAt": "2026-12-12T23:16:18.750Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/66361576-7f2a-468f-8814-0dcb6f14886d",
@@ -6213,7 +6503,8 @@
         }
       },
       "dominantColor": "#302b22",
-      "addedAt": "2026-12-12T23:16:23.920Z"
+      "addedAt": "2026-12-12T23:16:23.920Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/f9e01d35-b7f9-4d4d-9ef9-325c42ff2d2d",
@@ -6254,7 +6545,8 @@
         }
       },
       "dominantColor": "#43392b",
-      "addedAt": "2026-12-12T23:16:29.457Z"
+      "addedAt": "2026-12-12T23:16:29.457Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/b23a3be7-f4ca-4c06-8763-b38568da8798",
@@ -6287,7 +6579,8 @@
         }
       },
       "dominantColor": "#594a3f",
-      "addedAt": "2026-12-12T23:16:31.339Z"
+      "addedAt": "2026-12-12T23:16:31.339Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/5953daf4-ab48-43e4-91ff-888c98bc8770",
@@ -6328,7 +6621,8 @@
         }
       },
       "dominantColor": "#6f8395",
-      "addedAt": "2026-12-12T23:16:38.218Z"
+      "addedAt": "2026-12-12T23:16:38.218Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/0f2dfbcb-ed33-44be-8b08-a170cfd77ace",
@@ -6369,7 +6663,8 @@
         }
       },
       "dominantColor": "#6f655a",
-      "addedAt": "2026-12-12T23:16:43.846Z"
+      "addedAt": "2026-12-12T23:16:43.846Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/323f5b52-f880-470f-8c50-bcc18a4a158b",
@@ -6410,7 +6705,8 @@
         }
       },
       "dominantColor": "#444747",
-      "addedAt": "2026-12-12T23:16:50.083Z"
+      "addedAt": "2026-12-12T23:16:50.083Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/7680715a-8ad7-4074-8150-422de0c4d790",
@@ -6451,7 +6747,8 @@
         }
       },
       "dominantColor": "#93754c",
-      "addedAt": "2026-12-12T23:16:54.896Z"
+      "addedAt": "2026-12-12T23:16:54.896Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/4aa3cb9f-19f8-4fd2-a956-569e19f494c9",
@@ -6492,7 +6789,8 @@
         }
       },
       "dominantColor": "#6a97ad",
-      "addedAt": "2026-12-12T23:16:59.698Z"
+      "addedAt": "2026-12-12T23:16:59.698Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/131aab0e-213c-409e-9bb7-794991429a41",
@@ -6533,7 +6831,8 @@
         }
       },
       "dominantColor": "#638398",
-      "addedAt": "2026-12-12T23:17:05.934Z"
+      "addedAt": "2026-12-12T23:17:05.934Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/fd267ddb-748b-420e-8142-f881a87da051",
@@ -6574,7 +6873,8 @@
         }
       },
       "dominantColor": "#5d6f7b",
-      "addedAt": "2026-12-12T23:17:10.257Z"
+      "addedAt": "2026-12-12T23:17:10.257Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/301c040c-73f2-4523-b357-506c0b7bd4e5",
@@ -6615,7 +6915,8 @@
         }
       },
       "dominantColor": "#7a9fbb",
-      "addedAt": "2026-12-12T23:17:14.057Z"
+      "addedAt": "2026-12-12T23:17:14.057Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/538ee0da-e63b-4325-9a6c-e28145cb16f4",
@@ -6656,7 +6957,8 @@
         }
       },
       "dominantColor": "#708994",
-      "addedAt": "2026-12-12T23:17:18.010Z"
+      "addedAt": "2026-12-12T23:17:18.010Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/b029c23d-054c-49f5-9916-985c8c27828c",
@@ -6697,7 +6999,8 @@
         }
       },
       "dominantColor": "#5382a3",
-      "addedAt": "2026-12-12T23:17:23.703Z"
+      "addedAt": "2026-12-12T23:17:23.703Z",
+      "live": true
     },
     {
       "id": "album-mxknyh93/362ef863-64bb-4449-a71f-8d9124f4eb7e",
@@ -6738,7 +7041,8 @@
         }
       },
       "dominantColor": "#4d81a6",
-      "addedAt": "2026-12-12T23:17:28.906Z"
+      "addedAt": "2026-12-12T23:17:28.906Z",
+      "live": true
     },
     {
       "id": "garden/3bc14966-a9e8-4a15-ba84-551e771ca3e5",
@@ -6779,7 +7083,8 @@
         }
       },
       "dominantColor": "#827155",
-      "addedAt": "2026-12-12T23:21:05.147Z"
+      "addedAt": "2026-12-12T23:21:05.147Z",
+      "live": true
     },
     {
       "id": "garden/2050c743-f59d-4568-a7f3-a1500cd22e73",
@@ -6820,7 +7125,8 @@
         }
       },
       "dominantColor": "#544330",
-      "addedAt": "2026-12-12T23:21:11.473Z"
+      "addedAt": "2026-12-12T23:21:11.473Z",
+      "live": true
     },
     {
       "id": "garden/144d0c70-1d4b-4e6b-baed-ac0f76956bb9",
@@ -6861,7 +7167,8 @@
         }
       },
       "dominantColor": "#493429",
-      "addedAt": "2026-12-12T23:21:16.500Z"
+      "addedAt": "2026-12-12T23:21:16.500Z",
+      "live": true
     },
     {
       "id": "garden/98b7fa03-080e-4f54-994e-f971fbb069d1",
@@ -6902,7 +7209,8 @@
         }
       },
       "dominantColor": "#867053",
-      "addedAt": "2026-12-12T23:21:22.310Z"
+      "addedAt": "2026-12-12T23:21:22.310Z",
+      "live": true
     },
     {
       "id": "disney/7a14ee1d-2c29-4e37-99a0-c8613bced44c",
@@ -6943,7 +7251,8 @@
         }
       },
       "dominantColor": "#a59186",
-      "addedAt": "2026-12-12T23:42:49.134Z"
+      "addedAt": "2026-12-12T23:42:49.134Z",
+      "live": true
     },
     {
       "id": "disney/6d7ed65e-e138-4715-b6cf-bb4672b08eb8",
@@ -6984,7 +7293,8 @@
         }
       },
       "dominantColor": "#917b6b",
-      "addedAt": "2026-12-12T23:42:55.297Z"
+      "addedAt": "2026-12-12T23:42:55.297Z",
+      "live": true
     },
     {
       "id": "disney/b48ba05b-996a-4c64-bb87-105c6dc83203",
@@ -7025,7 +7335,8 @@
         }
       },
       "dominantColor": "#918277",
-      "addedAt": "2026-12-12T23:43:02.547Z"
+      "addedAt": "2026-12-12T23:43:02.547Z",
+      "live": true
     },
     {
       "id": "disney/04f020e0-8942-41e6-8901-80755b5f63c9",
@@ -7066,7 +7377,8 @@
         }
       },
       "dominantColor": "#617079",
-      "addedAt": "2026-12-12T23:43:10.733Z"
+      "addedAt": "2026-12-12T23:43:10.733Z",
+      "live": true
     },
     {
       "id": "disney/14be5b22-5245-402d-9309-0bfb5d5c968f",
@@ -7107,7 +7419,8 @@
         }
       },
       "dominantColor": "#4f575d",
-      "addedAt": "2026-12-12T23:43:16.544Z"
+      "addedAt": "2026-12-12T23:43:16.544Z",
+      "live": true
     },
     {
       "id": "disney/7b2705d4-01d6-4af3-afb4-8aa8f8eefb11",
@@ -7148,7 +7461,8 @@
         }
       },
       "dominantColor": "#223b3e",
-      "addedAt": "2026-12-12T23:43:20.862Z"
+      "addedAt": "2026-12-12T23:43:20.862Z",
+      "live": true
     },
     {
       "id": "album-mx76yy20/99b51c6c-2a2d-4626-8205-4ec16d9e86ec",
@@ -7189,7 +7503,8 @@
         }
       },
       "dominantColor": "#a87c5f",
-      "addedAt": "2026-12-12T23:44:31.856Z"
+      "addedAt": "2026-12-12T23:44:31.856Z",
+      "live": true
     },
     {
       "id": "album-mx76yy20/864e322e-e8df-4f29-95a6-2a64a96dc053",
@@ -7230,7 +7545,8 @@
         }
       },
       "dominantColor": "#594a3e",
-      "addedAt": "2026-12-12T23:44:36.179Z"
+      "addedAt": "2026-12-12T23:44:36.179Z",
+      "live": true
     },
     {
       "id": "album-mx76yy20/f36ddf3b-2b70-44c5-8342-37c32b502fa9",
@@ -7271,7 +7587,8 @@
         }
       },
       "dominantColor": "#644721",
-      "addedAt": "2026-12-12T23:44:41.158Z"
+      "addedAt": "2026-12-12T23:44:41.158Z",
+      "live": true
     },
     {
       "id": "album-mx76yy20/586588a0-2776-4b80-a875-beddb830453d",
@@ -7312,7 +7629,8 @@
         }
       },
       "dominantColor": "#85532e",
-      "addedAt": "2026-12-12T23:44:46.557Z"
+      "addedAt": "2026-12-12T23:44:46.557Z",
+      "live": true
     },
     {
       "id": "album-mx76yy20/237b5e3a-ea2c-4e78-a9dd-0e85aaab664d",
@@ -7353,7 +7671,8 @@
         }
       },
       "dominantColor": "#956031",
-      "addedAt": "2026-12-12T23:44:52.469Z"
+      "addedAt": "2026-12-12T23:44:52.469Z",
+      "live": true
     },
     {
       "id": "cycling/828952df-5da1-46b3-99e7-d06c6d861e14",
@@ -7674,7 +7993,8 @@
         }
       },
       "dominantColor": "#787065",
-      "addedAt": "2026-12-13T07:23:10.204Z"
+      "addedAt": "2026-12-13T07:23:10.204Z",
+      "live": true
     },
     {
       "id": "crafts/60f4cb82-1808-45a4-ad9d-e93fee8b5f5d",
@@ -7715,7 +8035,8 @@
         }
       },
       "dominantColor": "#80766d",
-      "addedAt": "2026-12-13T07:23:13.353Z"
+      "addedAt": "2026-12-13T07:23:13.353Z",
+      "live": true
     },
     {
       "id": "crafts/fb536d31-83d5-417d-9203-7703a4a1f1fa",
@@ -7756,7 +8077,8 @@
         }
       },
       "dominantColor": "#726656",
-      "addedAt": "2026-12-13T07:23:17.199Z"
+      "addedAt": "2026-12-13T07:23:17.199Z",
+      "live": true
     },
     {
       "id": "crafts/aa410a59-ff98-4043-9bf0-486bf108c0d2",
@@ -7797,7 +8119,8 @@
         }
       },
       "dominantColor": "#818274",
-      "addedAt": "2026-12-13T07:23:22.373Z"
+      "addedAt": "2026-12-13T07:23:22.373Z",
+      "live": true
     },
     {
       "id": "crafts/c942468c-c2ea-4b5d-b9b1-82ef08317dda",
@@ -7838,7 +8161,8 @@
         }
       },
       "dominantColor": "#8c867b",
-      "addedAt": "2026-12-13T07:23:26.284Z"
+      "addedAt": "2026-12-13T07:23:26.284Z",
+      "live": true
     },
     {
       "id": "crafts/6d73b990-e8da-413d-9716-93d08f78107c",
@@ -7879,7 +8203,8 @@
         }
       },
       "dominantColor": "#746c5a",
-      "addedAt": "2026-12-13T07:23:30.221Z"
+      "addedAt": "2026-12-13T07:23:30.221Z",
+      "live": true
     },
     {
       "id": "crafts/c844556b-15f4-40ba-a8f2-5e5e2a033c61",
@@ -7920,7 +8245,8 @@
         }
       },
       "dominantColor": "#8d8d8a",
-      "addedAt": "2026-12-13T07:27:27.858Z"
+      "addedAt": "2026-12-13T07:27:27.858Z",
+      "live": true
     },
     {
       "id": "crafts/3ec5634e-fc88-41df-bf72-85b325776379",
@@ -8043,7 +8369,8 @@
         }
       },
       "dominantColor": "#787065",
-      "addedAt": "2026-12-13T07:27:40.394Z"
+      "addedAt": "2026-12-13T07:27:40.394Z",
+      "live": true
     },
     {
       "id": "crafts/0a614bed-e7bd-49f5-9a46-60bc8dfec349",
@@ -8084,7 +8411,8 @@
         }
       },
       "dominantColor": "#80766d",
-      "addedAt": "2026-12-13T07:27:43.441Z"
+      "addedAt": "2026-12-13T07:27:43.441Z",
+      "live": true
     },
     {
       "id": "crafts/5a369017-2314-41bb-9c26-d6053860182d",
@@ -8125,7 +8453,8 @@
         }
       },
       "dominantColor": "#726656",
-      "addedAt": "2026-12-13T07:27:47.195Z"
+      "addedAt": "2026-12-13T07:27:47.195Z",
+      "live": true
     },
     {
       "id": "crafts/ae57ed6d-86aa-4a9e-87b4-916954e9a01f",
@@ -8166,7 +8495,8 @@
         }
       },
       "dominantColor": "#818274",
-      "addedAt": "2026-12-13T07:27:52.353Z"
+      "addedAt": "2026-12-13T07:27:52.353Z",
+      "live": true
     },
     {
       "id": "crafts/2868528f-568f-46c7-83f7-78be8bb0048e",
@@ -8207,7 +8537,8 @@
         }
       },
       "dominantColor": "#8c867b",
-      "addedAt": "2026-12-13T07:27:56.213Z"
+      "addedAt": "2026-12-13T07:27:56.213Z",
+      "live": true
     },
     {
       "id": "crafts/9422278d-6c66-4d64-a50b-c9ac55ddffe0",
@@ -8248,7 +8579,8 @@
         }
       },
       "dominantColor": "#746c5a",
-      "addedAt": "2026-12-13T07:27:59.816Z"
+      "addedAt": "2026-12-13T07:27:59.816Z",
+      "live": true
     },
     {
       "id": "crafts/c3577718-53e8-4753-ab8a-8fd006ef1e2d",

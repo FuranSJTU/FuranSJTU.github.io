@@ -29,6 +29,29 @@ jobs:
         env:
           SITE_URL: https://furansjtu.github.io
           SITE_BASE_PATH: /
+      - name: Fit Live Photos into the Pages deployment
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          if (( $(du -sb dist | cut -f1) > 980000000 )); then
+            if ! command -v ffmpeg >/dev/null; then
+              sudo apt-get update -qq
+              sudo apt-get install -y --no-install-recommends ffmpeg
+            fi
+            # Only transcode deployment copies. ffmpeg applies the track rotation.
+            find dist/photos -name live.mp4 -size +2M -print0 | while IFS= read -r -d '' clip; do
+              tmp="$clip.tmp.mp4"
+              ffmpeg -nostdin -loglevel error -i "$clip" -map 0:v:0 -map '0:a?' \
+                -c:v libx264 -preset veryfast -crf 19 -maxrate 4500k -bufsize 2000k \
+                -pix_fmt yuv420p -c:a copy -map_metadata -1 -movflags +faststart "$tmp"
+              if (( $(stat -c%s "$tmp") < $(stat -c%s "$clip") )); then
+                mv "$tmp" "$clip"
+              else
+                rm "$tmp"
+              fi
+            done
+          fi
+          du -sh dist
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

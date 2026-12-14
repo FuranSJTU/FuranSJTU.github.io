@@ -917,7 +917,7 @@ async function verifyPhotoPipeline(root, projectRoot) {
     const before = read(dataFile).photos;
     const sample = readFileSync(path.join(root, 'originals/photography/sample-horiz-01.jpg'));
     await mutate({
-      action: 'upload', category, filename: 'upload.jpg', image: sample.toString('base64'),
+      action: 'upload', autoLive: false, category, filename: 'upload.jpg', image: sample.toString('base64'),
       title: '新照片', alt: '日落时的山景', description: '初始说明', group: group.id,
     });
     const after = read(dataFile).photos;
