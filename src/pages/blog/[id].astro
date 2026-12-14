@@ -78,7 +78,7 @@ const bodyHtml = renderMarkdown(articleBody.replace(/\[\[(?:photo|group):[^\]]+\
     </div>
     {referenced.length > 0 && (
       <aside class="blog-post__photos" aria-labelledby="ref-title">
-        <p id="ref-title">本文照片</p>
+        <p id="ref-title"><span>本文照片</span><span class="blog-post__photos-hint" aria-hidden="true">← 左右滑动浏览 →</span></p>
         <PhotoGrid photos={referenced} horizontal eagerLimit={0} group={`blog-${post.id}`} />
       </aside>
     )}
@@ -121,6 +121,7 @@ const bodyHtml = renderMarkdown(articleBody.replace(/\[\[(?:photo|group):[^\]]+\
 </script>
 
 <style>
+  .blog-post.container { width: 100%; max-width: var(--blog-reading-max); margin-inline: auto; grid-template-columns: minmax(0, 1fr); }
   .blog-post__meta, .blog-post__tags { color: var(--color-text-muted); font-size: var(--text-sm); display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin: 0; padding: 0; list-style: none; }
   .blog-post__tags a { display: inline-block; padding: 0.1rem 0.55rem; border-radius: var(--radius-full); background: var(--color-surface-muted); color: var(--color-text); text-decoration: none; }
   .blog-post__tags a:hover { background: var(--color-border); }
@@ -130,9 +131,11 @@ const bodyHtml = renderMarkdown(articleBody.replace(/\[\[(?:photo|group):[^\]]+\
   .blog-post__toc a { color: var(--color-text); text-decoration: none; font-size: var(--text-sm); }
   .blog-post__toc a:hover { color: var(--color-accent); }
   .blog-post__photos { margin-block-start: var(--space-6); padding-top: var(--space-5); border-top: var(--stroke) solid var(--color-border); }
-  .blog-post__photos p { margin: 0 0 var(--space-3); font-size: var(--text-xs); letter-spacing: var(--tracking-meta); color: var(--color-text-muted); }
+  .blog-post__photos p { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin: 0 0 var(--space-3); font-size: var(--text-xs); letter-spacing: var(--tracking-meta); color: var(--color-text-muted); }
+  .blog-post__photos-hint { white-space: nowrap; letter-spacing: normal; }
   .blog-post__photos { --photo-thumb-height-mobile: 6rem; --photo-thumb-height: 7rem; --grid-gap: var(--space-2); }
-  .blog-post__photos :global(.photo-shelf) { --shelf-photo-height: 6rem; }
+  .blog-post__photos :global(.photo-shelf) { --shelf-photo-height: 6rem; touch-action: pan-x; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+  .blog-post__photos :global(.photo-shelf__row > .photo-grid__item) { scroll-snap-align: start; }
   .blog-post__pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-block-start: var(--space-7); padding-top: var(--space-5); border-top: var(--stroke) solid var(--color-border); }
   .blog-post__pager-link { display: grid; gap: var(--space-1); color: var(--color-text); text-decoration: none; padding: var(--space-3); border-radius: var(--radius-md); }
   .blog-post__pager-link:hover { background: var(--color-surface); color: var(--color-accent); }
