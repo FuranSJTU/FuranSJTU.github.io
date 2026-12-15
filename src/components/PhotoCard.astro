@@ -34,11 +34,11 @@ const displayDate = photo.takenAt.replaceAll('-', '.');
     style={photoOnly ? `--photo-ratio: ${ratio}` : undefined}
     aria-hidden={decorative ? 'true' : undefined}
     data-photo-reveal={!eager ? 'true' : undefined}>
-  <button class="photo-card" type="button" data-photo-id={!decorative ? photo.id : undefined}
+  <button class="photo-card" type="button" data-photo-id={photo.id}
     tabindex={decorative ? -1 : undefined}
     data-photo-group={group}
     data-captioned="true"
-    aria-haspopup={!decorative ? 'dialog' : undefined}>
+    aria-haspopup="dialog">
     <span class="visually-hidden">查看大图：</span>
     <span class="photo-card__media">
       <picture>
@@ -136,9 +136,6 @@ const displayDate = photo.takenAt.replaceAll('-', '.');
     padding: 0;
     background: transparent;
   }
-
-  /* 循环带的视觉副本不进无障碍树，也不打开灯箱，但仍可响应鼠标悬停显示标题。 */
-  .photo-grid__item[aria-hidden="true"] .photo-card { cursor: default; }
 
   .photo-grid__item[data-revealed] {
     animation: var(--duration-base) var(--ease-out) both editorial-fade-in;

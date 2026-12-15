@@ -68,16 +68,33 @@ export function initLightbox(root: HTMLElement): void {
   if (cards.length === 0) return;
 
   // 分组作用域：灯箱只在「触发卡片所属分组」内翻页，不跨组。
-  // 卡片用 data-photo-group 标记；同组照片按卡片在 DOM 中的顺序组成作用域。
-  const cardByPhotoId = new Map(cards.map((card) => [card.dataset.photoId ?? '', card]));
-  const groupByPhotoId = new Map(cards.map((card) => [card.dataset.photoId ?? '', card.dataset.photoGroup ?? '']));
+  // 卡片用 data-photo-group 标记；视觉循环副本可打开灯箱，但同一照片只进入一次翻页列表。
+  const cardByPhotoId = new Map<string, HTMLButtonElement>();
+  const groupByPhotoId = new Map<string, string>();
+  for (const card of cards) {
+    const id = card.dataset.photoId ?? '';
+    if (!groupByPhotoId.has(id)) groupByPhotoId.set(id, card.dataset.photoGroup ?? '');
+    if (!cardByPhotoId.has(id) && !card.closest('[aria-hidden="true"]')) cardByPhotoId.set(id, card);
+  }
+  // 若某个照片组只有视觉副本，仍保留可用的触发卡片作为后备。
+  for (const card of cards) {
+    const id = card.dataset.photoId ?? '';
+    if (!cardByPhotoId.has(id)) cardByPhotoId.set(id, card);
+  }
 
   /** 构建作用域：优先按触发卡片所属分组；无 trigger（深链）时按照片反查。
    *  返回全局下标数组，按卡片 DOM 顺序，翻页/分页只在其内进行。 */
   function buildScope(index: number, trigger?: HTMLElement | null): number[] {
     const group = trigger?.dataset.photoGroup ?? groupByPhotoId.get(photos[index]?.id ?? '') ?? '';
+    const seen = new Set<string>();
     const scoped = cards
       .filter((card) => (card.dataset.photoGroup ?? '') === group)
+      .filter((card) => {
+        const id = card.dataset.photoId ?? '';
+        if (seen.has(id)) return false;
+        seen.add(id);
+        return true;
+      })
       .map((card) => byId.get(card.dataset.photoId ?? ''))
       .filter((idx): idx is number => idx !== undefined);
     // 无标记 / 找不到分组时退回全部照片，保证始终可浏览
@@ -89,6 +106,7 @@ export function initLightbox(root: HTMLElement): void {
   /** 当前分组作用域：全局下标数组；翻页、分页、hash 均在其内 */
   let scope: number[] = photos.map((_, i) => i);
   let lastTrigger: HTMLElement | null = null;
+  let lastVisualTrigger: HTMLElement | null = null;
   let focusables: HTMLElement[] = [];
   let media: HTMLDivElement;
   let layers: HTMLDivElement;
@@ -706,7 +724,8 @@ export function initLightbox(root: HTMLElement): void {
     const photo = photos[index];
     // 每次打开都按触发卡片重建分组作用域（深链无 trigger 时按照片反查）
     scope = buildScope(index, trigger);
-    lastTrigger = trigger ?? cardByPhotoId.get(photo.id) ?? null;
+    lastTrigger = cardByPhotoId.get(photo.id) ?? trigger ?? null;
+    lastVisualTrigger = trigger;
     if (!dialogEl) dialogEl = buildDialog();
     // 单张分组：隐藏翻页与底栏，走居中单图布局
     if (scope.length === 1) dialogEl.setAttribute('data-single', '');
@@ -754,8 +773,9 @@ export function initLightbox(root: HTMLElement): void {
     infoMotion?.cancel();
     dialog.setAttribute('data-closing', '');
     const photo = photos[activeIndex];
-    const trigger = lastTrigger?.dataset.photoId === photo.id
-      ? lastTrigger : cards.find((card) => card.dataset.photoId === photo.id);
+    const trigger = lastVisualTrigger?.dataset.photoId === photo.id
+      ? lastVisualTrigger : lastTrigger?.dataset.photoId === photo.id
+        ? lastTrigger : cards.find((card) => card.dataset.photoId === photo.id);
     retreat?.cancel();
     const panel = animatePanel(dialog, 'out');
     closingMotion = flyPhoto(dialog, media, trigger?.querySelector('img'), photo.width, photo.height, true)
