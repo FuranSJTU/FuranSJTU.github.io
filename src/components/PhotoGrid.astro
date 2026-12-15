@@ -46,19 +46,19 @@ const marqueeCopies = (row: PhotoEntry[]) => row.length ? Math.max(2, Math.ceil(
             <div class="photo-marquee__unit">
               <ul class="photo-shelf__row" role="list">
                 {row.map((photo, index) => (
-                  <PhotoCard photo={photo} photoOnly eager={index < 2} priority={lane === 0 && index === 0} group={group} />
+                  <PhotoCard photo={photo} photoOnly hideLiveBadge eager={index < 2} priority={lane === 0 && index === 0} group={group} />
                 ))}
               </ul>
               {Array.from({ length: marqueeCopies(row) - 1 }, () => (
                 <ul class="photo-shelf__row photo-marquee__duplicate" role="list" aria-hidden="true">
-                  {row.map((photo) => <PhotoCard photo={photo} photoOnly group={group} decorative />)}
+                  {row.map((photo) => <PhotoCard photo={photo} photoOnly hideLiveBadge group={group} decorative />)}
                 </ul>
               ))}
             </div>
             <div class="photo-marquee__unit" aria-hidden="true">
               {Array.from({ length: marqueeCopies(row) }, () => (
                 <ul class="photo-shelf__row photo-marquee__duplicate" role="list" aria-hidden="true">
-                  {row.map((photo) => <PhotoCard photo={photo} photoOnly group={group} decorative />)}
+                  {row.map((photo) => <PhotoCard photo={photo} photoOnly hideLiveBadge group={group} decorative />)}
                 </ul>
               ))}
             </div>
@@ -122,7 +122,7 @@ const marqueeCopies = (row: PhotoEntry[]) => row.length ? Math.max(2, Math.ceil(
   }
 
   .photo-marquee {
-    --shelf-photo-height: clamp(7rem, 16vw, 13rem);
+    --shelf-photo-height: clamp(9rem, 18vw, 16rem);
     display: grid;
     gap: var(--grid-gap);
     overflow: hidden;
