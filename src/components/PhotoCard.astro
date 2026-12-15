@@ -15,12 +15,12 @@ interface Props {
   eager?: boolean;
   priority?: boolean;
   photoOnly?: boolean;
-  masonry?: boolean;
+  decorative?: boolean;
   /** 灯箱分组标识：同组照片才会在灯箱内互相翻页 */
   group?: string;
 }
 
-const { photo, eager = false, priority = false, photoOnly = false, masonry = false, group = '' } = Astro.props;
+const { photo, eager = false, priority = false, photoOnly = false, decorative = false, group = '' } = Astro.props;
 const ratio = photo.width / photo.height;
 const sizes = photoOnly
   ? `(min-width: 640px) min(100vw, calc(11rem * ${ratio})), min(100vw, calc(7rem * ${ratio}))`
@@ -29,10 +29,12 @@ const sizes = photoOnly
 const displayDate = photo.takenAt.replaceAll('-', '.');
 ---
 
-<li class:list={['photo-grid__item', { 'photo-grid__item--natural': photoOnly, 'photo-grid__item--masonry': masonry }]}
+<li class:list={['photo-grid__item', { 'photo-grid__item--natural': photoOnly }]}
     style={photoOnly ? `--photo-ratio: ${ratio}` : undefined}
+    aria-hidden={decorative ? 'true' : undefined}
     data-photo-reveal={!eager ? 'true' : undefined}>
   <button class="photo-card" type="button" data-photo-id={photo.id}
+    tabindex={decorative ? -1 : undefined}
     data-photo-group={group}
     data-captioned="true"
     aria-haspopup="dialog">
@@ -134,15 +136,7 @@ const displayDate = photo.takenAt.replaceAll('-', '.');
     background: transparent;
   }
 
-  .photo-grid__item--masonry .photo-card,
-  .photo-grid__item--masonry .photo-card__media,
-  .photo-grid__item--masonry picture,
-  .photo-grid__item--masonry img {
-    height: auto;
-  }
-
-  .photo-grid__item--masonry .photo-card__media { padding: 0; }
-  .photo-grid__item--masonry img { object-fit: cover; }
+  .photo-grid__item[aria-hidden="true"] { pointer-events: none; }
 
   .photo-grid__item[data-revealed] {
     animation: var(--duration-base) var(--ease-out) both editorial-fade-in;

@@ -7,8 +7,8 @@ import path from 'node:path';
 import { parseEnv, promisify } from 'node:util';
 import { publish, publishTarget } from './publish.mjs';
 import { gitInfo, gitSync } from './git.mjs';
-import { assets, dataPath, groupsPath, now, originals, readJson, root, transaction } from './lib.mjs';
-import { albumAction, groupAction, load, photoAction, trashList, trashPurge, trashRestore } from './actions.mjs';
+import { assets, dataPath, groupsPath, homepagePath, now, originals, readJson, root, transaction } from './lib.mjs';
+import { albumAction, groupAction, homepageAction, load, photoAction, trashList, trashPurge, trashRestore } from './actions.mjs';
 import { deletePost, listPosts, photoReferences, readPost, savePost } from './posts.mjs';
 import { changeShares, listShares, maxShareBodyBytes, shareTarget } from './shares.mjs';
 import { pair, scan } from './pair.mjs';
@@ -123,6 +123,7 @@ export async function mutate(request) {
   const [data, groups] = await load();
   const { action } = request;
   if (action === 'scan-live') return scan(data, validateLibrary);
+  if (action === 'homepage-settings') return homepageAction(request);
   if (action === 'upload') {
     const category = request.category;
     if (!/^[a-z0-9][a-z0-9-]*$/.test(category) || !data.categories.some(({ slug }) => slug === category)) throw new Error('请选择有效的相册。');
@@ -207,8 +208,8 @@ async function start() {
         if (req.url === '/api/library') {
           await queue;
           const [data, groups] = await load();
-          const [posts, refs] = await Promise.all([listPosts(data), photoReferences()]);
-          return json(200, { ...data, groups, posts, refs: Object.fromEntries(refs) });
+          const [posts, refs, homepage] = await Promise.all([listPosts(data), photoReferences(), readJson(homepagePath)]);
+          return json(200, { ...data, groups, homepage, posts, refs: Object.fromEntries(refs) });
         }
         if (req.url === '/api/trash') {
           await queue;

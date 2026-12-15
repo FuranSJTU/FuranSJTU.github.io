@@ -3,7 +3,7 @@ import { promises as fs } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import {
-  assets, dataPath, groupsPath, now, originals, readJson, required, SLUG_RE, slugify, text, trash, transaction, writeJson,
+  assets, dataPath, groupsPath, homepagePath, now, originals, readJson, required, SLUG_RE, slugify, text, trash, transaction, writeJson,
 } from './lib.mjs';
 
 import { renderLiveVideo, withUploadScratch } from './live.mjs';
@@ -84,6 +84,13 @@ export async function albumAction(request, data, groups) {
   }
 
   throw new Error('未知的相册操作。');
+}
+
+export async function homepageAction(request) {
+  if (!Number.isSafeInteger(request.albumPreviewCount) || request.albumPreviewCount < 0) {
+    throw new Error('每个相册的目标照片数请输入 0 或更大的整数。');
+  }
+  return transaction((tx) => tx.write(homepagePath, { albumPreviewCount: request.albumPreviewCount }));
 }
 
 // ---------------------------------------------------------------- 分组

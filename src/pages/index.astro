@@ -15,9 +15,10 @@ import Lightbox from '@/components/Lightbox.astro';
 import { withBase } from '@/data/urls';
 import { site } from '@/data/site';
 import photosData from '@/data/photos.json';
+import homepage from '@/data/homepage.json';
 import type { PhotoEntry } from '@/data/types';
 
-const PREVIEW_LIMIT = 8;
+const ALBUM_PREVIEW_TARGET = homepage.albumPreviewCount;
 
 const all = [...(photosData.photos as unknown as PhotoEntry[])].sort(
   (a, b) => b.takenAt.localeCompare(a.takenAt) || a.id.localeCompare(b.id),
@@ -25,13 +26,13 @@ const all = [...(photosData.photos as unknown as PhotoEntry[])].sort(
 // 首页精选区展示全部标记照片；all 已按拍摄日期倒序。
 const featured = all.filter((p) => p.featured);
 
-// 相册导览优先显示该组全部精选；不足 PREVIEW_LIMIT 时，再用最新非精选照片补齐。
-// 若精选多于预览数量，则精选全部展示，不截断。
+// 相册导览优先显示该组全部精选；精选不足用户设定的目标数量时，再用最新非精选照片补齐。
+// 精选永远不截断，目标数量为 0 时只显示精选。
 const groups = photosData.categories
   .map((category) => {
     const photos = all.filter((p) => p.category === category.slug);
     const selected = photos.filter((p) => p.featured);
-    const latest = photos.filter((p) => !p.featured).slice(0, Math.max(0, PREVIEW_LIMIT - selected.length));
+    const latest = photos.filter((p) => !p.featured).slice(0, Math.max(0, ALBUM_PREVIEW_TARGET - selected.length));
     return {
       ...category,
       photos,
@@ -64,7 +65,7 @@ const shown = [...shownMap.values()];
           <h2 id="featured-heading" class="section-title">精选照片</h2>
           <span class="tour-group__count">{featured.length} 张</span>
         </div>
-        <PhotoGrid photos={featured} eagerLimit={6} group="homepage-featured" masonry />
+        <PhotoGrid photos={featured} eagerLimit={6} group="homepage-featured" marqueeRows={4} />
       </div>
     </section>
   )}

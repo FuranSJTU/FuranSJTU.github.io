@@ -165,6 +165,13 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
 </section>
 
 <section id="tab-albums" role="tabpanel" hidden>
+  <section class="panel"><h2>首页相册导览</h2>
+    <form id="homepage-form" class="fields">
+      <label>每个相册导览补足到几张<input name="albumPreviewCount" type="number" min="0" step="1" required></label>
+      <p class="status">精选照片始终全部显示；如果精选不足这个数量，首页会按日期补入最新照片。设为 0 时只显示精选。</p>
+      <div class="actions wide"><button class="primary">保存首页设置</button></div>
+    </form>
+  </section>
   <section class="panel"><h2>新建相册</h2>
     <form id="album-create" class="fields">
       <label>相册名称<input name="label" maxlength="40" required placeholder="例如：城市漫步"></label>

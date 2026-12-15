@@ -633,6 +633,7 @@ $('start-upload').addEventListener('click', async () => {
 
 // ---------------------------------------------------------------- 相册页
 function renderAlbums() {
+  $('homepage-form').elements.albumPreviewCount.value = library.homepage.albumPreviewCount;
   const list = $('albums');
   list.replaceChildren();
   library.categories.forEach((c, index) => {
@@ -667,6 +668,11 @@ function renderAlbums() {
   }
   renderGroups();
 }
+$('homepage-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const albumPreviewCount = Number(e.target.elements.albumPreviewCount.value);
+  submit({ action: 'homepage-settings', albumPreviewCount }).catch(() => {});
+});
 const coverOf = (c) => c.coverPhoto ? library.photos.find((p) => p.id === c.coverPhoto) : photosIn(c.slug)[0];
 async function moveAlbum(index, delta) {
   const order = library.categories.map((c) => c.slug);

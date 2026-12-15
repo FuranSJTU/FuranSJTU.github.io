@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 export const root = fileURLToPath(new URL('../../', import.meta.url));
 export const dataPath = path.join(root, 'src/data/photos.json');
 export const groupsPath = path.join(root, 'src/data/album-sections.json');
+export const homepagePath = path.join(root, 'src/data/homepage.json');
 export const blogDir = path.join(root, 'src/content/blog');
 export const assets = path.join(root, 'public/photos');
 export const originals = path.join(root, 'originals');

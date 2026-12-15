@@ -8,18 +8,22 @@
 import type { PhotoEntry } from '@/data/types';
 import PhotoCard from '@/components/PhotoCard.astro';
 
-const { photos, eagerLimit = 6, horizontal = false, group = '', masonry = false } = Astro.props as {
+const { photos, eagerLimit = 6, horizontal = false, group = '', marqueeRows = 0 } = Astro.props as {
   photos: PhotoEntry[];
   eagerLimit?: number;
   /** 横向相册：照片保持比例，同一分组的两排一起滚动。 */
   horizontal?: boolean;
-  /** 瀑布流：保持照片原比例，按列排布。 */
-  masonry?: boolean;
+  /** 多行横向循环展示：保持照片原比例，循环带仅对一份内容提供交互。 */
+  marqueeRows?: number;
   /** 灯箱分组标识：同组照片才会在灯箱内互相翻页 */
   group?: string;
 };
 const split = photos.length > 3 ? Math.ceil(photos.length / 2) : photos.length;
 const rows = photos.length > split ? [photos.slice(0, split), photos.slice(split)] : [photos];
+const marquee = marqueeRows > 0
+  ? Array.from({ length: marqueeRows }, (_, lane) => photos.filter((_, index) => index % marqueeRows === lane))
+  : [];
+const marqueeCopies = (row: PhotoEntry[]) => row.length ? Math.max(2, Math.ceil(12 / row.length)) : 0;
 ---
 
 {horizontal ? (
@@ -33,10 +37,40 @@ const rows = photos.length > split ? [photos.slice(0, split), photos.slice(split
       </ul>
     ))}
   </div>
+) : marqueeRows > 0 ? (
+  <div class="photo-marquee" role="region" aria-label="精选照片横向循环浏览">
+    {marquee.map((row, lane) => (
+      row.length > 0 && (
+        <div class:list={["photo-marquee__window", { "photo-marquee__window--reverse": lane % 2 === 1 }]}>
+          <div class="photo-marquee__track">
+            <div class="photo-marquee__unit">
+              <ul class="photo-shelf__row" role="list">
+                {row.map((photo, index) => (
+                  <PhotoCard photo={photo} photoOnly eager={index < 2} priority={lane === 0 && index === 0} group={group} />
+                ))}
+              </ul>
+              {Array.from({ length: marqueeCopies(row) - 1 }, () => (
+                <ul class="photo-shelf__row photo-marquee__duplicate" role="list" aria-hidden="true">
+                  {row.map((photo) => <PhotoCard photo={photo} photoOnly group={group} decorative />)}
+                </ul>
+              ))}
+            </div>
+            <div class="photo-marquee__unit" aria-hidden="true">
+              {Array.from({ length: marqueeCopies(row) }, () => (
+                <ul class="photo-shelf__row photo-marquee__duplicate" role="list" aria-hidden="true">
+                  {row.map((photo) => <PhotoCard photo={photo} photoOnly group={group} decorative />)}
+                </ul>
+              ))}
+            </div>
+          </div>
+        </div>
+      )
+    ))}
+  </div>
 ) : (
-  <ul class:list={["photo-grid", { "photo-grid--masonry": masonry }]} role="list">
+  <ul class="photo-grid" role="list">
     {photos.map((photo, index) => (
-      <PhotoCard photo={photo} masonry={masonry} eager={index < eagerLimit} priority={index === 0 && eagerLimit > 0} group={group} />
+      <PhotoCard photo={photo} eager={index < eagerLimit} priority={index === 0 && eagerLimit > 0} group={group} />
     ))}
   </ul>
 )}
@@ -52,30 +86,16 @@ const rows = photos.length > split ? [photos.slice(0, split), photos.slice(split
     gap: var(--grid-gap);
   }
 
-  .photo-grid--masonry {
-    display: block;
-    columns: 2;
-    column-gap: var(--grid-gap);
-  }
-
-  .photo-grid--masonry > :global(.photo-grid__item) {
-    break-inside: avoid;
-    width: 100%;
-    margin-block-end: var(--grid-gap);
-  }
-
   @media (min-width: 768px) {
     .photo-grid {
       grid-template-columns: repeat(3, 1fr);
     }
-    .photo-grid--masonry { columns: 3; }
   }
 
   @media (min-width: 1280px) {
     .photo-grid {
       grid-template-columns: repeat(4, 1fr);
     }
-    .photo-grid--masonry { columns: 4; }
   }
 
   .photo-shelf {
@@ -99,6 +119,49 @@ const rows = photos.length > split ? [photos.slice(0, split), photos.slice(split
 
   .photo-shelf__row > :global(.photo-grid__item) {
     width: min(80vw, calc(var(--shelf-photo-height) * var(--photo-ratio)));
+  }
+
+  .photo-marquee {
+    --shelf-photo-height: clamp(7rem, 16vw, 13rem);
+    display: grid;
+    gap: var(--grid-gap);
+    overflow: hidden;
+  }
+
+  .photo-marquee__window {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .photo-marquee__track {
+    display: flex;
+    width: max-content;
+    animation: featured-marquee 72s linear infinite;
+    will-change: transform;
+  }
+
+  .photo-marquee__unit { display: flex; width: max-content; }
+  .photo-marquee__unit > .photo-shelf__row { padding-inline-end: var(--grid-gap); }
+
+  .photo-marquee__window--reverse .photo-marquee__track {
+    animation-direction: reverse;
+    animation-duration: 84s;
+  }
+
+  .photo-marquee__window:hover .photo-marquee__track,
+  .photo-marquee__window:focus-within .photo-marquee__track {
+    animation-play-state: paused;
+  }
+
+  @keyframes featured-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .photo-marquee__window { overflow-x: auto; overflow-y: hidden; }
+    .photo-marquee__track { animation: none; }
+    .photo-marquee__unit[aria-hidden="true"] { display: none; }
   }
   @media (min-width: 640px) {
     .photo-shelf { --shelf-photo-height: var(--photo-thumb-height); }
