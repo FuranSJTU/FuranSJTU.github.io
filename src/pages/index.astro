@@ -2,7 +2,7 @@
 /**
  * 首页（策展式）
  * - 精选照片：展示全部精选标记，按拍摄日期倒序
- * - 相册导览：按分类分组，组内按拍摄日期倒序；每组只展示前若干张预览，
+ * - 相册导览：每组优先展示全部精选，不足预览数量时再用最新照片补齐；
  *   组间用标题分隔（规则 3 + 呼吸点），并链接到分类页看全量——首页不再平铺全部照片
  * - 卡片默认只有画面，hover/聚焦浮现标题日期，触屏常显（规则 4）
  * - 加载：精选区前 6 张立即加载，其余懒加载 + 主色占位（规则 6）
@@ -25,14 +25,17 @@ const all = [...(photosData.photos as unknown as PhotoEntry[])].sort(
 // 首页精选区展示全部标记照片；all 已按拍摄日期倒序。
 const featured = all.filter((p) => p.featured);
 
-// 规则 3：按分类分组，组内已按拍摄日期倒序；每组只取前 PREVIEW_LIMIT 张预览
+// 相册导览优先显示该组全部精选；不足 PREVIEW_LIMIT 时，再用最新非精选照片补齐。
+// 若精选多于预览数量，则精选全部展示，不截断。
 const groups = photosData.categories
   .map((category) => {
     const photos = all.filter((p) => p.category === category.slug);
+    const selected = photos.filter((p) => p.featured);
+    const latest = photos.filter((p) => !p.featured).slice(0, Math.max(0, PREVIEW_LIMIT - selected.length));
     return {
       ...category,
       photos,
-      preview: photos.slice(0, PREVIEW_LIMIT),
+      preview: [...selected, ...latest],
     };
   })
   .filter((g) => g.photos.length > 0);
@@ -61,7 +64,7 @@ const shown = [...shownMap.values()];
           <h2 id="featured-heading" class="section-title">精选照片</h2>
           <span class="tour-group__count">{featured.length} 张</span>
         </div>
-        <PhotoGrid photos={featured} eagerLimit={6} group="homepage-featured" />
+        <PhotoGrid photos={featured} eagerLimit={6} group="homepage-featured" masonry />
       </div>
     </section>
   )}

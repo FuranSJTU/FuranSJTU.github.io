@@ -8,11 +8,13 @@
 import type { PhotoEntry } from '@/data/types';
 import PhotoCard from '@/components/PhotoCard.astro';
 
-const { photos, eagerLimit = 6, horizontal = false, group = '' } = Astro.props as {
+const { photos, eagerLimit = 6, horizontal = false, group = '', masonry = false } = Astro.props as {
   photos: PhotoEntry[];
   eagerLimit?: number;
   /** 横向相册：照片保持比例，同一分组的两排一起滚动。 */
   horizontal?: boolean;
+  /** 瀑布流：保持照片原比例，按列排布。 */
+  masonry?: boolean;
   /** 灯箱分组标识：同组照片才会在灯箱内互相翻页 */
   group?: string;
 };
@@ -32,9 +34,9 @@ const rows = photos.length > split ? [photos.slice(0, split), photos.slice(split
     ))}
   </div>
 ) : (
-  <ul class="photo-grid" role="list">
+  <ul class:list={["photo-grid", { "photo-grid--masonry": masonry }]} role="list">
     {photos.map((photo, index) => (
-      <PhotoCard photo={photo} eager={index < eagerLimit} priority={index === 0 && eagerLimit > 0} group={group} />
+      <PhotoCard photo={photo} masonry={masonry} eager={index < eagerLimit} priority={index === 0 && eagerLimit > 0} group={group} />
     ))}
   </ul>
 )}
@@ -50,16 +52,30 @@ const rows = photos.length > split ? [photos.slice(0, split), photos.slice(split
     gap: var(--grid-gap);
   }
 
+  .photo-grid--masonry {
+    display: block;
+    columns: 2;
+    column-gap: var(--grid-gap);
+  }
+
+  .photo-grid--masonry > :global(.photo-grid__item) {
+    break-inside: avoid;
+    width: 100%;
+    margin-block-end: var(--grid-gap);
+  }
+
   @media (min-width: 768px) {
     .photo-grid {
       grid-template-columns: repeat(3, 1fr);
     }
+    .photo-grid--masonry { columns: 3; }
   }
 
   @media (min-width: 1280px) {
     .photo-grid {
       grid-template-columns: repeat(4, 1fr);
     }
+    .photo-grid--masonry { columns: 4; }
   }
 
   .photo-shelf {
