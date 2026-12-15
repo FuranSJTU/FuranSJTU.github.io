@@ -1,15 +1,14 @@
 ---
 /**
  * 首页（策展式）
- * - Hero：单张横向精选大图 + 一句引言（规则 2）
+ * - 精选照片：展示全部精选标记，按拍摄日期倒序
  * - 相册导览：按分类分组，组内按拍摄日期倒序；每组只展示前若干张预览，
  *   组间用标题分隔（规则 3 + 呼吸点），并链接到分类页看全量——首页不再平铺全部照片
  * - 卡片默认只有画面，hover/聚焦浮现标题日期，触屏常显（规则 4）
- * - 加载：Hero 立即加载做首屏，其余懒加载 + 主色占位（规则 6）
- * - 灯箱：收录首页实际展示的照片，点击任意卡片/Hero 打开大图
+ * - 加载：精选区前 6 张立即加载，其余懒加载 + 主色占位（规则 6）
+ * - 灯箱：收录首页实际展示的照片，点击任意卡片打开大图
  */
 import Base from '@/layouts/Base.astro';
-import Hero from '@/components/Hero.astro';
 import PhotoGrid from '@/components/PhotoGrid.astro';
 import CategoryTabs from '@/components/CategoryTabs.astro';
 import Lightbox from '@/components/Lightbox.astro';
@@ -19,19 +18,12 @@ import photosData from '@/data/photos.json';
 import type { PhotoEntry } from '@/data/types';
 
 const PREVIEW_LIMIT = 8;
-// Hero 引言（与页头站点简介区分，避免重复）
-const heroIntro = '把沿途的光，留给值得回望的时刻。';
 
 const all = [...(photosData.photos as unknown as PhotoEntry[])].sort(
   (a, b) => b.takenAt.localeCompare(a.takenAt) || a.id.localeCompare(b.id),
 );
-
-// 规则 2：Hero 取最新一张横向 featured；无横向 featured 时退回最新 featured，再退回最新横向
-const hero =
-  all.find((p) => p.featured && p.width >= p.height) ??
-  all.find((p) => p.featured) ??
-  all.find((p) => p.width >= p.height) ??
-  all[0];
+// 首页精选区展示全部标记照片；all 已按拍摄日期倒序。
+const featured = all.filter((p) => p.featured);
 
 // 规则 3：按分类分组，组内已按拍摄日期倒序；每组只取前 PREVIEW_LIMIT 张预览
 const groups = photosData.categories
@@ -45,9 +37,9 @@ const groups = photosData.categories
   })
   .filter((g) => g.photos.length > 0);
 
-// 灯箱只收录首页实际展示的照片（Hero + 各组预览，按 id 去重），前后翻页不与未展示照片混杂
+// 灯箱只收录首页实际展示的照片（全部精选 + 各组预览，按 id 去重），前后翻页不与未展示照片混杂
 const shownMap = new Map<string, PhotoEntry>();
-if (hero) shownMap.set(hero.id, hero);
+for (const p of featured) shownMap.set(p.id, p);
 for (const g of groups) for (const p of g.preview) shownMap.set(p.id, p);
 const shown = [...shownMap.values()];
 ---
@@ -62,7 +54,17 @@ const shown = [...shownMap.values()];
     </header>
   </div>
 
-  {hero && <Hero photo={hero} intro={heroIntro} group="hero" />}
+  {featured.length > 0 && (
+    <section class="section exhibition-section" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="featured-head">
+          <h2 id="featured-heading" class="section-title">精选照片</h2>
+          <span class="tour-group__count">{featured.length} 张</span>
+        </div>
+        <PhotoGrid photos={featured} eagerLimit={6} group="homepage-featured" />
+      </div>
+    </section>
+  )}
 
   <section class="section exhibition-section" aria-labelledby="albums-heading">
     <div class="container">
@@ -132,6 +134,9 @@ const shown = [...shownMap.values()];
 
   .exhibition-section { padding-block: var(--space-5) var(--space-5); }
   .exhibition-section + .exhibition-section { padding-block-start: var(--space-6); }
+
+  .featured-head { display: flex; align-items: baseline; gap: var(--space-3); margin-block-end: var(--space-4); }
+  .featured-head .section-title { margin: 0; }
 
   /* 相册导览：组间用留白 + 细分隔线作呼吸点 */
   .album-tour {
