@@ -86,11 +86,29 @@ export async function albumAction(request, data, groups) {
   throw new Error('未知的相册操作。');
 }
 
-export async function homepageAction(request) {
+export async function homepageAction(request, data) {
   if (!Number.isSafeInteger(request.albumPreviewCount) || request.albumPreviewCount < 0) {
     throw new Error('每个相册的目标照片数请输入 0 或更大的整数。');
   }
-  return transaction((tx) => tx.write(homepagePath, { albumPreviewCount: request.albumPreviewCount }));
+  const settings = await readJson(homepagePath);
+  settings.albumPreviewCount = request.albumPreviewCount;
+  const { featuredOrder } = request;
+  if (featuredOrder === undefined) return transaction((tx) => tx.write(homepagePath, settings));
+
+  const knownIds = new Set(data.photos.map((photo) => photo.id));
+  if (!Array.isArray(featuredOrder) || new Set(featuredOrder).size !== featuredOrder.length
+      || featuredOrder.some((id) => !knownIds.has(id))) {
+    throw new Error('精选列表包含重复或已移除的照片，请重新打开窗口。');
+  }
+  settings.featuredOrder = featuredOrder;
+  const chosen = new Set(featuredOrder);
+  return transaction(async (tx) => {
+    for (const photo of data.photos) {
+      if (Boolean(photo.featured) !== chosen.has(photo.id)) photo.featured = chosen.has(photo.id);
+    }
+    await tx.write(dataPath, data);
+    await tx.write(homepagePath, settings);
+  });
 }
 
 // ---------------------------------------------------------------- 分组

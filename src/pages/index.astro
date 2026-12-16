@@ -23,8 +23,12 @@ const ALBUM_PREVIEW_TARGET = homepage.albumPreviewCount;
 const all = [...(photosData.photos as unknown as PhotoEntry[])].sort(
   (a, b) => b.takenAt.localeCompare(a.takenAt) || a.id.localeCompare(b.id),
 );
-// 首页精选区展示全部标记照片；all 已按拍摄日期倒序。
-const featured = all.filter((p) => p.featured);
+// 手动排序优先，后来标记的精选照片按拍摄日期追加。
+const featuredOrder = (homepage as { featuredOrder?: string[] }).featuredOrder ?? [];
+const featuredRank = new Map(featuredOrder.map((id, rank) => [id, rank]));
+const featured = all.filter((p) => p.featured).sort((a, b) =>
+  (featuredRank.get(a.id) ?? featuredOrder.length) - (featuredRank.get(b.id) ?? featuredOrder.length),
+);
 
 // 相册导览优先显示该组全部精选；精选不足用户设定的目标数量时，再用最新非精选照片补齐。
 // 精选永远不截断，目标数量为 0 时只显示精选。

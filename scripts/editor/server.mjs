@@ -123,7 +123,7 @@ export async function mutate(request) {
   const [data, groups] = await load();
   const { action } = request;
   if (action === 'scan-live') return scan(data, validateLibrary);
-  if (action === 'homepage-settings') return homepageAction(request);
+  if (action === 'homepage-settings') return homepageAction(request, data);
   if (action === 'upload') {
     const category = request.category;
     if (!/^[a-z0-9][a-z0-9-]*$/.test(category) || !data.categories.some(({ slug }) => slug === category)) throw new Error('请选择有效的相册。');

@@ -133,6 +133,7 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
 </nav>
 
 <section id="tab-photos" role="tabpanel">
+  <section class="panel"><button data-homepage-edit type="button">编辑首页照片…</button></section>
   <section class="panel"><h2>添加照片</h2>
     <div class="fields" style="margin-bottom:12px">
       <label>加入分组<select id="upload-group"></select></label>
@@ -165,13 +166,26 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
 </section>
 
 <section id="tab-albums" role="tabpanel" hidden>
-  <section class="panel"><h2>首页相册导览</h2>
+  <section class="panel"><h2>首页相册</h2>
+    <button data-homepage-edit type="button">编辑首页照片…</button>
+  </section>
+  <dialog id="homepage-dialog" aria-labelledby="homepage-heading">
+    <h2 id="homepage-heading">编辑首页相册</h2>
     <form id="homepage-form" class="fields">
       <label>每个相册导览补足到几张<input name="albumPreviewCount" type="number" min="0" step="1" required></label>
       <p class="status">精选照片始终全部显示；如果精选不足这个数量，首页会按日期补入最新照片。设为 0 时只显示精选。</p>
-      <div class="actions wide"><button class="primary">保存首页设置</button></div>
+      <div class="wide">
+        <h3>首页精选照片</h3>
+        <label>搜索并添加照片<input id="homepage-search" type="search" placeholder="输入标题、相册或拍摄日期"></label>
+        <div id="homepage-results"></div>
+        <div id="homepage-pages" class="actions"></div>
+        <p id="homepage-count" class="status"></p>
+        <div id="homepage-selected"></div>
+      </div>
+      <p id="homepage-error" class="status wide" role="alert"></p>
+      <div class="actions wide"><button class="primary">保存首页设置</button><button id="homepage-cancel" type="button">关闭</button></div>
     </form>
-  </section>
+  </dialog>
   <section class="panel"><h2>新建相册</h2>
     <form id="album-create" class="fields">
       <label>相册名称<input name="label" maxlength="40" required placeholder="例如：城市漫步"></label>

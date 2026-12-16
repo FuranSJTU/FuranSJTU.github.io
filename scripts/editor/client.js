@@ -633,7 +633,6 @@ $('start-upload').addEventListener('click', async () => {
 
 // ---------------------------------------------------------------- 相册页
 function renderAlbums() {
-  $('homepage-form').elements.albumPreviewCount.value = library.homepage.albumPreviewCount;
   const list = $('albums');
   list.replaceChildren();
   library.categories.forEach((c, index) => {
@@ -668,10 +667,92 @@ function renderAlbums() {
   }
   renderGroups();
 }
+const homepageDialog = $('homepage-dialog');
+document.body.append(homepageDialog);
+let homepageIds = [];
+let homepagePage = 0;
+
+function renderHomepageEditor() {
+  const photos = new Map(library.photos.map((photo) => [photo.id, photo]));
+  const selectedIds = new Set(homepageIds);
+  const labels = new Map(library.categories.map((album) => [album.slug, album.label]));
+  const search = $('homepage-search').value.trim().toLowerCase();
+  function row(photo, ...controls) {
+    return el('div', { class: 'album-item' },
+      el('img', { src: photo.src[400].webp, alt: photo.alt, loading: 'lazy' }),
+      el('div', { class: 'grow' }, el('strong', { text: photo.title }),
+        el('small', { text: [labels.get(photo.category), photo.takenAt].join(' · ') })),
+      ...controls);
+  }
+  $('homepage-count').textContent = `已选 ${homepageIds.length} 张 · 按下方顺序展示`;
+  $('homepage-selected').replaceChildren(...homepageIds.flatMap((id, index) => {
+    const photo = photos.get(id);
+    if (!photo) return [];
+    const move = (offset) => {
+      const target = index + offset;
+      if (target < 0 || target >= homepageIds.length) return;
+      homepageIds.splice(target, 0, homepageIds.splice(index, 1)[0]);
+      renderHomepageEditor();
+    };
+    const up = button('上移', () => move(-1));
+    const down = button('下移', () => move(1));
+    up.disabled = index === 0;
+    down.disabled = index === homepageIds.length - 1;
+    return [row(photo, up, down, button('移出精选', () => {
+      homepageIds.splice(index, 1);
+      renderHomepageEditor();
+    }))];
+  }));
+  $('homepage-results').replaceChildren();
+  const matches = library.photos.filter((photo) => !selectedIds.has(photo.id)
+    && [photo.title, photo.takenAt, labels.get(photo.category)].join(' ').toLowerCase().includes(search))
+    .sort((a, b) => b.takenAt.localeCompare(a.takenAt) || a.id.localeCompare(b.id));
+  const pageSize = 6;
+  const pages = Math.max(1, Math.ceil(matches.length / pageSize));
+  homepagePage = Math.min(homepagePage, pages - 1);
+  const start = homepagePage * pageSize;
+  $('homepage-results').append(...matches.slice(start, start + pageSize).map((photo) => row(photo, button('加入精选', () => {
+    homepageIds.push(photo.id);
+    renderHomepageEditor();
+  }))));
+  const previous = button('上一页', () => { homepagePage--; renderHomepageEditor(); });
+  const next = button('下一页', () => { homepagePage++; renderHomepageEditor(); });
+  previous.disabled = homepagePage === 0;
+  next.disabled = homepagePage === pages - 1;
+  $('homepage-pages').replaceChildren(previous, el('span', { class: 'status', text:
+    `${matches.length} 张可添加 · 第 ${homepagePage + 1} / ${pages} 页` }), next);
+}
+
+function openHomepageEditor() {
+  if (!library) return;
+  const featured = library.photos.filter((photo) => photo.featured)
+    .sort((a, b) => b.takenAt.localeCompare(a.takenAt) || a.id.localeCompare(b.id));
+  const activeIds = new Set(featured.map((photo) => photo.id));
+  homepageIds = [...new Set([...(library.homepage.featuredOrder ?? []).filter((id) => activeIds.has(id)), ...activeIds])];
+  $('homepage-form').elements.albumPreviewCount.value = library.homepage.albumPreviewCount;
+  $('homepage-search').value = '';
+  homepagePage = 0;
+  $('homepage-error').textContent = '';
+  renderHomepageEditor();
+  homepageDialog.showModal();
+}
+for (const trigger of document.querySelectorAll('[data-homepage-edit]')) {
+  trigger.addEventListener('click', openHomepageEditor);
+}
+$('homepage-search').addEventListener('input', () => {
+  homepagePage = 0;
+  renderHomepageEditor();
+});
+$('homepage-search').addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') event.preventDefault();
+});
+$('homepage-cancel').addEventListener('click', () => homepageDialog.close());
 $('homepage-form').addEventListener('submit', (e) => {
   e.preventDefault();
+  $('homepage-error').textContent = '';
   const albumPreviewCount = Number(e.target.elements.albumPreviewCount.value);
-  submit({ action: 'homepage-settings', albumPreviewCount }).catch(() => {});
+  submit({ action: 'homepage-settings', albumPreviewCount, featuredOrder: homepageIds }, () => homepageDialog.close())
+    .catch((error) => { $('homepage-error').textContent = error.message; });
 });
 const coverOf = (c) => c.coverPhoto ? library.photos.find((p) => p.id === c.coverPhoto) : photosIn(c.slug)[0];
 async function moveAlbum(index, delta) {
