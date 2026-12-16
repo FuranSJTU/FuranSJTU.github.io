@@ -101,9 +101,10 @@ await check('照片编辑 + 分组归属', async () => {
   let [d, g] = await load();
   const photo = d.photos[0];
   const grp = g.disney[0];
-  await photoAction({ action: 'photo-edit', id: photo.id, title: '新标题', alt: '画面描述文字', description: '说明', group: grp.id }, d, g);
+  await photoAction({ action: 'photo-edit', id: photo.id, title: '新标题', alt: '画面描述文字', description: '说明', group: grp.id, featured: true }, d, g);
   const [d2, g2] = await load();
   assert.equal(d2.photos.find((p) => p.id === photo.id).title, '新标题');
+  assert.equal(d2.photos.find((p) => p.id === photo.id).featured, true);
   assert.ok(g2.disney.find((s) => s.id === grp.id).photoIds.includes(photo.id));
 });
 

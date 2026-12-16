@@ -179,6 +179,7 @@ export async function photoAction(request, data, groups) {
     photo.title = required(request.title, '标题');
     photo.alt = String(request.alt ?? '').trim() || photo.title;
     photo.description = String(request.description ?? '').trim();
+    if (typeof request.featured === 'boolean') photo.featured = request.featured;
     setGroup(photo, request.group, groups);
     const save = (scratch) => transaction(async (tx) => {
       if (scratch) {

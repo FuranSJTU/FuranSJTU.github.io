@@ -5,56 +5,84 @@
 <title>内容工作台 · 光隙照片集</title>
 <style>
 :root{
-  --bg:#f5f5f7;--paper:#ffffff;--line:#e5e5ea;--line-strong:#d2d2d7;--ink:#1d1d1f;--muted:#6e6e73;
-  --blue:#0071e3;--blue-hover:#0077ed;--red:#ff3b30;--green:#34c759;--chip:#e8e8ed;
+  --bg:#f5f5f7;--surface:#fafafc;--paper:#ffffff;--line:#e5e5ea;--line-strong:#d2d2d7;--ink:#1d1d1f;--muted:#6e6e73;
+  --blue:#0071e3;--blue-hover:#0077ed;--blue-soft:#eef5ff;--blue-ink:#0b57c4;
+  --red:#ff3b30;--red-soft:#fff2f1;--red-line:#f0c9c6;
+  --amber-soft:#fff3e0;--amber-ink:#a35b00;
+  --green:#34c759;--chip:#e8e8ed;--hover:rgb(0 0 0 / 4%);--shadow:0 6px 22px rgb(0 0 0 / 10%);
+  --dialog-shadow:0 22px 72px rgb(0 0 0 / 20%);--backdrop:rgb(0 0 0 / 34%);
+  --badge-glass:rgb(255 255 255 / 86%);
   --ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);
   --dur-press:120ms;--dur-hover:180ms;--dur-ui:220ms;
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",sans-serif;
-  color:var(--ink);background:var(--bg);color-scheme:light;
+  color:var(--ink);background:var(--bg);color-scheme:light dark;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#141416;--surface:#1b1b1e;--paper:#212125;--line:#323238;--line-strong:#44444d;--ink:#f5f5f7;--muted:#a1a1a8;
+    --blue:#2997ff;--blue-hover:#45a5ff;--blue-soft:rgb(41 151 255 / 16%);--blue-ink:#8ac7ff;
+    --red:#ff5c54;--red-soft:rgb(255 92 84 / 14%);--red-line:rgb(255 92 84 / 40%);
+    --amber-soft:rgb(255 184 77 / 18%);--amber-ink:#ffd082;
+    --chip:#2c2c32;--hover:rgb(255 255 255 / 6%);--shadow:0 8px 28px rgb(0 0 0 / 45%);
+    --dialog-shadow:0 24px 72px rgb(0 0 0 / 55%);--backdrop:rgb(0 0 0 / 58%);
+    --badge-glass:rgb(28 28 32 / 84%);
+  }
 }
 *{box-sizing:border-box}body{margin:0;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit}
-main{width:min(100% - 32px,1080px);margin:0 auto;padding:32px 0 72px}
-header{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+main{width:min(100% - 32px,1120px);margin:0 auto;padding:28px 0 112px}
+header{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
 .header-controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
 .header-controls label{min-width:150px}
+.header-controls[data-scope="inactive"] #category-wrap{opacity:.55}
 h1{font-size:clamp(26px,4.5vw,34px);font-weight:700;letter-spacing:-.022em;line-height:1.1;margin:0}
 h2{font-size:15px;font-weight:600;letter-spacing:-.01em;margin:0 0 12px}
-h3{font-size:13px;font-weight:600;color:var(--muted);margin:18px 0 8px}
+h3{font-size:13px;font-weight:600;color:var(--muted);margin:16px 0 8px}
 
-/* 分段控件：灰槽 + 白色选中块滑动 */
-nav.tabs{position:relative;display:inline-flex;gap:2px;padding:3px;margin-bottom:20px;background:var(--chip);border-radius:11px}
+/* 分段控件：灰槽 + 选中块滑动 */
+nav.tabs{position:relative;display:inline-flex;gap:2px;padding:3px;margin-bottom:18px;background:var(--chip);border-radius:11px;max-width:100%;overflow-x:auto}
 nav.tabs .seg__thumb{position:absolute;top:3px;left:3px;height:calc(100% - 6px);border-radius:9px;background:var(--paper);
-  box-shadow:0 1px 3px rgb(0 0 0 / 12%),0 0 0 .5px rgb(0 0 0 / 5%);z-index:0;
+  box-shadow:0 1px 3px rgb(0 0 0 / 12%),0 0 0 .5px rgb(0 0 0 / 6%);z-index:0;
   transition:transform var(--dur-ui) var(--ease-in-out),width var(--dur-ui) var(--ease-in-out)}
-nav.tabs button{position:relative;z-index:1;flex:none;padding:6px 14px;border:0;border-radius:9px;background:transparent;
-  color:#3a3a3c;font-size:13px;font-weight:500;cursor:pointer;transition:color var(--dur-hover) ease,background-color var(--dur-hover) ease}
-nav.tabs button:hover{background:rgb(0 0 0 / 4%)}
+nav.tabs button{position:relative;z-index:1;flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:0;border-radius:9px;background:transparent;
+  color:var(--muted);font-size:13px;font-weight:500;cursor:pointer;transition:color var(--dur-hover) ease,background-color var(--dur-hover) ease}
+nav.tabs button:hover{background:var(--hover);color:var(--ink)}
 nav.tabs button[aria-selected=true]{color:var(--ink);font-weight:600;background:transparent}
+.tab-badge{font-size:11px;line-height:1;padding:2px 6px;border-radius:999px;background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.tab-dot{width:7px;height:7px;border-radius:999px;background:var(--blue)}
 
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:12px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px}
+details.panel{padding:0}
+details.panel summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;cursor:pointer;user-select:none}
+details.panel summary::-webkit-details-marker{display:none}
+details.panel summary strong{font-size:15px;font-weight:600;letter-spacing:-.01em}
+details.panel summary .status{margin:0}
+details.panel[open] summary{border-bottom:1px solid var(--line)}
+details.panel .panel-body{padding:16px 20px 20px}
+details.panel.drag-over{border-color:var(--blue);background:var(--blue-soft)}
+
 label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:500;color:var(--muted)}
 label.checkbox{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:13px;cursor:pointer}
 label.checkbox input{width:auto;margin:0;accent-color:var(--blue)}
 input,textarea,select{width:100%;padding:8px 10px;border:1px solid var(--line-strong);border-radius:8px;background:var(--paper);color:var(--ink);
   transition:border-color var(--dur-hover) ease,box-shadow var(--dur-hover) ease}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3.5px rgb(0 113 227 / 15%)}
-textarea{resize:vertical;min-height:90px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3.5px rgb(0 113 227 / 18%)}
+textarea{resize:vertical;min-height:84px}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide{grid-column:1/-1}
 .filter-bar{display:grid;grid-template-columns:minmax(180px,1.4fr) minmax(130px,1fr) minmax(160px,1fr) 84px;gap:10px}
 .split-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:start}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
 
-/* 按钮：矩形圆角，主次分明 */
-button{border:1px solid var(--line-strong);border-radius:8px;background:var(--paper);color:var(--ink);
-  padding:7px 13px;font-size:13px;font-weight:500;cursor:pointer;
+/* 按钮与链接按钮 */
+button,.btn-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line-strong);border-radius:8px;background:var(--paper);color:var(--ink);
+  padding:7px 13px;font-size:13px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap;
   transition:background-color var(--dur-hover) ease,border-color var(--dur-hover) ease,color var(--dur-hover) ease,transform var(--dur-press) var(--ease-out)}
-button:hover:not(:disabled){background:#f5f5f7}
-button:active:not(:disabled){transform:scale(.97)}
+button:hover:not(:disabled),.btn-link:hover{background:var(--surface)}
+button:active:not(:disabled),.btn-link:active{transform:scale(.97)}
 button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
 button.primary:hover:not(:disabled){background:var(--blue-hover);border-color:var(--blue-hover)}
-button.danger{color:var(--red);border-color:#f0c9c6}
-button.danger:hover:not(:disabled){background:#fff2f1}
+button.danger{color:var(--red);border-color:var(--red-line)}
+button.danger:hover:not(:disabled){background:var(--red-soft)}
 button:disabled{opacity:.42;cursor:not-allowed}
 :focus-visible{outline:3px solid rgb(0 113 227 / 45%);outline-offset:2px}
 
@@ -62,38 +90,80 @@ img{display:block;width:85px;height:72px;object-fit:cover;border-radius:8px;back
 [hidden]{display:none!important}
 .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .row p{margin:2px 0;color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 .card{border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--paper);display:flex;flex-direction:column;gap:6px;cursor:pointer;
-  transition:box-shadow var(--dur-hover) ease,transform var(--dur-hover) var(--ease-out)}
-.card:hover{box-shadow:0 4px 16px rgb(0 0 0 / 8%)}
-.card.selected{box-shadow:0 0 0 2px var(--blue)}
-.photo-picker-selected{border-color:var(--blue);box-shadow:0 0 0 2px rgb(0 113 227 / 22%);background:#f1f7ff}
-.card img{width:100%;height:110px}
+  transition:box-shadow var(--dur-hover) ease,border-color var(--dur-hover) ease,transform var(--dur-hover) var(--ease-out)}
+.card:hover{box-shadow:var(--shadow)}
+.card.selected{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.photo-picker-selected{border-color:var(--blue);box-shadow:0 0 0 2px rgb(0 113 227 / 24%);background:var(--blue-soft)}
+.card img{width:100%;height:auto;aspect-ratio:4 / 3}
+.photo-thumb-wrap{position:relative;border-radius:8px;overflow:hidden;background:var(--chip)}
+.photo-badges{position:absolute;top:6px;right:6px;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;pointer-events:none;max-width:calc(100% - 42px)}
 #queue{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
-#queue .card img{height:190px;object-fit:contain}
+#queue .card img{height:180px;aspect-ratio:auto;object-fit:contain}
 #queue small:empty{display:none}
 .card strong{font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card small{color:var(--muted);font-size:11.5px}
+.card small{color:var(--muted);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .photo-card{position:relative}
-.photo-select{position:absolute;top:14px;left:14px;display:grid;place-items:center;width:28px;height:28px;
-  cursor:pointer;background:var(--paper);border-radius:6px;box-shadow:0 1px 4px rgb(0 0 0 / 22%)}
-.photo-select input{width:16px;height:16px;margin:0;padding:0;cursor:pointer;accent-color:var(--blue)}
-.drop{border:1.5px dashed var(--line-strong);border-radius:12px;padding:24px;text-align:center;color:var(--muted);cursor:pointer;
+.photo-card.dragging{opacity:.45}
+.photo-select{position:absolute;top:14px;left:14px;display:grid;place-items:center;width:26px;height:26px;z-index:2;
+  cursor:pointer;background:var(--badge-glass);backdrop-filter:blur(8px);border-radius:6px;box-shadow:0 1px 4px rgb(0 0 0 / 22%);
+  opacity:.72;transition:opacity var(--dur-hover) ease}
+.photo-card:hover .photo-select,.photo-card.selected .photo-select,#photos.has-selection .photo-select,.photo-select:focus-within{opacity:1}
+.photo-select input{width:15px;height:15px;margin:0;padding:0;cursor:pointer;accent-color:var(--blue)}
+.drop{border:1.5px dashed var(--line-strong);border-radius:12px;padding:22px;text-align:center;color:var(--muted);cursor:pointer;
   transition:border-color var(--dur-hover) ease,background-color var(--dur-hover) ease}
 #drop{position:relative}
 #file-input{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
 #drop:focus-within{outline:3px solid rgb(0 113 227 / 45%);outline-offset:2px}
-.drop:hover{background:#fafafc}
-.drop.over{border-color:var(--blue);background:rgb(0 113 227 / 5%)}
-.badge{display:inline-block;align-self:flex-start;font-size:11px;font-weight:500;padding:2px 7px;border-radius:999px;background:var(--chip);color:var(--muted);margin-left:6px}
-.badge.ref{background:#e8f0fe;color:#0b57c4}
-.badge.feat{background:#fff3e0;color:#a35b00}
-#notice{position:sticky;bottom:12px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;
-  padding:10px 14px;margin-top:12px;font-size:13px;box-shadow:0 6px 22px rgb(0 0 0 / 10%)}
+.drop:hover{background:var(--surface)}
+.drop.over{border-color:var(--blue);background:var(--blue-soft)}
+.badge{display:inline-block;font-size:10.5px;font-weight:600;line-height:1.2;padding:2px 6px;border-radius:999px;
+  background:var(--badge-glass);backdrop-filter:blur(8px);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0 / 16%)}
+.badge.ref{background:var(--blue-soft);color:var(--blue-ink)}
+.badge.feat{background:var(--amber-soft);color:var(--amber-ink)}
+.badge.inline{backdrop-filter:none;box-shadow:none;background:var(--chip);color:var(--muted);margin-left:6px}
+
+/* 底部悬浮堆叠区：批量操作栏 + 通知条 */
+.floating-stack{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(100% - 24px,1120px);
+  display:flex;flex-direction:column;gap:8px;z-index:30;pointer-events:none}
+.floating-stack > *{pointer-events:auto}
+.batch-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;
+  background:var(--paper);border:1px solid var(--line-strong);border-radius:12px;box-shadow:var(--shadow)}
+.batch-bar .actions{margin-top:0;gap:6px}
+#notice{background:var(--paper);color:var(--ink);border:1px solid var(--line-strong);border-radius:10px;
+  padding:10px 14px;margin:0;font-size:13px;box-shadow:var(--shadow)}
 #notice:empty{display:none}
-dialog{width:min(100% - 24px,640px);padding:22px;border:1px solid var(--line);border-radius:16px;color:inherit;background:var(--paper);
-  box-shadow:0 22px 72px rgb(0 0 0 / 18%)}
-dialog::backdrop{background:rgb(0 0 0 / 32%)}
+
+/* 弹窗统一规范 */
+dialog{width:min(100% - 24px,640px);max-height:90vh;padding:20px 22px;border:1px solid var(--line);border-radius:16px;color:inherit;background:var(--paper);
+  box-shadow:var(--dialog-shadow)}
+dialog[open]{display:flex;flex-direction:column;gap:12px}
+dialog::backdrop{background:var(--backdrop)}
+dialog h2{margin:0}
+.dialog-scroll{overflow:auto;min-height:0;flex:1;padding-right:2px}
+.dialog-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.dialog-footer .actions{margin-top:0}
+.dialog-footer .status{margin:0}
+
+dialog#homepage-dialog{width:min(100% - 24px,920px)}
+#homepage-form{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
+.homepage-top{display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:12px;align-items:end}
+.homepage-top .status{margin:0}
+.homepage-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;min-height:0;flex:1}
+.homepage-col{display:flex;flex-direction:column;min-height:0}
+.homepage-col h3{margin:0 0 8px}
+.homepage-search-row{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:8px;margin-bottom:8px}
+.homepage-list{overflow:auto;max-height:42vh;padding-right:4px}
+.homepage-rank{min-width:28px;text-align:center;font-size:12px;font-weight:600;color:var(--muted)}
+.homepage-rank.eager{color:var(--blue-ink)}
+.album-item.drag-over{border-top:2px solid var(--blue);background:var(--blue-soft)}
+
+.photo-edit-head{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;padding:10px 12px;
+  border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.photo-edit-head img{width:120px;height:90px}
+.photo-edit-info{display:flex;flex-direction:column;gap:6px;min-width:0}
+
 .status{font-size:12.5px;color:var(--muted);white-space:pre-wrap}
 .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px}
 .editor{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -102,73 +172,81 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
 .preview img{width:100%;height:auto;margin:8px 0}
 .toolbar{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
 .toolbar button{padding:4px 10px;font-size:12px;border-radius:7px}
-.album-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.album-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .album-item .grow{flex:1;min-width:0}
-.album-item strong{display:block;font-size:13.5px;font-weight:600}
-.album-item small{color:var(--muted);font-size:12px}
+.album-item strong{display:block;font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.album-item small{color:var(--muted);font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .share-item{padding:14px 0;border-top:1px solid var(--line)}
 .share-item:last-child{padding-bottom:0}
 .share-item h3{margin:0 0 4px;color:var(--ink);overflow-wrap:anywhere}
 .share-item p{margin:0 0 8px}
 .drag{cursor:grab}
+#check-output:empty{display:none}
+[data-album-line-break]{margin-top:6px}
 
-@media(max-width:760px){.filter-bar,.split-2,.homepage-columns{grid-template-columns:1fr}}
-@media(max-width:640px){.fields,.editor{grid-template-columns:1fr}.row{grid-template-columns:auto minmax(0,1fr)}.row .actions{grid-column:2;margin-top:0}}
+#pick-body{display:block}
+.photo-picker-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.photo-picker-grid{max-height:min(58vh,560px);overflow:auto;padding:2px}
+
+@media(max-width:760px){
+  .filter-bar,.split-2,.homepage-columns,.homepage-top,.homepage-search-row{grid-template-columns:1fr}
+  .homepage-list{max-height:30vh}
+}
+@media(max-width:640px){
+  .fields,.editor,.photo-edit-head{grid-template-columns:1fr}
+  .row{grid-template-columns:auto minmax(0,1fr)}
+  .row .actions{grid-column:2;margin-top:0}
+}
+@media(max-width:520px){.photo-picker-tools{grid-template-columns:1fr 1fr}.photo-picker-tools input{grid-column:1/-1}}
 @media(max-width:390px){nav.tabs button{padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
   nav.tabs .seg__thumb{transition:none}
 }
-#pick-body{display:block}
-.photo-picker-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
-.photo-picker-grid{max-height:min(58vh,560px);overflow:auto;padding:2px}
-dialog#homepage-dialog{width:min(100% - 24px,880px);max-height:90vh}
-dialog#homepage-dialog[open]{display:flex;flex-direction:column}
-#homepage-form{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
-.homepage-top{display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:12px;align-items:end}
-.homepage-top .status{margin:0}
-.homepage-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;min-height:0;flex:1}
-.homepage-col{display:flex;flex-direction:column;min-height:0}
-.homepage-col h3{margin:0 0 8px}
-.homepage-list{overflow:auto;max-height:42vh;padding-right:4px}
-.dialog-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
-.dialog-footer .actions{margin-top:0}
-.dialog-footer .status{margin:0}
-#check-output:empty{display:none}
-[data-album-line-break]{margin-top:6px}
-@media(max-width:760px){.homepage-top{grid-template-columns:1fr}.homepage-list{max-height:30vh}}
-@media(max-width:520px){.photo-picker-tools{grid-template-columns:1fr 1fr}.photo-picker-tools input{grid-column:1/-1}}
 </style>
 <script type="module" src="/client.js"></script>
 </head>
 <body><main>
-<header><h1>内容工作台</h1><div class="header-controls"><button data-homepage-edit type="button">编辑首页照片…</button><label>当前相册<select id="category"></select></label></div></header>
+<header>
+  <h1>内容工作台</h1>
+  <div class="header-controls" id="header-controls" data-scope="active">
+    <a href="http://localhost:4321/" target="_blank" rel="noopener" class="btn-link" id="preview-link">本地预览 ↗</a>
+    <button data-homepage-edit type="button">编辑首页照片…</button>
+    <label id="category-wrap">当前相册<select id="category"></select></label>
+  </div>
+</header>
 <nav class="tabs" role="tablist" id="tabs">
   <span class="seg__thumb" aria-hidden="true"></span>
   <button role="tab" data-tab="photos" aria-selected="true">照片</button>
   <button role="tab" data-tab="albums" aria-selected="false">相册</button>
   <button role="tab" data-tab="posts" aria-selected="false">文章</button>
   <button role="tab" data-tab="shares" aria-selected="false" id="shares-tab" aria-controls="tab-shares">分享</button>
-  <button role="tab" data-tab="trash" aria-selected="false">回收站</button>
-  <button role="tab" data-tab="publish" aria-selected="false">发布</button>
+  <button role="tab" data-tab="trash" aria-selected="false" id="trash-tab">回收站<span id="trash-badge" class="tab-badge" hidden></span></button>
+  <button role="tab" data-tab="publish" aria-selected="false" id="publish-tab">发布<span id="publish-dot" class="tab-dot" hidden aria-label="有待同步改动"></span></button>
 </nav>
 
 <section id="tab-photos" role="tabpanel">
-  <section class="panel"><h2>添加照片</h2>
-    <div class="fields" style="margin-bottom:12px">
-      <label>加入分组<select id="upload-group"></select></label>
-      <label class="wide checkbox"><input id="auto-live" type="checkbox" checked> 自动匹配 Mac 照片图库中的实况</label>
-      <small class="wide">同名 MOV 优先。自动匹配时会核对画面和拍摄日期，无法确认时只保存静态照片。实况视频可能包含声音。</small>
-      <label class="wide drop" id="drop" for="file-input">点击选择或拖入照片和同名 MOV（JPG / PNG / WebP / TIFF / HEIC，单个文件 ≤ 40 MB）<input id="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.heic,.heif,.mov,image/jpeg,image/png,image/webp,image/tiff,image/heic,image/heif,video/quicktime" multiple></label>
+  <details id="upload-panel" class="panel">
+    <summary>
+      <strong>添加照片</strong>
+      <span id="upload-summary-hint" class="status">点击展开或直接拖入照片与同名 MOV</span>
+    </summary>
+    <div class="panel-body">
+      <div class="fields" style="margin-bottom:12px">
+        <label>加入分组<select id="upload-group"></select></label>
+        <label class="wide checkbox"><input id="auto-live" type="checkbox" checked> 自动匹配 Mac 照片图库中的实况</label>
+        <small class="wide status" style="margin:0">同名 MOV 优先。自动匹配时会核对画面和拍摄日期，无法确认时只保存静态照片。实况视频可能包含声音。</small>
+        <label class="wide drop" id="drop" for="file-input">点击选择或拖入照片和同名 MOV（JPG / PNG / WebP / TIFF / HEIC，单个文件 ≤ 40 MB）<input id="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.heic,.heif,.mov,image/jpeg,image/png,image/webp,image/tiff,image/heic,image/heif,video/quicktime" multiple></label>
+      </div>
+      <div id="queue" class="grid"></div>
+      <div class="actions">
+        <button id="start-upload" class="primary" disabled>开始添加</button>
+        <button type="button" id="scan-live">扫描全部相册，补齐实况</button>
+        <span id="upload-status" class="status"></span>
+        <span role="status" id="scan-result" class="status"></span>
+      </div>
     </div>
-    <div id="queue" class="grid"></div>
-    <div class="actions">
-      <button id="start-upload" class="primary" disabled>开始添加</button>
-      <button type="button" id="scan-live">扫描全部相册，补齐实况</button>
-      <span id="upload-status" class="status"></span>
-      <span role="status" id="scan-result" class="status"></span>
-    </div>
-  </section>
+  </details>
   <section class="panel"><h2>已有照片</h2>
     <div class="filter-bar">
       <label>搜索标题<input id="search" type="search" placeholder="输入关键词"></label>
@@ -177,12 +255,10 @@ dialog#homepage-dialog[open]{display:flex;flex-direction:column}
       <label>每页<select id="page-size"><option>24</option><option>48</option><option>96</option></select></label>
     </div>
     <div class="actions" style="margin-top:10px">
-      <button id="select-all">全选当前结果</button><button id="select-none">取消选择</button>
-      <button id="batch-share" class="primary" disabled>创建受限分享…</button>
-      <button id="batch-move" disabled>移动到相册…</button><button id="batch-group" disabled>修改分组…</button>
-      <button id="batch-feature" disabled>设为精选</button><button id="batch-unfeature" disabled>取消精选</button>
-      <button id="batch-remove" class="danger" disabled>移除</button>
-      <button id="drag-toggle">开启拖拽排序</button><span id="sel-count" class="status"></span>
+      <button id="select-all">全选当前结果</button>
+      <button id="select-none">取消选择</button>
+      <button id="drag-toggle">开启拖拽排序</button>
+      <span id="drag-hint" class="status"></span>
     </div>
     <div id="photos" class="grid" style="margin-top:12px"></div>
     <div class="actions"><button id="prev-page">上一页</button><span id="page-info" class="status"></span><button id="next-page">下一页</button></div>
@@ -199,13 +275,16 @@ dialog#homepage-dialog[open]{display:flex;flex-direction:column}
       </div>
       <div class="homepage-columns">
         <div class="homepage-col">
-          <h3>已选精选</h3>
+          <h3>已选精选（支持拖动或按钮排序）</h3>
           <p id="homepage-count" class="status" style="margin-top:0"></p>
           <div id="homepage-selected" class="homepage-list"></div>
         </div>
         <div class="homepage-col">
           <h3>搜索并添加照片</h3>
-          <label style="margin-bottom:8px">关键词（标题、相册或日期）<input id="homepage-search" type="search" placeholder="输入标题、相册或拍摄日期"></label>
+          <div class="homepage-search-row">
+            <label>关键词<input id="homepage-search" type="search" placeholder="标题、相册或日期"></label>
+            <label>按相册<select id="homepage-album"></select></label>
+          </div>
           <div id="homepage-results" class="homepage-list"></div>
           <div id="homepage-pages" class="actions"></div>
         </div>
@@ -305,37 +384,97 @@ dialog#homepage-dialog[open]{display:flex;flex-direction:column}
     <div class="actions"><button id="publish" class="primary" type="button" disabled>检查并发布</button><a id="published-link" target="_blank" rel="noopener" hidden>打开公网网站</a></div></section>
 </section>
 
-<p role="status" id="notice"></p>
-<dialog id="pick-dialog"><h2 id="pick-title">选择</h2><div id="pick-body" class="grid"></div>
-  <div class="actions"><button id="pick-cancel">取消</button><button type="button" id="pick-confirm" class="primary" hidden>插入已选照片（0）</button></div></dialog>
-<dialog id="photo-dialog"><h2>编辑照片</h2><p id="photo-notice" role="status" class="status"></p>
-  <form id="photo-form" class="fields">
-    <label>标题<input name="title" maxlength="120" required></label>
-    <label>分组<select name="group"></select></label>
-    <label class="wide">画面描述（可选）<textarea name="alt"></textarea></label>
-    <label class="wide">单张说明（可选）<textarea name="description"></textarea></label>
-    <label class="wide">配套实况 MOV（可选）
-      <input id="photo-live-file" type="file" accept=".mov,video/quicktime" aria-describedby="photo-live-status">
-      <span id="photo-live-status" class="status"></span>
-    </label>
-    <div class="actions wide"><button class="primary">保存照片</button><button id="photo-cancel" type="button">取消</button></div>
-  </form></dialog>
+<div class="floating-stack">
+  <div id="batch-bar" class="batch-bar" hidden>
+    <span id="sel-count" class="status"></span>
+    <div class="actions">
+      <button id="batch-share" class="primary" disabled>创建受限分享…</button>
+      <button id="batch-move" disabled>移动到相册…</button>
+      <button id="batch-group" disabled>修改分组…</button>
+      <button id="batch-feature" disabled>设为精选</button>
+      <button id="batch-unfeature" disabled>取消精选</button>
+      <button id="batch-remove" class="danger" disabled>移除</button>
+      <button id="batch-clear" type="button">清空选择</button>
+    </div>
+  </div>
+  <p role="status" id="notice"></p>
+</div>
+
+<dialog id="pick-dialog">
+  <h2 id="pick-title">选择</h2>
+  <div id="pick-body" class="grid dialog-scroll"></div>
+  <div class="dialog-footer">
+    <span></span>
+    <div class="actions"><button type="button" id="pick-confirm" class="primary" hidden>插入已选照片（0）</button><button id="pick-cancel" type="button">取消</button></div>
+  </div>
+</dialog>
+
+<dialog id="photo-dialog" aria-labelledby="photo-dialog-heading">
+  <h2 id="photo-dialog-heading">编辑照片</h2>
+  <form id="photo-form" class="dialog-scroll">
+    <div class="fields">
+      <div class="photo-edit-head wide">
+        <img id="photo-preview" src="" alt="">
+        <div class="photo-edit-info">
+          <p id="photo-meta" class="status" style="margin:0"></p>
+          <label class="checkbox"><input type="checkbox" name="featured"> 设为首页精选</label>
+        </div>
+      </div>
+      <label>标题<input name="title" maxlength="120" required></label>
+      <label>分组<select name="group"></select></label>
+      <label class="wide">画面描述（可选）<textarea name="alt"></textarea></label>
+      <label class="wide">单张说明（可选）<textarea name="description"></textarea></label>
+      <label class="wide">配套实况 MOV（可选）
+        <input id="photo-live-file" type="file" accept=".mov,video/quicktime" aria-describedby="photo-live-status">
+        <span id="photo-live-status" class="status"></span>
+      </label>
+    </div>
+    <div class="dialog-footer" style="margin-top:12px">
+      <p id="photo-notice" role="status" class="status"></p>
+      <div class="actions">
+        <button id="photo-prev" type="button">上一张</button>
+        <button id="photo-next" type="button">下一张</button>
+        <button id="photo-save-next" type="button">保存并下一张</button>
+        <button class="primary" type="submit">保存照片</button>
+        <button id="photo-cancel" type="button">取消</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="share-dialog" aria-labelledby="share-title">
   <h2 id="share-title">创建受限分享</h2>
-  <form id="share-form" class="fields">
-    <p id="share-selection" class="status wide"></p>
-    <label>分享标题（可选）<input name="title" maxlength="100" placeholder="例如：周末徒步" autofocus></label>
-    <label>有效期<select name="expiresIn"><option value="7d">7 天</option><option value="never">永久（可手动撤销）</option></select></label>
-    <label class="wide">添加本地照片
-      <input id="share-files" type="file" accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.heic,.heif" multiple aria-describedby="share-file-limits">
-      <span id="share-file-limits">本地照片只会上传到分享。每个链接最多 12 张，本地文件合计最多 40 MiB。</span>
-    </label>
-    <div class="actions wide"><button id="share-create" class="primary">生成链接</button><button id="share-cancel" type="button">取消</button></div>
+  <form id="share-form" class="dialog-scroll">
+    <div class="fields">
+      <p id="share-selection" class="status wide"></p>
+      <label>分享标题（可选）<input name="title" maxlength="100" placeholder="例如：周末徒步" autofocus></label>
+      <label>有效期<select name="expiresIn"><option value="7d">7 天</option><option value="never">永久（可手动撤销）</option></select></label>
+      <label class="wide">添加本地照片
+        <input id="share-files" type="file" accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.heic,.heif" multiple aria-describedby="share-file-limits">
+        <span id="share-file-limits" class="status">本地照片只会上传到分享。每个链接最多 12 张，本地文件合计最多 40 MiB。</span>
+      </label>
+    </div>
+    <div class="dialog-footer" style="margin-top:12px">
+      <span></span>
+      <div class="actions"><button id="share-create" class="primary">生成链接</button><button id="share-cancel" type="button">取消</button></div>
+    </div>
   </form>
   <div id="share-result" hidden>
     <label>分享链接<input id="share-url" class="mono" readonly></label>
-    <div class="actions"><button id="share-copy" type="button" class="primary">复制链接</button><button id="share-close" type="button">完成</button></div>
+    <div class="dialog-footer" style="margin-top:12px">
+      <span></span>
+      <div class="actions"><button id="share-copy" type="button" class="primary">复制链接</button><button id="share-close" type="button">完成</button></div>
+    </div>
   </div>
-  <p id="share-dialog-status" role="status" class="status"></p>
+  <p id="share-dialog-status" role="status" class="status" style="margin:0"></p>
+</dialog>
+
+<dialog id="confirm-dialog" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">确认操作</h2>
+  <p id="confirm-message" class="status" style="margin:0"></p>
+  <div class="dialog-footer">
+    <span></span>
+    <div class="actions"><button id="confirm-ok" type="button" class="danger">确定</button><button id="confirm-cancel" type="button">取消</button></div>
+  </div>
 </dialog>
 </main></body></html>

@@ -208,8 +208,10 @@ async function start() {
         if (req.url === '/api/library') {
           await queue;
           const [data, groups] = await load();
-          const [posts, refs, homepage] = await Promise.all([listPosts(data), photoReferences(), readJson(homepagePath)]);
-          return json(200, { ...data, groups, homepage, posts, refs: Object.fromEntries(refs) });
+          const [posts, refs, homepage, trashItems] = await Promise.all([
+            listPosts(data), photoReferences(), readJson(homepagePath), trashList(),
+          ]);
+          return json(200, { ...data, groups, homepage, posts, refs: Object.fromEntries(refs), trashCount: trashItems.length });
         }
         if (req.url === '/api/trash') {
           await queue;
