@@ -245,6 +245,12 @@ export async function movePhotos(data, groups, from, to, ids) {
   // 原相册封面指向被移走的照片 → 清除
   const src = data.categories.find((c) => c.slug === from);
   if (src?.coverPhoto && ids.includes(src.coverPhoto)) delete src.coverPhoto;
+  const homepage = await readJson(homepagePath).catch(() => null);
+  const featuredChanged = Array.isArray(homepage?.featuredOrder)
+    && homepage.featuredOrder.some((id) => remap.has(id));
+  if (featuredChanged) {
+    homepage.featuredOrder = homepage.featuredOrder.map((id) => remap.get(id) ?? id);
+  }
   return transaction(async (tx) => {
     for (const [oldId, newId] of remap) {
       const stem = oldId.slice(from.length + 1);
@@ -253,6 +259,7 @@ export async function movePhotos(data, groups, from, to, ids) {
     }
     await tx.write(dataPath, data);
     await tx.write(groupsPath, groups);
+    if (featuredChanged) await tx.write(homepagePath, homepage);
     await fs.mkdir(path.join(originals, to), { recursive: true });
   });
 }
@@ -273,6 +280,13 @@ export async function removePhotos(data, groups, picked) {
   for (const album of data.categories) {
     if (album.coverPhoto && picked.some((p) => p.id === album.coverPhoto)) delete album.coverPhoto;
   }
+  const removedIds = new Set(picked.map((p) => p.id));
+  const homepage = await readJson(homepagePath).catch(() => null);
+  const featuredChanged = Array.isArray(homepage?.featuredOrder)
+    && homepage.featuredOrder.some((id) => removedIds.has(id));
+  if (featuredChanged) {
+    homepage.featuredOrder = homepage.featuredOrder.filter((id) => !removedIds.has(id));
+  }
   return transaction(async (tx) => {
     for (const photo of picked) {
       const stem = photo.id.slice(photo.category.length + 1);
@@ -282,6 +296,7 @@ export async function removePhotos(data, groups, picked) {
     await fs.writeFile(path.join(archive, 'records.json'), JSON.stringify(records, null, 2));
     await tx.write(dataPath, data);
     await tx.write(groupsPath, groups);
+    if (featuredChanged) await tx.write(homepagePath, homepage);
   });
 }
 

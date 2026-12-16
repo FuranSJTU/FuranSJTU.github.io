@@ -31,8 +31,9 @@ for (const p of keep) {
 }
 await fs.writeFile(path.join(dataDir, 'photos.json'), JSON.stringify({ categories: base.categories, photos: keep }, null, 2));
 await fs.writeFile(path.join(dataDir, 'album-sections.json'), JSON.stringify(groups, null, 2));
+await fs.copyFile(path.join(repo, 'src/data/homepage.json'), path.join(dataDir, 'homepage.json'));
 
-const { albumAction, groupAction, photoAction, trashList, trashRestore, trashPurge, load } = await import(path.join(tmp, 'scripts/editor/actions.mjs'));
+const { albumAction, groupAction, homepageAction, photoAction, trashList, trashRestore, trashPurge, load } = await import(path.join(tmp, 'scripts/editor/actions.mjs'));
 const { savePost, listPosts, readPost, deletePost, photoReferences } = await import(path.join(tmp, 'scripts/editor/posts.mjs'));
 
 let pass = 0, fail = 0;
@@ -115,6 +116,21 @@ await check('批量设置分组与精选', async () => {
   const [d2, g2] = await load();
   assert.ok(ids.every((id) => g2.disney.find((s) => s.id === grp.id).photoIds.includes(id)));
   assert.equal(d2.photos.find((p) => p.id === ids[0]).featured, true);
+});
+
+await check('首页设置与精选排序持久化', async () => {
+  let [d] = await load();
+  const order = d.photos.map((p) => p.id).reverse();
+  await homepageAction({ action: 'homepage-settings', albumPreviewCount: 8, featuredOrder: order }, d);
+  const [d2] = await load();
+  const hp = JSON.parse(await fs.readFile(path.join(dataDir, 'homepage.json'), 'utf8'));
+  assert.equal(hp.albumPreviewCount, 8);
+  assert.deepEqual(hp.featuredOrder, order);
+  assert.ok(d2.photos.every((p) => p.featured === true));
+  await homepageAction({ action: 'homepage-settings', albumPreviewCount: 16, featuredOrder: [order[1]] }, d2);
+  const [d3] = await load();
+  assert.equal(d3.photos.find((p) => p.id === order[1]).featured, true);
+  assert.equal(d3.photos.find((p) => p.id === order[0]).featured, false);
 });
 
 await check('照片自定义排序', async () => {

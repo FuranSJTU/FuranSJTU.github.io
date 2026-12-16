@@ -749,10 +749,14 @@ $('homepage-search').addEventListener('keydown', (event) => {
 $('homepage-cancel').addEventListener('click', () => homepageDialog.close());
 $('homepage-form').addEventListener('submit', (e) => {
   e.preventDefault();
+  if (document.activeElement === $('homepage-search')) return;
   $('homepage-error').textContent = '';
   const albumPreviewCount = Number(e.target.elements.albumPreviewCount.value);
   submit({ action: 'homepage-settings', albumPreviewCount, featuredOrder: homepageIds }, () => homepageDialog.close())
-    .catch((error) => { $('homepage-error').textContent = error.message; });
+    .catch((error) => {
+      $('homepage-error').textContent = error.message;
+      if (homepageDialog.open) renderHomepageEditor();
+    });
 });
 const coverOf = (c) => c.coverPhoto ? library.photos.find((p) => p.id === c.coverPhoto) : photosIn(c.slug)[0];
 async function moveAlbum(index, delta) {

@@ -16,6 +16,8 @@
 button,input,select,textarea{font:inherit}
 main{width:min(100% - 32px,1080px);margin:0 auto;padding:32px 0 72px}
 header{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.header-controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.header-controls label{min-width:150px}
 h1{font-size:clamp(26px,4.5vw,34px);font-weight:700;letter-spacing:-.022em;line-height:1.1;margin:0}
 h2{font-size:15px;font-weight:600;letter-spacing:-.01em;margin:0 0 12px}
 h3{font-size:13px;font-weight:600;color:var(--muted);margin:18px 0 8px}
@@ -32,11 +34,15 @@ nav.tabs button[aria-selected=true]{color:var(--ink);font-weight:600;background:
 
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:12px}
 label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:500;color:var(--muted)}
+label.checkbox{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:13px;cursor:pointer}
+label.checkbox input{width:auto;margin:0;accent-color:var(--blue)}
 input,textarea,select{width:100%;padding:8px 10px;border:1px solid var(--line-strong);border-radius:8px;background:var(--paper);color:var(--ink);
   transition:border-color var(--dur-hover) ease,box-shadow var(--dur-hover) ease}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3.5px rgb(0 113 227 / 15%)}
 textarea{resize:vertical;min-height:90px}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide{grid-column:1/-1}
+.filter-bar{display:grid;grid-template-columns:minmax(180px,1.4fr) minmax(130px,1fr) minmax(160px,1fr) 84px;gap:10px}
+.split-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:start}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
 
 /* 按钮：矩形圆角，主次分明 */
@@ -75,7 +81,6 @@ img{display:block;width:85px;height:72px;object-fit:cover;border-radius:8px;back
 .drop{border:1.5px dashed var(--line-strong);border-radius:12px;padding:24px;text-align:center;color:var(--muted);cursor:pointer;
   transition:border-color var(--dur-hover) ease,background-color var(--dur-hover) ease}
 #drop{position:relative}
-#auto-live{width:auto;vertical-align:middle;accent-color:var(--blue)}
 #file-input{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
 #drop:focus-within{outline:3px solid rgb(0 113 227 / 45%);outline-offset:2px}
 .drop:hover{background:#fafafc}
@@ -107,6 +112,7 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
 .share-item p{margin:0 0 8px}
 .drag{cursor:grab}
 
+@media(max-width:760px){.filter-bar,.split-2,.homepage-columns{grid-template-columns:1fr}}
 @media(max-width:640px){.fields,.editor{grid-template-columns:1fr}.row{grid-template-columns:auto minmax(0,1fr)}.row .actions{grid-column:2;margin-top:0}}
 @media(max-width:390px){nav.tabs button{padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){
@@ -116,12 +122,27 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
 #pick-body{display:block}
 .photo-picker-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .photo-picker-grid{max-height:min(58vh,560px);overflow:auto;padding:2px}
+dialog#homepage-dialog{width:min(100% - 24px,880px);max-height:90vh}
+dialog#homepage-dialog[open]{display:flex;flex-direction:column}
+#homepage-form{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
+.homepage-top{display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:12px;align-items:end}
+.homepage-top .status{margin:0}
+.homepage-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;min-height:0;flex:1}
+.homepage-col{display:flex;flex-direction:column;min-height:0}
+.homepage-col h3{margin:0 0 8px}
+.homepage-list{overflow:auto;max-height:42vh;padding-right:4px}
+.dialog-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.dialog-footer .actions{margin-top:0}
+.dialog-footer .status{margin:0}
+#check-output:empty{display:none}
+[data-album-line-break]{margin-top:6px}
+@media(max-width:760px){.homepage-top{grid-template-columns:1fr}.homepage-list{max-height:30vh}}
 @media(max-width:520px){.photo-picker-tools{grid-template-columns:1fr 1fr}.photo-picker-tools input{grid-column:1/-1}}
 </style>
 <script type="module" src="/client.js"></script>
 </head>
 <body><main>
-<header><h1>内容工作台</h1><label>当前相册<select id="category"></select></label></header>
+<header><h1>内容工作台</h1><div class="header-controls"><button data-homepage-edit type="button">编辑首页照片…</button><label>当前相册<select id="category"></select></label></div></header>
 <nav class="tabs" role="tablist" id="tabs">
   <span class="seg__thumb" aria-hidden="true"></span>
   <button role="tab" data-tab="photos" aria-selected="true">照片</button>
@@ -133,20 +154,23 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
 </nav>
 
 <section id="tab-photos" role="tabpanel">
-  <section class="panel"><button data-homepage-edit type="button">编辑首页照片…</button></section>
   <section class="panel"><h2>添加照片</h2>
     <div class="fields" style="margin-bottom:12px">
       <label>加入分组<select id="upload-group"></select></label>
-      <label class="wide"><input id="auto-live" type="checkbox" checked> 自动匹配 Mac 照片图库中的实况</label>
+      <label class="wide checkbox"><input id="auto-live" type="checkbox" checked> 自动匹配 Mac 照片图库中的实况</label>
       <small class="wide">同名 MOV 优先。自动匹配时会核对画面和拍摄日期，无法确认时只保存静态照片。实况视频可能包含声音。</small>
       <label class="wide drop" id="drop" for="file-input">点击选择或拖入照片和同名 MOV（JPG / PNG / WebP / TIFF / HEIC，单个文件 ≤ 40 MB）<input id="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.heic,.heif,.mov,image/jpeg,image/png,image/webp,image/tiff,image/heic,image/heif,video/quicktime" multiple></label>
     </div>
     <div id="queue" class="grid"></div>
-    <div class="actions"><button type="button" id="scan-live">扫描全部相册，补齐实况</button><span role="status" id="scan-result"></span></div>
-    <div class="actions"><button id="start-upload" class="primary" disabled>开始添加</button><span id="upload-status" class="status"></span></div>
+    <div class="actions">
+      <button id="start-upload" class="primary" disabled>开始添加</button>
+      <button type="button" id="scan-live">扫描全部相册，补齐实况</button>
+      <span id="upload-status" class="status"></span>
+      <span role="status" id="scan-result" class="status"></span>
+    </div>
   </section>
   <section class="panel"><h2>已有照片</h2>
-    <div class="fields">
+    <div class="filter-bar">
       <label>搜索标题<input id="search" type="search" placeholder="输入关键词"></label>
       <label>筛选分组<select id="filter-group"></select></label>
       <label>排序<select id="sort"><option value="default">默认（自定义顺序 → 拍摄日期）</option><option value="takenAt">拍摄日期</option><option value="addedAt">添加时间</option><option value="title">标题</option></select></label>
@@ -166,49 +190,46 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
 </section>
 
 <section id="tab-albums" role="tabpanel" hidden>
-  <section class="panel"><h2>首页相册</h2>
-    <button data-homepage-edit type="button">编辑首页照片…</button>
-  </section>
   <dialog id="homepage-dialog" aria-labelledby="homepage-heading">
     <h2 id="homepage-heading">编辑首页相册</h2>
-    <form id="homepage-form" class="fields">
-      <label>每个相册导览补足到几张<input name="albumPreviewCount" type="number" min="0" step="1" required></label>
-      <p class="status">精选照片始终全部显示；如果精选不足这个数量，首页会按日期补入最新照片。设为 0 时只显示精选。</p>
-      <div class="wide">
-        <h3>首页精选照片</h3>
-        <label>搜索并添加照片<input id="homepage-search" type="search" placeholder="输入标题、相册或拍摄日期"></label>
-        <div id="homepage-results"></div>
-        <div id="homepage-pages" class="actions"></div>
-        <p id="homepage-count" class="status"></p>
-        <div id="homepage-selected"></div>
+    <form id="homepage-form">
+      <div class="homepage-top">
+        <label>每个相册导览补足到几张<input name="albumPreviewCount" type="number" min="0" step="1" required></label>
+        <p class="status">精选照片始终全部显示；如果精选不足这个数量，首页会按日期补入最新照片。设为 0 时只显示精选。</p>
       </div>
-      <p id="homepage-error" class="status wide" role="alert"></p>
-      <div class="actions wide"><button class="primary">保存首页设置</button><button id="homepage-cancel" type="button">关闭</button></div>
+      <div class="homepage-columns">
+        <div class="homepage-col">
+          <h3>已选精选</h3>
+          <p id="homepage-count" class="status" style="margin-top:0"></p>
+          <div id="homepage-selected" class="homepage-list"></div>
+        </div>
+        <div class="homepage-col">
+          <h3>搜索并添加照片</h3>
+          <label style="margin-bottom:8px">关键词（标题、相册或日期）<input id="homepage-search" type="search" placeholder="输入标题、相册或拍摄日期"></label>
+          <div id="homepage-results" class="homepage-list"></div>
+          <div id="homepage-pages" class="actions"></div>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <p id="homepage-error" class="status" role="alert"></p>
+        <div class="actions"><button class="primary">保存首页设置</button><button id="homepage-cancel" type="button">关闭</button></div>
+      </div>
     </form>
   </dialog>
-  <section class="panel"><h2>新建相册</h2>
-    <form id="album-create" class="fields">
-      <label>相册名称<input name="label" maxlength="40" required placeholder="例如：城市漫步"></label>
-      <label>英文标识（可选，留空自动生成）<input name="slug" pattern="[a-z0-9][a-z0-9-]*" placeholder="例如：city-walk"></label>
-      <div class="wide">
-        <label>简介<textarea name="description" rows="4" maxlength="300"></textarea></label>
-        <button type="button" data-album-line-break>插入换行</button>
-      </div>
-      <div class="actions wide"><button class="primary">新建相册</button></div>
-    </form>
-  </section>
-  <section class="panel"><h2>所有相册（拖动或用箭头排序）</h2><div id="albums"></div></section>
-  <section class="panel"><h2>当前相册设置</h2>
-    <form id="album-form" class="fields">
-      <label>相册名称<input name="label" maxlength="40" required></label>
-      <label>封面照片<select name="coverPhoto"></select></label>
-      <div class="wide">
-        <label>简介<textarea name="description" rows="4" maxlength="300"></textarea></label>
-        <button type="button" data-album-line-break>插入换行</button>
-      </div>
-      <div class="actions wide"><button class="primary">保存相册</button><button id="album-delete" type="button" class="danger">删除相册</button></div>
-    </form>
-  </section>
+  <div class="split-2">
+    <section class="panel"><h2>所有相册（拖动或用箭头排序）</h2><div id="albums"></div></section>
+    <section class="panel"><h2>当前相册设置</h2>
+      <form id="album-form" class="fields">
+        <label>相册名称<input name="label" maxlength="40" required></label>
+        <label>封面照片<select name="coverPhoto"></select></label>
+        <div class="wide">
+          <label>简介<textarea name="description" rows="4" maxlength="300"></textarea></label>
+          <button type="button" data-album-line-break>插入换行</button>
+        </div>
+        <div class="actions wide"><button class="primary">保存相册</button><button id="album-delete" type="button" class="danger">删除相册</button></div>
+      </form>
+    </section>
+  </div>
   <section class="panel"><h2>分组（拖动或用箭头排序）</h2><div id="groups"></div>
     <h3 id="group-form-title">新增分组</h3>
     <form id="group-form" class="fields">
@@ -216,6 +237,17 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
       <label>组说明<textarea name="description" maxlength="5000"></textarea></label>
       <label>感悟<textarea name="reflection" maxlength="5000"></textarea></label>
       <div class="actions wide"><button class="primary">保存分组</button><button id="group-cancel" type="button" hidden>取消编辑</button></div>
+    </form>
+  </section>
+  <section class="panel"><h2>新建相册</h2>
+    <form id="album-create" class="fields">
+      <label>相册名称<input name="label" maxlength="40" required placeholder="例如：城市漫步"></label>
+      <label>英文标识（可选，留空自动生成）<input name="slug" pattern="[a-z0-9][a-z0-9-]*" placeholder="例如：city-walk"></label>
+      <div class="wide">
+        <label>简介<textarea name="description" rows="3" maxlength="300"></textarea></label>
+        <button type="button" data-album-line-break>插入换行</button>
+      </div>
+      <div class="actions wide"><button class="primary">新建相册</button></div>
     </form>
   </section>
 </section>
@@ -233,7 +265,7 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
         <div class="wide"><label>封面照片</label><input type="hidden" name="coverPhoto"><div class="actions"><button type="button" id="post-cover-pick">按相册选择封面…</button><span id="post-cover-label" class="status">不设置封面</span></div></div>
         <label class="wide">摘要<input name="description" maxlength="300" required></label>
         <label class="wide">标签（逗号分隔）<input name="tags" placeholder="上海, 夜景"></label>
-        <label class="wide" style="flex-direction:row;align-items:center"><input name="draft" type="checkbox" style="width:auto"> 保存为草稿（不公开）</label>
+        <label class="wide checkbox"><input name="draft" type="checkbox"> 保存为草稿（不公开）</label>
       </div>
       <h3>正文（Markdown；用工具栏插入已有照片或分组）</h3>
       <div class="toolbar">
