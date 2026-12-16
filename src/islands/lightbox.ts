@@ -13,6 +13,7 @@ export interface LightboxPhoto {
   id: string;
   title: string;
   location?: string;
+  tags?: string[];
   alt: string;
   description: string;
   takenAt: string;
@@ -605,7 +606,7 @@ export function initLightbox(root: HTMLElement): void {
     const counter = scope.length > 1
       ? ` · ${String(scopePos + 1).padStart(2, '0')} / ${String(scope.length).padStart(2, '0')}`
       : '';
-    const metaText = [photo.location, photo.takenAt].filter(Boolean).join(' · ');
+    const metaText = [photo.location, ...(photo.tags ?? []), photo.takenAt].filter(Boolean).join(' · ');
     update('.lightbox__eyebrow', `精选${counter}${metaText ? ` · ${metaText}` : ''}`);
     update('.lightbox__title', photo.title);
     update('.lightbox__desc', photo.description || '', true);

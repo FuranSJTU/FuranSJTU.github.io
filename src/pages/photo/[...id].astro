@@ -70,7 +70,7 @@ const ld = photo
   <div class="container photo-link">
     {photo ? (
       <>
-        <p class="photo-link__meta">{[catLabel, photo.location, photo.takenAt].filter(Boolean).join(' · ')}</p>
+        <p class="photo-link__meta">{[catLabel, photo.location, ...(photo.tags ?? []), photo.takenAt].filter(Boolean).join(' · ')}</p>
         <h1 class="page-title">{photo.title}</h1>
         {photo.description && <p class="page-intro">{photo.description}</p>}
         {sources.length > 0 && (
