@@ -12,6 +12,7 @@
 import { withBase } from '@/data/urls';
 import Base from '@/layouts/Base.astro';
 import photosData from '@/data/photos.json';
+import type { PhotoEntry } from '@/data/types';
 import { getPublishedPosts, postsForPhoto, blogHref } from '@/data/blog';
 import { site } from '@/data/site';
 
@@ -22,13 +23,14 @@ export function getStaticPaths() {
 }
 
 const { id } = Astro.params;
-const photo = photosData.photos.find((p) => p.id === id);
+const photos = photosData.photos as unknown as PhotoEntry[];
+const photo = photos.find((p) => p.id === id);
 const catLabel =
   photosData.categories.find((c) => c.slug === photo?.category)?.label ??
   photo?.category ??
   '';
 const title = photo?.title ?? '照片';
-const namesakes = photosData.photos.filter((item) => item.title === title);
+const namesakes = photos.filter((item) => item.title === title);
 const sharesPageTitle = title === site.name || title === '关于我'
   || photosData.categories.some((category) => category.label === title);
 const photoTitle = photo && (namesakes.length > 1 || sharesPageTitle)
@@ -53,14 +55,14 @@ const ld = photo
         : undefined,
       description: photo.description || photo.alt,
       dateCreated: photo.takenAt,
-      contentLocation: catLabel ? { '@type': 'Place', name: catLabel } : undefined,
+      contentLocation: (photo.location || catLabel) ? { '@type': 'Place', name: photo.location || catLabel } : undefined,
     }
   : null;
 ---
 
 <Base
   title={photoTitle}
-  description={photo ? `${photo.title}（${catLabel}）· ${site.description}` : site.description}
+  description={photo ? `${photo.title}（${[catLabel, photo.location].filter(Boolean).join(' · ')}）· ${site.description}` : site.description}
   current="/"
   noindex={false}
   canonical={ogUrl}
@@ -68,7 +70,7 @@ const ld = photo
   <div class="container photo-link">
     {photo ? (
       <>
-        <p class="photo-link__meta">{catLabel} · {photo.takenAt}</p>
+        <p class="photo-link__meta">{[catLabel, photo.location, photo.takenAt].filter(Boolean).join(' · ')}</p>
         <h1 class="page-title">{photo.title}</h1>
         {photo.description && <p class="page-intro">{photo.description}</p>}
         {sources.length > 0 && (

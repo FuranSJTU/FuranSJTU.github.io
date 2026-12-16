@@ -29,6 +29,10 @@ export interface PhotoEntry {
   filename: string;
   /** 标题（必填） */
   title: string;
+  /** 拍摄地点（人工填写的纯地名文本，不含 GPS，可选） */
+  location?: string;
+  /** 标签列表（可选） */
+  tags?: string[];
   /** 无障碍替代文本，必须是有意义的描述（必填，校验会强制） */
   alt: string;
   /** 说明文字（可选，空字符串表示没有） */

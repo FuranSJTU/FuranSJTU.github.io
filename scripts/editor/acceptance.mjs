@@ -101,22 +101,34 @@ await check('照片编辑 + 分组归属', async () => {
   let [d, g] = await load();
   const photo = d.photos[0];
   const grp = g.disney[0];
-  await photoAction({ action: 'photo-edit', id: photo.id, title: '新标题', alt: '画面描述文字', description: '说明', group: grp.id, featured: true }, d, g);
+  await photoAction({ action: 'photo-edit', id: photo.id, title: '新标题', location: '奇幻城堡', tags: ['城堡', '建筑'], alt: '画面描述文字', description: '说明', group: grp.id, featured: true }, d, g);
   const [d2, g2] = await load();
-  assert.equal(d2.photos.find((p) => p.id === photo.id).title, '新标题');
-  assert.equal(d2.photos.find((p) => p.id === photo.id).featured, true);
+  const updated = d2.photos.find((p) => p.id === photo.id);
+  assert.equal(updated.title, '新标题');
+  assert.equal(updated.location, '奇幻城堡');
+  assert.deepEqual(updated.tags, ['城堡', '建筑']);
+  assert.equal(updated.featured, true);
   assert.ok(g2.disney.find((s) => s.id === grp.id).photoIds.includes(photo.id));
 });
 
-await check('批量设置分组与精选', async () => {
+await check('批量设置分组、精选与地点', async () => {
   let [d, g] = await load();
   const ids = d.photos.map((p) => p.id);
   const grp = g.disney[0];
   await photoAction({ action: 'photo-group', ids, group: grp.id }, d, g);
   await photoAction({ action: 'photo-featured', ids: [ids[0]], featured: true }, d, g);
+  await photoAction({ action: 'photo-location', ids, location: '上海迪士尼' }, d, g);
+  await photoAction({ action: 'photo-tags', ids, tags: ['旅行', '打卡'] }, d, g);
   const [d2, g2] = await load();
   assert.ok(ids.every((id) => g2.disney.find((s) => s.id === grp.id).photoIds.includes(id)));
   assert.equal(d2.photos.find((p) => p.id === ids[0]).featured, true);
+  assert.ok(d2.photos.every((p) => p.location === '上海迪士尼'));
+  assert.ok(d2.photos.every((p) => Array.isArray(p.tags) && p.tags.join(',') === '旅行,打卡'));
+  await photoAction({ action: 'photo-location', ids: [ids[0]], location: '' }, d2, g2);
+  await photoAction({ action: 'photo-tags', ids: [ids[0]], tags: [] }, d2, g2);
+  const [d3] = await load();
+  assert.equal('location' in d3.photos.find((p) => p.id === ids[0]), false);
+  assert.equal('tags' in d3.photos.find((p) => p.id === ids[0]), false);
 });
 
 await check('首页设置与精选排序持久化', async () => {

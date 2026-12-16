@@ -12,6 +12,7 @@ export interface LightboxTier { avif: string; webp: string }
 export interface LightboxPhoto {
   id: string;
   title: string;
+  location?: string;
   alt: string;
   description: string;
   takenAt: string;
@@ -604,11 +605,12 @@ export function initLightbox(root: HTMLElement): void {
     const counter = scope.length > 1
       ? ` · ${String(scopePos + 1).padStart(2, '0')} / ${String(scope.length).padStart(2, '0')}`
       : '';
-    update('.lightbox__eyebrow', `精选${counter}${photo.takenAt ? ` · ${photo.takenAt}` : ''}`);
+    const metaText = [photo.location, photo.takenAt].filter(Boolean).join(' · ');
+    update('.lightbox__eyebrow', `精选${counter}${metaText ? ` · ${metaText}` : ''}`);
     update('.lightbox__title', photo.title);
     update('.lightbox__desc', photo.description || '', true);
     update('.lightbox__reflection', photo.reflection || '', true);
-    update('.lightbox__date', photo.takenAt);
+    update('.lightbox__date', metaText);
 
     // 描述折叠：内容超长才给“展开全文”
     const descEl = dialogEl.querySelector<HTMLElement>('.lightbox__desc');

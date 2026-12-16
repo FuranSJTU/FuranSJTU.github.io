@@ -120,7 +120,7 @@ function filteredPhotos() {
   const g = $('filter-group').value;
   const sort = $('sort').value;
   let list = photosIn(category.value);
-  if (q) list = list.filter((p) => p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q));
+  if (q) list = list.filter((p) => [p.title, p.location, p.description, ...(p.tags ?? [])].some((v) => (v ?? '').toLowerCase().includes(q)));
   if (g === '__none') list = list.filter((p) => !groupOf(p));
   else if (g) list = list.filter((p) => groupOf(p) === g);
   const byOrder = (a, b) => (a.order ?? 1e9) - (b.order ?? 1e9);
@@ -162,7 +162,7 @@ function renderPhotos() {
       ),
       el('label', { class: 'photo-select', hidden: dragMode, onclick: (e) => e.stopPropagation() }, checkbox),
       el('strong', { text: photo.title }),
-      el('small', { text: [photo.takenAt, groupName(groupOf(photo))].filter(Boolean).join(' · ') }),
+      el('small', { text: [photo.location, ...(photo.tags ?? []), photo.takenAt, groupName(groupOf(photo))].filter(Boolean).join(' · ') }),
     );
     card.dataset.id = photo.id;
     const selectCard = (shift = false) => {
@@ -224,7 +224,7 @@ function syncControls() {
   $('sel-count').textContent = n ? `已选 ${n} 张` : '';
   $('batch-bar').hidden = !n;
   $('photos').classList.toggle('has-selection', n > 0);
-  for (const id of ['batch-share', 'batch-move', 'batch-group', 'batch-feature', 'batch-unfeature', 'batch-remove']) $(id).disabled = !n || busy;
+  for (const id of ['batch-share', 'batch-move', 'batch-group', 'batch-location', 'batch-tags', 'batch-feature', 'batch-unfeature', 'batch-remove']) $(id).disabled = !n || busy;
   const filtered = Boolean($('search').value.trim() || $('filter-group').value);
   if (filtered && dragMode) dragMode = false;
   $('drag-toggle').disabled = busy || filtered;
@@ -252,11 +252,12 @@ function openPhoto(photo) {
   const albumLabel = library.categories.find((c) => c.slug === photo.category)?.label ?? photo.category;
   $('photo-preview').src = photo.src[400].webp;
   $('photo-preview').alt = photo.alt;
-  $('photo-meta').textContent = [albumLabel, photo.takenAt, `${photo.width} × ${photo.height} px`, photo.live ? '实况照片' : '静态照片'].filter(Boolean).join(' · ');
+  $('photo-meta').textContent = [albumLabel, photo.location, photo.takenAt, `${photo.width} × ${photo.height} px`, photo.live ? '实况照片' : '静态照片'].filter(Boolean).join(' · ');
   form.elements.featured.checked = Boolean(photo.featured);
   options(form.elements.group, groups().map((g) => [g.id, g.title]), '其他照片');
   form.elements.group.value = groupOf(photo);
-  for (const name of ['title', 'description', 'alt']) form.elements.namedItem(name).value = photo[name] ?? '';
+  for (const name of ['title', 'location', 'description', 'alt']) form.elements.namedItem(name).value = photo[name] ?? '';
+  form.elements.namedItem('tags').value = (photo.tags ?? []).join(', ');
   $('photo-live-file').value = '';
   $('photo-live-status').textContent = photo.live ? '已有实况，可选择新的 MOV 替换。' : '选择这张照片对应的 MOV。';
   syncPhotoNav();
@@ -325,6 +326,43 @@ $('batch-move').addEventListener('click', () => pickAlbum('移动到相册', asy
 $('batch-group').addEventListener('click', () => pickOption('修改分组', [['', '其他照片（不分组）'], ...groups().map((g) => [g.id, g.title])], async (id) => {
   try { await submit({ action: 'photo-group', ids: [...selected], group: id }, () => { selected.clear(); lastSelectedId = null; }); } catch {}
 }));
+const tagsDialog = $('tags-dialog');
+$('batch-tags').addEventListener('click', () => {
+  const picked = library.photos.filter((p) => selected.has(p.id));
+  const existing = [...new Set(picked.map((p) => (p.tags ?? []).join(', ')))];
+  $('tags-input').value = existing.length === 1 ? existing[0] : '';
+  $('tags-hint').textContent = `已选 ${picked.length} 张照片。留空并保存可清除标签，多个标签用逗号分隔。`;
+  tagsDialog.showModal();
+  $('tags-input').focus();
+});
+$('tags-cancel').addEventListener('click', () => { if (!busy) tagsDialog.close(); });
+tagsDialog.addEventListener('cancel', (event) => { if (busy) event.preventDefault(); });
+$('tags-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  submit({ action: 'photo-tags', ids: [...selected], tags: $('tags-input').value }, () => {
+    tagsDialog.close();
+  });
+});
+
+const locationDialog = $('location-dialog');
+$('batch-location').addEventListener('click', () => {
+  const picked = [...selected].map((id) => library.photos.find((p) => p.id === id)).filter(Boolean);
+  const existing = [...new Set(picked.map((p) => p.location ?? ''))];
+  $('location-input').value = existing.length === 1 ? existing[0] : '';
+  $('location-hint').textContent = `已选 ${picked.length} 张照片。留空并保存可清除地点标记。`;
+  locationDialog.showModal();
+  $('location-input').focus();
+});
+$('location-cancel').addEventListener('click', () => { if (!busy) locationDialog.close(); });
+locationDialog.addEventListener('cancel', (event) => { if (busy) event.preventDefault(); });
+$('location-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  submit({ action: 'photo-location', ids: [...selected], location: $('location-input').value }, () => {
+    locationDialog.close();
+    selected.clear();
+    lastSelectedId = null;
+  }).catch(() => {});
+});
 $('batch-remove').addEventListener('click', async () => {
   const ids = [...selected];
   const refs = ids.flatMap((id) => postRefs(id));
@@ -548,7 +586,7 @@ function openPhotoPicker({ title, onPick, initialCategory = '', initialGroup = '
     const query = search.value.trim().toLocaleLowerCase();
     const cutoff=new Date();cutoff.setDate(cutoff.getDate()-6);
     const recentFrom=[cutoff.getFullYear(),String(cutoff.getMonth()+1).padStart(2,'0'),String(cutoff.getDate()).padStart(2,'0')].join('-');
-    const photos = albumPhotos.filter(p => (!allAlbumsRecent || p.takenAt >= recentFrom) && (allAlbumsRecent || !ids || ids.has(p.id)) && (allAlbumsRecent || month.value==='*'||p.takenAt.startsWith(month.value)) && (!query || (p.title + ' ' + p.description + ' ' + p.alt).toLocaleLowerCase().includes(query)));
+    const photos = albumPhotos.filter(p => (!allAlbumsRecent || p.takenAt >= recentFrom) && (allAlbumsRecent || !ids || ids.has(p.id)) && (allAlbumsRecent || month.value==='*'||p.takenAt.startsWith(month.value)) && (!query || [p.title, p.location, p.description, p.alt].join(' ').toLocaleLowerCase().includes(query)));
     results.replaceChildren(...photos.map(p => el('button', {
       type:'button', class:'card' + (selected.has(p.id) ? ' photo-picker-selected' : ''),
       'aria-pressed':String(selected.has(p.id)),
@@ -657,7 +695,7 @@ function addFiles(list) {
   if (uploadingPhotos) return;
   const files = Array.from(list);
   for (const file of files.filter((file) => !isLiveMovie(file))) {
-    const item = { file, title: fileStem(file), alt: '', description: '', group: $('upload-group').value, status: 'pending', error: '' };
+    const item = { file, title: fileStem(file), location: '', alt: '', description: '', group: $('upload-group').value, status: 'pending', error: '' };
     if (!/\.(jpe?g|png|webp|tiff?|heic|heif)$/i.test(file.name)) { item.status = 'failed'; item.error = '不支持的格式（可用 JPG / PNG / WebP / TIFF / HEIC）'; }
     if (file.size > 40 * 1024 * 1024) { item.status = 'failed'; item.error = '超过 40 MB'; }
     objectURLs.set(item, URL.createObjectURL(file));
@@ -720,6 +758,7 @@ function renderQueue() {
       preview, dimensions,
       el('small', { text: item.live ? `实况 · ${item.live.name}` : item.liveLabel || ($('auto-live').checked ? '添加时自动匹配实况' : '静态照片') }),
       el('input', { value: item.title, placeholder: '标题', 'aria-label': '标题', oninput: (e) => { item.title = e.target.value; } }),
+      el('input', { value: item.location, placeholder: '地点（可选）', 'aria-label': '地点', list: 'location-suggestions', oninput: (e) => { item.location = e.target.value; } }),
       el('textarea', { value: item.alt, placeholder: '画面描述（可选）', 'aria-label': '画面描述', oninput: (e) => { item.alt = e.target.value; } }),
       el('textarea', { value: item.description, placeholder: '说明（可选）', 'aria-label': '说明', oninput: (e) => { item.description = e.target.value; } }),
       el('select', { 'aria-label': '分组', onchange: (e) => { item.group = e.target.value; } }, new Option('其他照片', ''), ...groups().map((g) => new Option(g.title, g.id))),
@@ -745,7 +784,7 @@ $('start-upload').addEventListener('click', async () => {
     try {
       const image = await readPhotoFile(item.file);
       const live = item.live ? await readLiveFile(item.live) : undefined;
-      const result = await api('/api/library', { action: 'upload', category: target, filename: item.file.name, image, title: item.title, alt: item.alt, description: item.description, group: item.group, live, autoLive: $('auto-live').checked });
+      const result = await api('/api/library', { action: 'upload', category: target, filename: item.file.name, image, title: item.title, location: item.location, alt: item.alt, description: item.description, group: item.group, live, autoLive: $('auto-live').checked });
       item.liveLabel = result.live ? '实况 · 自动匹配成功' : '静态照片';
       if (['ambiguous','unavailable','error'].includes(result.liveStatus)) {
         warnings.push(item.file.name + (result.liveStatus === 'ambiguous' ? '：多个候选，已保留静态照片。' : '：自动配对未完成，已保存静态照片，可稍后重新扫描。'));
@@ -816,7 +855,7 @@ function renderHomepageEditor() {
       prefix,
       el('img', { src: photo.src[400].webp, alt: photo.alt, loading: 'lazy' }),
       el('div', { class: 'grow' }, el('strong', { text: photo.title }),
-        el('small', { text: [labels.get(photo.category), photo.takenAt].join(' · ') })),
+        el('small', { text: [labels.get(photo.category), photo.location, photo.takenAt].filter(Boolean).join(' · ') })),
       ...controls);
   }
   $('homepage-count').textContent = `已选 ${homepageIds.length} 张 · 前 6 张首屏优先加载`;
@@ -860,7 +899,7 @@ function renderHomepageEditor() {
   $('homepage-results').replaceChildren();
   const matches = library.photos.filter((photo) => !selectedIds.has(photo.id)
     && (!albumFilter || photo.category === albumFilter)
-    && [photo.title, photo.takenAt, labels.get(photo.category)].join(' ').toLowerCase().includes(search))
+    && [photo.title, photo.location, ...(photo.tags ?? []), photo.takenAt, labels.get(photo.category)].join(' ').toLowerCase().includes(search))
     .sort((a, b) => b.takenAt.localeCompare(a.takenAt) || a.id.localeCompare(b.id));
   const pageSize = 6;
   const pages = Math.max(1, Math.ceil(matches.length / pageSize));
@@ -1232,6 +1271,8 @@ function renderAll() {
   const groupItems = groups().map((g) => [g.id, g.title]);
   options($('upload-group'), groupItems, '其他照片');
   options($('filter-group'), [['__none', '未分组'], ...groupItems], '全部分组');
+  const locations = [...new Set(library.photos.map((p) => p.location?.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh'));
+  $('location-suggestions').replaceChildren(...locations.map((loc) => el('option', { value: loc })));
   const trashCount = library.trashCount ?? 0;
   const trashBadge = $('trash-badge');
   trashBadge.hidden = !trashCount;

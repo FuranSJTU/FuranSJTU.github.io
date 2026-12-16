@@ -158,6 +158,27 @@ function setGroup(photo, groupId, groups) {
   if (target && !target.photoIds.includes(photo.id)) target.photoIds.push(photo.id);
 }
 
+function optionalTags(value) {
+  const raw = Array.isArray(value) ? value : String(value ?? '').split(/[,，、\n]+/);
+  const tags = [];
+  const seen = new Set();
+  for (const item of raw) {
+    const tag = String(item ?? '').trim();
+    if (!tag || seen.has(tag)) continue;
+    if (tag.length > 20) throw new Error('单个标签不能超过 20 个字。');
+    seen.add(tag);
+    tags.push(tag);
+    if (tags.length > 12) throw new Error('每张照片最多添加 12 个标签。');
+  }
+  return tags;
+}
+
+function optionalLocation(value) {
+  const location = String(value ?? '').trim();
+  if (location.length > 80) throw new Error('地点不能超过 80 个字。');
+  return location;
+}
+
 export async function photoAction(request, data, groups) {
   const { action, category } = request;
   if (action === 'photo-reorder') {
@@ -177,6 +198,14 @@ export async function photoAction(request, data, groups) {
   if (action === 'photo-edit') {
     const photo = picked[0];
     photo.title = required(request.title, '标题');
+    const location = optionalLocation(request.location);
+    if (location) photo.location = location;
+    else delete photo.location;
+    if (request.tags !== undefined) {
+      const tags = optionalTags(request.tags);
+      if (tags.length) photo.tags = tags;
+      else delete photo.tags;
+    }
     photo.alt = String(request.alt ?? '').trim() || photo.title;
     photo.description = String(request.description ?? '').trim();
     if (typeof request.featured === 'boolean') photo.featured = request.featured;
@@ -200,6 +229,24 @@ export async function photoAction(request, data, groups) {
 
   if (action === 'photo-featured') {
     for (const photo of picked) photo.featured = request.featured !== false;
+    return transaction((tx) => tx.write(dataPath, data));
+  }
+
+  if (action === 'photo-tags') {
+    const tags = optionalTags(request.tags);
+    for (const photo of picked) {
+      if (tags.length) photo.tags = [...tags];
+      else delete photo.tags;
+    }
+    return transaction((tx) => tx.write(dataPath, data));
+  }
+
+  if (action === 'photo-location') {
+    const location = optionalLocation(request.location);
+    for (const photo of picked) {
+      if (location) photo.location = location;
+      else delete photo.location;
+    }
     return transaction((tx) => tx.write(dataPath, data));
   }
 

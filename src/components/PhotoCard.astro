@@ -42,27 +42,18 @@ const displayDate = photo.takenAt.replaceAll('-', '.');
     <span class="visually-hidden">查看大图：</span>
     <span class="photo-card__media">
       <picture>
-        <source
-          type="image/avif"
-          srcset={photoSrcset(photo, 'avif')}
-          sizes={sizes}
-        />
-        <img
-          src={withBase(photo.src[400].webp)}
-          srcset={photoSrcset(photo, 'webp')}
-          sizes={sizes}
-          width={photo.width}
-          height={photo.height}
-          alt={photo.alt}
-          loading={eager ? 'eager' : 'lazy'}
-          fetchpriority={priority ? 'high' : undefined}
-          decoding="async"
-        />
+        <source type="image/avif" srcset={photoSrcset(photo, 'avif')} sizes={sizes} />
+        <img src={withBase(photo.src[400].webp)} srcset={photoSrcset(photo, 'webp')} sizes={sizes}
+          width={photo.width} height={photo.height} alt={photo.alt}
+          loading={eager ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />
       </picture>
       {photo.live && !hideLiveBadge && <span class="photo-card__live">实况</span>}
       <span class="photo-card__caption">
         <span class="photo-card__title">{photo.title}</span>
-        <time class="photo-card__date" datetime={photo.takenAt}>{displayDate}</time>
+        <span class="photo-card__date">
+          {photo.location && <span>{photo.location} · </span>}
+          <time datetime={photo.takenAt}>{displayDate}</time>
+        </span>
       </span>
     </span>
   </button>
@@ -174,6 +165,9 @@ const displayDate = photo.takenAt.replaceAll('-', '.');
     letter-spacing: var(--tracking-caption);
     font-variant-numeric: tabular-nums;
     opacity: 0.78;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .photo-card:active { transform: scale(var(--scale-press)); }

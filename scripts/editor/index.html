@@ -249,7 +249,7 @@ dialog#homepage-dialog{width:min(100% - 24px,920px)}
   </details>
   <section class="panel"><h2>已有照片</h2>
     <div class="filter-bar">
-      <label>搜索标题<input id="search" type="search" placeholder="输入关键词"></label>
+      <label>搜索<input id="search" type="search" placeholder="标题、标签、地点或说明"></label>
       <label>筛选分组<select id="filter-group"></select></label>
       <label>排序<select id="sort"><option value="default">默认（自定义顺序 → 拍摄日期）</option><option value="takenAt">拍摄日期</option><option value="addedAt">添加时间</option><option value="title">标题</option></select></label>
       <label>每页<select id="page-size"><option>24</option><option>48</option><option>96</option></select></label>
@@ -282,7 +282,7 @@ dialog#homepage-dialog{width:min(100% - 24px,920px)}
         <div class="homepage-col">
           <h3>搜索并添加照片</h3>
           <div class="homepage-search-row">
-            <label>关键词<input id="homepage-search" type="search" placeholder="标题、相册或日期"></label>
+            <label>关键词<input id="homepage-search" type="search" placeholder="标题、标签、地点、相册或日期"></label>
             <label>按相册<select id="homepage-album"></select></label>
           </div>
           <div id="homepage-results" class="homepage-list"></div>
@@ -391,6 +391,8 @@ dialog#homepage-dialog{width:min(100% - 24px,920px)}
       <button id="batch-share" class="primary" disabled>创建受限分享…</button>
       <button id="batch-move" disabled>移动到相册…</button>
       <button id="batch-group" disabled>修改分组…</button>
+      <button id="batch-location" disabled>修改地点…</button>
+      <button id="batch-tags" disabled>修改标签…</button>
       <button id="batch-feature" disabled>设为精选</button>
       <button id="batch-unfeature" disabled>取消精选</button>
       <button id="batch-remove" class="danger" disabled>移除</button>
@@ -420,7 +422,9 @@ dialog#homepage-dialog{width:min(100% - 24px,920px)}
           <label class="checkbox"><input type="checkbox" name="featured"> 设为首页精选</label>
         </div>
       </div>
-      <label>标题<input name="title" maxlength="120" required></label>
+      <label class="wide">标题<input name="title" maxlength="120" required></label>
+      <label>地点（可选）<input name="location" maxlength="80" list="location-suggestions" placeholder="例如：兰香湖、大零号湾"></label>
+      <label>标签（可选，逗号分隔）<input name="tags" maxlength="200" placeholder="例如：咖啡, 室内, 下午茶"></label>
       <label>分组<select name="group"></select></label>
       <label class="wide">画面描述（可选）<textarea name="alt"></textarea></label>
       <label class="wide">单张说明（可选）<textarea name="description"></textarea></label>
@@ -477,4 +481,30 @@ dialog#homepage-dialog{width:min(100% - 24px,920px)}
     <div class="actions"><button id="confirm-ok" type="button" class="danger">确定</button><button id="confirm-cancel" type="button">取消</button></div>
   </div>
 </dialog>
+
+<dialog id="location-dialog" aria-labelledby="location-title">
+  <h2 id="location-title">批量设置地点</h2>
+  <form id="location-form" class="dialog-scroll">
+    <p id="location-hint" class="status" style="margin-top:0">留空并保存可清除已选照片的地点标记。</p>
+    <label>拍摄地点<input id="location-input" name="location" maxlength="80" list="location-suggestions" placeholder="例如：兰香湖、上海迪士尼"></label>
+    <div class="dialog-footer" style="margin-top:14px">
+      <span></span>
+      <div class="actions"><button class="primary" type="submit">保存地点</button><button id="location-cancel" type="button">取消</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="tags-dialog" aria-labelledby="tags-title">
+  <h2 id="tags-title">批量设置标签</h2>
+  <form id="tags-form" class="dialog-scroll">
+    <p id="tags-hint" class="status" style="margin-top:0">留空并保存可清除已选照片的标签。多个标签用逗号分隔。</p>
+    <label>标签<input id="tags-input" name="tags" maxlength="200" placeholder="例如：咖啡, 室内, 下午茶"></label>
+    <div class="dialog-footer" style="margin-top:14px">
+      <span></span>
+      <div class="actions"><button class="primary" type="submit">保存标签</button><button id="tags-cancel" type="button">取消</button></div>
+    </div>
+  </form>
+</dialog>
+
+<datalist id="location-suggestions"></datalist>
 </main></body></html>

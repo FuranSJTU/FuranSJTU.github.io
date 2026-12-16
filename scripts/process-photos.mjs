@@ -345,6 +345,8 @@ for (const slug of subDirs) {
       category: slug,
       filename: file,
       title: prev.title || stem,
+      ...(prev.location ? { location: prev.location } : {}),
+      ...(Array.isArray(prev.tags) && prev.tags.length ? { tags: prev.tags } : {}),
       alt: prev.alt || `${stem}（待补充描述）`,
       description: prev.description || '',
       featured: prev.featured ?? false,
@@ -358,7 +360,7 @@ for (const slug of subDirs) {
       dominantColor: color,
     };
     // 重新处理已有照片时保留手工编辑字段（管线会重建整个条目）
-    if (existing) for (const k of ['title', 'alt', 'description', 'featured', 'order', 'addedAt', 'live']) if (k in existing) entry[k] = existing[k];
+    if (existing) for (const k of ['title', 'location', 'tags', 'alt', 'description', 'featured', 'order', 'addedAt', 'live']) if (k in existing) entry[k] = existing[k];
     byId.set(id, entry);
     if (!existing) added += 1;
     else updated += 1;

@@ -102,6 +102,16 @@ export async function ingest(request, category, data, groups) {
 
 function applyPhoto(photo, request, groups) {
   photo.title = required(request.title, '标题');
+  const location = String(request.location ?? '').trim();
+  if (location.length > 80) throw new Error('地点不能超过 80 个字。');
+  if (location) photo.location = location;
+  else delete photo.location;
+  if (request.tags !== undefined) {
+    const raw = Array.isArray(request.tags) ? request.tags : String(request.tags ?? '').split(/[,，、\n]+/);
+    const tags = [...new Set(raw.map((t) => String(t ?? '').trim()).filter(Boolean))].slice(0, 12);
+    if (tags.length) photo.tags = tags;
+    else delete photo.tags;
+  }
   photo.alt = String(request.alt ?? '').trim() || photo.title;
   photo.description = String(request.description ?? '').trim();
   const options = groups[photo.category] ?? [];

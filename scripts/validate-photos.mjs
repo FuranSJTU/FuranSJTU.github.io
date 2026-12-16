@@ -58,8 +58,26 @@ for (const p of photos) {
     seenIds.set(p.id, where);
   }
 
-  // 2. 必填字段
+  // 2. 必填与可选文本字段
   if (!p.title || !String(p.title).trim()) err(`${where}：缺少 title`);
+  if (p.location !== undefined && (typeof p.location !== 'string' || p.location.trim().length > 80)) {
+    err(`${where}：location 必须是不超过 80 个字的文本`);
+  }
+  if (p.tags !== undefined) {
+    if (!Array.isArray(p.tags) || p.tags.length > 12) {
+      err(`${where}：tags 必须是最多 12 项的数组`);
+    } else {
+      const seenTags = new Set();
+      for (const t of p.tags) {
+        const s = typeof t === 'string' ? t.trim() : '';
+        if (!s || s.length > 20 || seenTags.has(s)) {
+          err(`${where}：tags 包含无效或重复标签`);
+          break;
+        }
+        seenTags.add(s);
+      }
+    }
+  }
   if (!p.alt || !String(p.alt).trim()) err(`${where}：缺少 alt（每张照片必须有 alt 文本）`);
   if (!p.filename) err(`${where}：缺少 filename`);
   if (!p.takenAt) err(`${where}：缺少 takenAt`);
