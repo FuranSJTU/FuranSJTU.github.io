@@ -60,7 +60,7 @@ export async function scan(data,validate) {
     const ready=[];
     const states=await pair(entries,async (photo,live)=>{
       const out=path.join(scratch,ready.length+'.mp4');
-      await withUploadScratch(tmp=>renderLiveVideo(live,tmp,out,path.join(assets,photo.id,'w400.webp')));
+      await withUploadScratch(tmp=>renderLiveVideo(live,tmp,out,path.join(assets,photo.id,'w400.webp'),photo.fullQuality));
       ready.push({photo,out});
     });
     if (ready.length) await transaction(async tx=>{

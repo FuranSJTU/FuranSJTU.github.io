@@ -6,7 +6,7 @@
  *   1. 扫描 originals/<分类>/ 下的图片（jpg/jpeg/png/webp/tiff）
  *   2. 按 EXIF 方向自动旋转（sharp rotate({ auto: true })）
  *   3. 剥离全部元数据（GPS 等隐私信息一律不保留，产物 meta: false）
- *   4. 生成 400 / 800 / 1200 / 1600 / 2400 宽的 AVIF 与 WebP，源图更宽时追加满分辨率档（不放大）
+ *   4. 生成 400 / 800 / 1200 / 1600 / 2400 宽的 AVIF 与 WebP，精选和高保真照片追加满分辨率档（不放大）
  *   5. 提取中心区域主色（64×64 均值），记录宽高与拍摄日期
  *   6. 幂等：原图内容 hash 未变化则整体跳过；原图被删除则移除条目与产物
  *   7. 元数据合并：已填写的 title/alt/description/featured 保留，只补齐缺失字段
@@ -170,7 +170,7 @@ for (const slug of subDirs) {
         const cache = JSON.parse(readFileSync(cacheFile, 'utf8'));
         const artifactsOk =
           existing &&
-          WIDTHS.every((w) => {
+          Object.keys(existing.src ?? {}).every((w) => {
             const pair = existing.src?.[w];
             return !pair || (existsSync(path.join(assetDir, `w${w}.avif`)) && existsSync(path.join(assetDir, `w${w}.webp`)));
           });
@@ -247,7 +247,9 @@ for (const slug of subDirs) {
     // 满分辨率档：源图宽度向下取整到 100px，且高于最高常规档时才追加。
     // 这样有原图的照片在灯箱里能按 1:1 显示，同时不必把原图本身发布到线上。
     const fullWidth = Math.floor(width / 100) * 100;
-    const widths = fullWidth > WIDTHS[WIDTHS.length - 1] ? [...WIDTHS, fullWidth] : WIDTHS;
+    const fullQuality = existing?.fullQuality || args.includes('--full-quality');
+    const keepLarge = fullQuality || existing?.featured;
+    const widths = keepLarge && fullWidth > WIDTHS.at(-1) ? [...WIDTHS, fullWidth] : WIDTHS;
     mkdirSync(assetDir, { recursive: true });
     for (const name of readdirSync(assetDir)) {
       if (existing?.live && name === 'live.mp4') continue;
@@ -345,6 +347,7 @@ for (const slug of subDirs) {
       category: slug,
       filename: file,
       title: prev.title || stem,
+      ...(fullQuality ? { fullQuality: true } : {}),
       ...(prev.location ? { location: prev.location } : {}),
       ...(Array.isArray(prev.tags) && prev.tags.length ? { tags: prev.tags } : {}),
       alt: prev.alt || `${stem}（待补充描述）`,

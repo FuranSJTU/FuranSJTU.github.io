@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { shareImages } from './scripts/editor/media.mjs';
 
 // https://astro.build/config
 //
@@ -41,5 +42,9 @@ export default defineConfig({
   site,
   base: process.env.SITE_BASE_PATH || '/',
   outDir,
+  integrations: [{
+    name: 'share-identical-images',
+    hooks: { 'astro:build:done': ({ dir }) => shareImages(dir) },
+  }],
   trailingSlash: 'ignore',
 });

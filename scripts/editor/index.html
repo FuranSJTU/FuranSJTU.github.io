@@ -53,6 +53,13 @@ nav.tabs button[aria-selected=true]{color:var(--ink);font-weight:600;background:
 
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px}
 details.panel{padding:0}
+.storage-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.storage-line progress{flex:1;min-width:90px;accent-color:var(--blue)}
+.storage-line strong{font-size:14px}
+.storage-line + .status{margin:8px 0 0}
+.capacity-warning{color:var(--amber-ink);background:var(--amber-soft);padding:8px;border-radius:8px}
+#capacity-note:empty,#queue-estimate:empty{display:none}
+#capacity-note,#queue-estimate{margin:8px 0 0}
 details.panel summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;cursor:pointer;user-select:none}
 details.panel summary::-webkit-details-marker{display:none}
 details.panel summary strong{font-size:15px;font-weight:600;letter-spacing:-.01em}
@@ -226,6 +233,15 @@ dialog#homepage-dialog{width:min(100% - 24px,920px)}
 </nav>
 
 <section id="tab-photos" role="tabpanel">
+  <section class="panel" aria-label="全站媒体容量">
+    <div class="storage-line">
+      <strong>全站媒体</strong>
+      <progress id="capacity-meter" aria-label="媒体占 Pages 容量" max="1000000000" value="0"></progress>
+      <strong id="capacity-total"></strong>
+    </div>
+    <p class="status" id="capacity-detail"></p>
+    <p class="status capacity-warning" role="status" id="capacity-note"></p>
+  </section>
   <details id="upload-panel" class="panel">
     <summary>
       <strong>添加照片</strong>
@@ -234,10 +250,15 @@ dialog#homepage-dialog{width:min(100% - 24px,920px)}
     <div class="panel-body">
       <div class="fields" style="margin-bottom:12px">
         <label>加入分组<select id="upload-group"></select></label>
+        <label>本批画质<select id="upload-quality">
+          <option value="smart">智能 · 普通最高 2400 px，精选超清</option>
+          <option value="full">高保真 · 超清大图，实况跳过二次压缩</option>
+        </select></label>
         <label class="wide checkbox"><input id="auto-live" type="checkbox" checked> 自动匹配 Mac 照片图库中的实况</label>
         <small class="wide status" style="margin:0">同名 MOV 优先。自动匹配时会核对画面和拍摄日期，无法确认时只保存静态照片。实况视频可能包含声音。</small>
         <label class="wide drop" id="drop" for="file-input">点击选择或拖入照片和同名 MOV（JPG / PNG / WebP / TIFF / HEIC，单个文件 ≤ 40 MB）<input id="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.heic,.heif,.mov,image/jpeg,image/png,image/webp,image/tiff,image/heic,image/heif,video/quicktime" multiple></label>
       </div>
+      <p class="status" role="status" id="queue-estimate"></p>
       <div id="queue" class="grid"></div>
       <div class="actions">
         <button id="start-upload" class="primary" disabled>开始添加</button>

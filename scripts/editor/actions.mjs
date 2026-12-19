@@ -6,7 +6,8 @@ import {
   assets, dataPath, groupsPath, homepagePath, now, originals, readJson, required, SLUG_RE, slugify, text, trash, transaction, writeJson,
 } from './lib.mjs';
 
-import { renderLiveVideo, withUploadScratch } from './live.mjs';
+import { renderLiveVideo } from './live.mjs';
+import { setFeatured, withQualityUpdate } from './quality.mjs';
 
 export const load = async () => Promise.all([readJson(dataPath), readJson(groupsPath)]);
 
@@ -102,9 +103,9 @@ export async function homepageAction(request, data) {
   }
   settings.featuredOrder = featuredOrder;
   const chosen = new Set(featuredOrder);
-  return transaction(async (tx) => {
+  return withQualityUpdate(async (tx, scratch) => {
     for (const photo of data.photos) {
-      if (Boolean(photo.featured) !== chosen.has(photo.id)) photo.featured = chosen.has(photo.id);
+      await setFeatured(tx, scratch, photo, chosen.has(photo.id));
     }
     await tx.write(dataPath, data);
     await tx.write(homepagePath, settings);
@@ -208,10 +209,11 @@ export async function photoAction(request, data, groups) {
     }
     photo.alt = String(request.alt ?? '').trim() || photo.title;
     photo.description = String(request.description ?? '').trim();
-    if (typeof request.featured === 'boolean') photo.featured = request.featured;
     setGroup(photo, request.group, groups);
-    const save = (scratch) => transaction(async (tx) => {
-      if (scratch) {
+    return withQualityUpdate(async (tx, scratch) => {
+      if (typeof request.featured === 'boolean') await setFeatured(tx, scratch, photo, request.featured);
+      if (request.live !== undefined) {
+        await renderLiveVideo(request.live, scratch, path.join(scratch, 'live.mp4'), path.join(assets, photo.id, 'w400.webp'), photo.fullQuality);
         const destination = path.join(assets, photo.id, 'live.mp4');
         await tx.move(destination, path.join(scratch, 'previous.mp4'), true);
         await tx.move(path.join(scratch, 'live.mp4'), destination);
@@ -220,16 +222,13 @@ export async function photoAction(request, data, groups) {
       await tx.write(dataPath, data);
       await tx.write(groupsPath, groups);
     });
-    if (request.live === undefined) return save();
-    return withUploadScratch(async (scratch) => {
-      await renderLiveVideo(request.live, scratch, path.join(scratch, 'live.mp4'), path.join(assets, photo.id, 'w400.webp'));
-      return save(scratch);
-    });
   }
 
   if (action === 'photo-featured') {
-    for (const photo of picked) photo.featured = request.featured !== false;
-    return transaction((tx) => tx.write(dataPath, data));
+    return withQualityUpdate(async (tx, scratch) => {
+      for (const photo of picked) await setFeatured(tx, scratch, photo, request.featured !== false);
+      await tx.write(dataPath, data);
+    });
   }
 
   if (action === 'photo-tags') {

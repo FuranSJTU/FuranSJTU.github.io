@@ -33,6 +33,8 @@ export interface PhotoEntry {
   location?: string;
   /** 标签列表（可选） */
   tags?: string[];
+  /** 即使未精选也保留超清档，配对实况时跳过额外压缩。 */
+  fullQuality?: boolean;
   /** 无障碍替代文本，必须是有意义的描述（必填，校验会强制） */
   alt: string;
   /** 说明文字（可选，空字符串表示没有） */

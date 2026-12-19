@@ -20,7 +20,25 @@ export async function withUploadScratch(callback) {
   }
 }
 
-export async function renderLiveVideo(live, scratch, output, still) {
+// Keep the original conversion if an encoder is unavailable or either quality check fails.
+async function compactLive(output, scratch) {
+  const originalSize = (await fs.stat(output)).size;
+  if (originalSize < 1_000_000) return;
+  const script = path.join(root, 'scripts/editor/CompactLive.swift');
+  for (const rate of ['3400000', '4800000']) {
+    const candidate = path.join(scratch, 'compact-' + rate + '.mp4');
+    try {
+      await run('/usr/bin/swift', ['-O', '-suppress-warnings', script, output, candidate, rate], { timeout: 60000 });
+      if ((await fs.stat(candidate)).size < originalSize * 0.95) await fs.rename(candidate, output);
+      return;
+    } catch (error) {
+      if (!error.stdout?.includes('quality')) break;
+    }
+  }
+  console.warn('实况未通过压缩验证，已保留原转换版本。');
+}
+
+export async function renderLiveVideo(live, scratch, output, still, fullQuality = false) {
   const bytes = Buffer.from(typeof live?.video === 'string' ? live.video : '', 'base64');
   if (!/\.mov$/i.test(live?.filename ?? '') || !bytes.length || bytes.length > maxLiveBytes) {
     throw new Error('请选择有效的配套 MOV，文件不能超过 40 MB。');
@@ -34,6 +52,7 @@ export async function renderLiveVideo(live, scratch, output, still) {
       '--source', source, '--preset', 'Preset1280x720', '--output', output,
     ], { timeout: 120_000 });
     await alignLiveVideo(output, still, scratch);
+    if (!fullQuality) await compactLive(output, scratch);
     const { stdout } = await run('exiftool', ['-s', '-a', '-GPS*', '-Location*', output], { timeout: 15_000 });
     if (stdout.trim()) throw new Error('视频仍含地理位置元数据。');
   } catch (error) {

@@ -12,6 +12,7 @@ import { albumAction, groupAction, homepageAction, load, photoAction, trashList,
 import { deletePost, listPosts, photoReferences, readPost, savePost } from './posts.mjs';
 import { changeShares, listShares, maxShareBodyBytes, shareTarget } from './shares.mjs';
 import { pair, scan } from './pair.mjs';
+import { storageStats } from './media.mjs';
 import { maxLiveBytes, renderLiveVideo, withUploadScratch } from './live.mjs';
 
 const run = promisify(execFile);
@@ -59,7 +60,7 @@ export async function ingest(request, category, data, groups) {
       await fs.writeFile(source, bytes, { mode: 0o600 });
     }
     await run('exiftool', ['-overwrite_original', '-all=', '-tagsFromFile', '@', '-DateTimeOriginal', '-CreateDate', '-Orientation', '-ICC_Profile', source]);
-    await run(process.execPath, [path.join(scratch, 'scripts/process-photos.mjs'), '--editor-upload'], { timeout: 120000 });
+    await run(process.execPath, [path.join(scratch, 'scripts/process-photos.mjs'), '--editor-upload', ...(request.fullQuality === true ? ['--full-quality'] : [])], { timeout: 120000 });
     const generated = await readJson(path.join(scratch, 'src/data/photos.json'));
     if (generated.photos.length !== 1) throw new Error('无法读取这张图片。');
     const photo = generated.photos[0];
@@ -68,13 +69,13 @@ export async function ingest(request, category, data, groups) {
     const variants = path.join(scratch, 'public/photos', category, stem);
     let liveStatus = "manual";
     if (request.live !== undefined) {
-      await renderLiveVideo(request.live, scratch, path.join(variants, 'live.mp4'), path.join(variants, 'w400.webp'));
+      await renderLiveVideo(request.live, scratch, path.join(variants, 'live.mp4'), path.join(variants, 'w400.webp'), photo.fullQuality);
       photo.live = true;
     } else if (process.platform === 'darwin' && request.autoLive !== false) {
       try {
         [liveStatus] = await pair([{photo, image:source, name:path.parse(request.filename).name}], async (_, live) => {
           const out = path.join(scratch, 'auto.mp4');
-          await renderLiveVideo(live, scratch, out, path.join(variants, 'w400.webp'));
+          await renderLiveVideo(live, scratch, out, path.join(variants, 'w400.webp'), photo.fullQuality);
           await fs.rename(out, path.join(variants, 'live.mp4'));
           photo.live = true;
         });
@@ -218,10 +219,10 @@ async function start() {
         if (req.url === '/api/library') {
           await queue;
           const [data, groups] = await load();
-          const [posts, refs, homepage, trashItems] = await Promise.all([
-            listPosts(data), photoReferences(), readJson(homepagePath), trashList(),
+          const [posts, refs, homepage, trashItems, storage] = await Promise.all([
+            listPosts(data), photoReferences(), readJson(homepagePath), trashList(), storageStats(assets),
           ]);
-          return json(200, { ...data, groups, homepage, posts, refs: Object.fromEntries(refs), trashCount: trashItems.length });
+          return json(200, { ...data, groups, homepage, posts, storage, refs: Object.fromEntries(refs), trashCount: trashItems.length });
         }
         if (req.url === '/api/trash') {
           await queue;

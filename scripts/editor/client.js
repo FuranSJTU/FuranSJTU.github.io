@@ -230,7 +230,7 @@ function syncControls() {
   $('drag-toggle').disabled = busy || filtered;
   $('drag-toggle').textContent = dragMode ? '结束拖拽排序' : '开启拖拽排序';
   $('drag-hint').textContent = filtered ? '搜索或筛选时不可拖拽排序' : dragMode ? '拖动照片卡片即可调整顺序' : '';
-  $('auto-live').disabled = uploadingPhotos || scanningLive;
+  $('auto-live').disabled = $('upload-quality').disabled = uploadingPhotos || scanningLive;
   $('scan-live').disabled = uploadingPhotos || scanningLive || busy;
   $('start-upload').disabled = scanningLive || !queue.some((q) => q.status === 'pending' || q.status === 'failed') || busy || uploadingPhotos;
   $('git-push').disabled = busy;
@@ -252,7 +252,7 @@ function openPhoto(photo) {
   const albumLabel = library.categories.find((c) => c.slug === photo.category)?.label ?? photo.category;
   $('photo-preview').src = photo.src[400].webp;
   $('photo-preview').alt = photo.alt;
-  $('photo-meta').textContent = [albumLabel, photo.location, photo.takenAt, `${photo.width} × ${photo.height} px`, photo.live ? '实况照片' : '静态照片'].filter(Boolean).join(' · ');
+  $('photo-meta').textContent = [albumLabel, photo.location, photo.takenAt, `${photo.width} × ${photo.height} px`, photo.live ? '实况照片' : '静态照片', '最高 ' + Math.max(...Object.keys(photo.src)) + ' px'].filter(Boolean).join(' · ');
   form.elements.featured.checked = Boolean(photo.featured);
   options(form.elements.group, groups().map((g) => [g.id, g.title]), '其他照片');
   form.elements.group.value = groupOf(photo);
@@ -727,7 +727,44 @@ function releaseUploadPreview(item) {
   objectURLs.delete(item);
 }
 
+const mb = bytes => (bytes / 1e6).toFixed(1) + ' MB';
+
+function renderCapacity() {
+  const { images, large, videos, liveCount, albums } = library.storage;
+  const total = images + videos;
+  const count = library.photos.length;
+  const full = $('upload-quality').value === 'full';
+  const automatic = $('auto-live').checked;
+  const pending = queue.filter(item => ['pending', 'failed', 'uploading'].includes(item.status));
+  const clips = pending.filter(item => item.live || automatic).length;
+  // Per-item averages exclude optional full-width pairs. Allow for a live clip on every auto-match.
+  const averageImage = count ? (images - large) / count : 1_400_000;
+  const averageClip = liveCount ? videos / liveCount : 1_500_000;
+  const extra = full ? 1_600_000 : 0;
+  const estimate = pending.length * (averageImage + extra) + clips * (full ? 2_900_000 : averageClip);
+  const projected = total + estimate;
+  $('capacity-meter').value = total;
+  $('capacity-total').textContent = mb(total) + ' / 1 GB';
+  $('capacity-detail').textContent = [
+    '静态图 ' + count + ' 张 · ' + mb(images),
+    '实况 ' + liveCount + ' 段 · ' + mb(videos),
+    '当前相册 ' + mb(albums[category.value] ?? 0),
+    '按发布前媒体文件统计，另需预留网页空间',
+  ].join('　');
+  $('queue-estimate').textContent = pending.length
+    ? '预计新增 ' + mb(estimate) + '，合计约 ' + mb(projected) +
+      (automatic ? '。按全部匹配实况估算。' : '。按图库均值估算。')
+    : '';
+  let warning = '';
+  if (projected >= 950e6) warning = '媒体预计接近或超过 Pages 上限，建议减小本批体积，发布前请检查构建大小。';
+  else if (projected >= 800e6) warning = '媒体预计已占 Pages 容量的 80% 以上，建议使用智能画质。';
+  $('capacity-note').textContent = warning;
+}
+
+$('upload-quality').addEventListener('change', renderCapacity);
+
 function renderQueue() {
+  renderCapacity();
   const box = $('queue');
   box.replaceChildren();
   if (queue.length) uploadPanel.open = true;
@@ -784,7 +821,7 @@ $('start-upload').addEventListener('click', async () => {
     try {
       const image = await readPhotoFile(item.file);
       const live = item.live ? await readLiveFile(item.live) : undefined;
-      const result = await api('/api/library', { action: 'upload', category: target, filename: item.file.name, image, title: item.title, location: item.location, alt: item.alt, description: item.description, group: item.group, live, autoLive: $('auto-live').checked });
+      const result = await api('/api/library', { action: 'upload', fullQuality: $('upload-quality').value === 'full', category: target, filename: item.file.name, image, title: item.title, location: item.location, alt: item.alt, description: item.description, group: item.group, live, autoLive: $('auto-live').checked });
       item.liveLabel = result.live ? '实况 · 自动匹配成功' : '静态照片';
       if (['ambiguous','unavailable','error'].includes(result.liveStatus)) {
         warnings.push(item.file.name + (result.liveStatus === 'ambiguous' ? '：多个候选，已保留静态照片。' : '：自动配对未完成，已保存静态照片，可稍后重新扫描。'));
