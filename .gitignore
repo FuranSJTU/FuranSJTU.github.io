@@ -46,3 +46,6 @@ Thumbs.db
 
 # 本地轻量化前的媒体副本
 .photo-backups/
+
+# 新增派生图片和实况通过工作台同步至香港 OSS。保留已跟踪的旧版本供回退。
+/public/photos/

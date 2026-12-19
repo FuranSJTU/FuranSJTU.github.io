@@ -6,6 +6,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { parseEnv, promisify } from 'node:util';
 import { publish, publishTarget } from './publish.mjs';
+import { active as ossActive, sync as syncOss } from '../oss.mjs';
 import { gitInfo, gitSync } from './git.mjs';
 import { assets, dataPath, groupsPath, homepagePath, now, originals, readJson, root, transaction } from './lib.mjs';
 import { albumAction, groupAction, homepageAction, load, photoAction, trashList, trashPurge, trashRestore } from './actions.mjs';
@@ -222,7 +223,7 @@ async function start() {
           const [posts, refs, homepage, trashItems, storage] = await Promise.all([
             listPosts(data), photoReferences(), readJson(homepagePath), trashList(), storageStats(assets),
           ]);
-          return json(200, { ...data, groups, homepage, posts, storage, refs: Object.fromEntries(refs), trashCount: trashItems.length });
+          return json(200, { ...data, groups, homepage, posts, storage, oss: await ossActive(root), refs: Object.fromEntries(refs), trashCount: trashItems.length });
         }
         if (req.url === '/api/trash') {
           await queue;
@@ -262,7 +263,16 @@ async function start() {
         if (publishing) return json(409, { error: '正在发布，请等发布结束后再推送。' });
         if (pushing) return json(409, { error: '已有推送任务正在执行。' });
         pushing = true;
-        const work = queue.then(() => gitSync(root, { message: request?.message, env: publishEnv }));
+        const work = queue.then(async () => {
+          if (await ossActive(root)) {
+            const info = await gitInfo(root);
+            if (info.branch !== 'main' || info.remote !== 'https://github.com/FuranSJTU/FuranSJTU.github.io.git' || info.behind) {
+              throw Error('请核对光隙正式仓库、main 分支和远端进度，再同步 OSS。');
+            }
+            await syncOss(root);
+          }
+          return gitSync(root, { message: request?.message, env: publishEnv });
+        });
         queue = work.catch(() => {});
         try {
           return json(200, await work);
@@ -284,7 +294,11 @@ async function start() {
         ]) {
           output.push(`▸ ${label}`);
           try {
-            const { stdout, stderr } = await run(process.execPath, args, { cwd: root, timeout: 180000, maxBuffer: 20 * 1024 * 1024 });
+            // 本机检查可以预览未推送的照片，不将草稿发往 OSS。
+            const { stdout, stderr } = await run(process.execPath, args, {
+              cwd: root, timeout: 180000, maxBuffer: 20 * 1024 * 1024,
+              env: { ...process.env, PUBLIC_EDITOR_PREVIEW: '1' },
+            });
             output.push((stdout + stderr).trim().split('\n').slice(-6).join('\n'));
           } catch (error) {
             ok = false;

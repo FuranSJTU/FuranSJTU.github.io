@@ -6,7 +6,11 @@ import { createHash } from 'node:crypto';
 async function inventory(root) {
   const files = [];
   // Bound concurrent disk reads on external volumes.
-  for (const album of await fs.readdir(root, { withFileTypes: true })) {
+  const albums = await fs.readdir(root, { withFileTypes: true }).catch(error => {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  });
+  for (const album of albums) {
     if (!album.isDirectory()) continue;
     const base = path.join(root, album.name);
     const entries = await fs.readdir(base, { recursive: true, withFileTypes: true });

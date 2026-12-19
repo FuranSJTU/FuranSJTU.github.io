@@ -744,12 +744,13 @@ function renderCapacity() {
   const estimate = pending.length * (averageImage + extra) + clips * (full ? 2_900_000 : averageClip);
   const projected = total + estimate;
   $('capacity-meter').value = total;
-  $('capacity-total').textContent = mb(total) + ' / 1 GB';
+  $('capacity-meter').hidden = Boolean(library.oss);
+  $('capacity-total').textContent = mb(total) + (library.oss ? ' · 本地媒体' : ' / 1 GB');
   $('capacity-detail').textContent = [
     '静态图 ' + count + ' 张 · ' + mb(images),
     '实况 ' + liveCount + ' 段 · ' + mb(videos),
     '当前相册 ' + mb(albums[category.value] ?? 0),
-    '按发布前媒体文件统计，另需预留网页空间',
+    library.oss ? '发布时同步至香港 OSS，按本地文件统计' : '按发布前媒体文件统计，另需预留网页空间',
   ].join('　');
   $('queue-estimate').textContent = pending.length
     ? '预计新增 ' + mb(estimate) + '，合计约 ' + mb(projected) +
@@ -758,7 +759,7 @@ function renderCapacity() {
   let warning = '';
   if (projected >= 950e6) warning = '媒体预计接近或超过 Pages 上限，建议减小本批体积，发布前请检查构建大小。';
   else if (projected >= 800e6) warning = '媒体预计已占 Pages 容量的 80% 以上，建议使用智能画质。';
-  $('capacity-note').textContent = warning;
+  $('capacity-note').textContent = library.oss ? '' : warning;
 }
 
 $('upload-quality').addEventListener('change', renderCapacity);
@@ -1262,7 +1263,7 @@ async function loadGit() {
   if (info.changeCount) state.push(`${info.changeCount} 个文件待提交`);
   if (info.ahead) state.push(`${info.ahead} 个提交待推送`);
   if (info.behind) state.push(`落后远端 ${info.behind} 个提交`);
-  $('git-summary').textContent = `分支 ${info.branch} · ${state.length ? state.join('，') : '已与 GitHub 同步'}${info.lastCommit ? ' · 最近提交 ' + info.lastCommit : ''}`;
+  $('git-summary').textContent = (library.oss ? '香港 OSS · 推送前自动同步照片和实况 · ' : '') + `分支 ${info.branch} · ${state.length ? state.join('，') : '已与 GitHub 同步'}${info.lastCommit ? ' · 最近提交 ' + info.lastCommit : ''}`;
   if (!$('git-message').value && info.changeCount) $('git-message').placeholder = `更新相册内容（${info.changeCount} 个文件）`;
   $('publish-dot').hidden = !info.changeCount && !info.ahead;
   control.disabled = Boolean(info.pushing) || (!info.changeCount && !info.ahead) || info.behind > 0;
@@ -1270,7 +1271,7 @@ async function loadGit() {
 $('git-push').addEventListener('click', async () => {
   const control = $('git-push');
   control.disabled = true;
-  $('git-status').textContent = '正在提交并推送…';
+  $('git-status').textContent = library.oss ? '正在同步香港 OSS 并校验媒体，通过后将推送到 GitHub…' : '正在提交并推送…';
   try {
     const data = await api('/api/git', { message: $('git-message').value });
     $('git-status').textContent = data.noop ? '没有需要推送的改动。' : `已推送到 ${data.branch}${data.commit ? '（' + data.commit + '）' : ''}，GitHub Actions 检查通过后将发布个人主页。`;

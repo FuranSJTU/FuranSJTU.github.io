@@ -22,6 +22,11 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dataFile = path.join(root, 'src', 'data', 'photos.json');
 
+const manifest = path.join(root, 'src/data/oss.json');
+const cloud = existsSync(manifest) ? JSON.parse(readFileSync(manifest, 'utf8')) : {};
+const available = url => existsSync(path.join(root, 'public', url)) ||
+  (cloud.origin && /^photos\/[a-f0-9]{64}\.(webp|avif|mp4)$/.test(cloud.files?.[url]));
+
 const errors = [];
 const err = (msg) => errors.push(msg);
 
@@ -111,7 +116,7 @@ for (const p of photos) {
     if (!Number.isInteger(p[k]) || p[k] <= 0) err(`${where}：${k} 必须为正整数，实际为 ${JSON.stringify(p[k])}`);
   }
 
-  if (p.live !== undefined && (p.live !== true || !existsSync(path.join(root, 'public/photos', p.id, 'live.mp4')))) {
+  if (p.live !== undefined && (p.live !== true || !available('/photos/' + p.id + '/live.mp4'))) {
     err(`${where}：实况标记无效或缺少 live.mp4`);
   }
 
@@ -129,7 +134,7 @@ for (const p of photos) {
         err(`${where}：src.${w}.${fmt} 路径必须以 /photos/ 开头：${pair[fmt]}`);
         continue;
       }
-      if (!existsSync(path.join(root, 'public', rel))) {
+      if (!available('/' + rel)) {
         err(`${where}：src.${w}.${fmt} 指向的文件不存在：public/${rel}`);
       }
     }

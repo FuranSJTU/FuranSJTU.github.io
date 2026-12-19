@@ -40,6 +40,9 @@ import sharp from 'sharp';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
+const ossManifest = path.join(root, 'src/data/oss.json');
+const cloud = existsSync(ossManifest) ? JSON.parse(readFileSync(ossManifest, 'utf8')) : {};
+const onOss = entry => cloud.origin && cloud.files?.[entry.src?.[400]?.webp];
 const originalsDir = path.join(root, 'originals');
 const outDir = path.join(root, 'public', 'photos');
 const dataFile = path.join(root, 'src', 'data', 'photos.json');
@@ -376,7 +379,7 @@ for (const slug of subDirs) {
   for (const [id, entry] of [...byId]) {
     if (entry.category !== slug || expectedIds.has(id)) continue;
     const assetDir = path.join(outDir, slug, path.basename(id));
-    if (existsSync(assetDir)) continue;
+    if (existsSync(assetDir) || onOss(entry)) continue;
     byId.delete(id);
     removed += 1;
     log(`移除 ${id}（原图与产物均已不存在）`);
@@ -402,7 +405,7 @@ for (const [id, entry] of [...byId]) {
   if (allFoundIds.has(id)) continue;
   const slug = entry.category;
   const assetDir = path.join(outDir, slug, path.basename(id));
-  if (existsSync(assetDir)) continue;
+  if (existsSync(assetDir) || onOss(entry)) continue;
   byId.delete(id);
   removed += 1;
   log(`移除 ${id}（原图与产物均已不存在）`);
