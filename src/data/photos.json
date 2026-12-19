@@ -8650,6 +8650,158 @@
         "模型",
         "高达"
       ]
+    },
+    {
+      "id": "album-mx76yy20/0e9b6f62-773d-4dc6-b949-bfad29879532",
+      "category": "album-mx76yy20",
+      "filename": "0e9b6f62-773d-4dc6-b949-bfad29879532.jpeg",
+      "title": "苹果酒",
+      "alt": "苹果酒",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-19",
+      "dateSource": "exif",
+      "width": 4284,
+      "height": 5712,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mx76yy20/0e9b6f62-773d-4dc6-b949-bfad29879532/w400.avif",
+          "webp": "/photos/album-mx76yy20/0e9b6f62-773d-4dc6-b949-bfad29879532/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mx76yy20/0e9b6f62-773d-4dc6-b949-bfad29879532/w800.avif",
+          "webp": "/photos/album-mx76yy20/0e9b6f62-773d-4dc6-b949-bfad29879532/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mx76yy20/0e9b6f62-773d-4dc6-b949-bfad29879532/w1200.avif",
+          "webp": "/photos/album-mx76yy20/0e9b6f62-773d-4dc6-b949-bfad29879532/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mx76yy20/0e9b6f62-773d-4dc6-b949-bfad29879532/w1600.avif",
+          "webp": "/photos/album-mx76yy20/0e9b6f62-773d-4dc6-b949-bfad29879532/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mx76yy20/0e9b6f62-773d-4dc6-b949-bfad29879532/w2400.avif",
+          "webp": "/photos/album-mx76yy20/0e9b6f62-773d-4dc6-b949-bfad29879532/w2400.webp"
+        }
+      },
+      "dominantColor": "#b18876",
+      "addedAt": "2026-12-19T14:49:37.598Z",
+      "live": true
+    },
+    {
+      "id": "album-mx76yy20/cecb509f-9483-42ae-bf4e-abc21311dc8e",
+      "category": "album-mx76yy20",
+      "filename": "cecb509f-9483-42ae-bf4e-abc21311dc8e.jpeg",
+      "title": "凉拌海蜇皮",
+      "alt": "凉拌海蜇皮",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-19",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mx76yy20/cecb509f-9483-42ae-bf4e-abc21311dc8e/w400.avif",
+          "webp": "/photos/album-mx76yy20/cecb509f-9483-42ae-bf4e-abc21311dc8e/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mx76yy20/cecb509f-9483-42ae-bf4e-abc21311dc8e/w800.avif",
+          "webp": "/photos/album-mx76yy20/cecb509f-9483-42ae-bf4e-abc21311dc8e/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mx76yy20/cecb509f-9483-42ae-bf4e-abc21311dc8e/w1200.avif",
+          "webp": "/photos/album-mx76yy20/cecb509f-9483-42ae-bf4e-abc21311dc8e/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mx76yy20/cecb509f-9483-42ae-bf4e-abc21311dc8e/w1600.avif",
+          "webp": "/photos/album-mx76yy20/cecb509f-9483-42ae-bf4e-abc21311dc8e/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mx76yy20/cecb509f-9483-42ae-bf4e-abc21311dc8e/w2400.avif",
+          "webp": "/photos/album-mx76yy20/cecb509f-9483-42ae-bf4e-abc21311dc8e/w2400.webp"
+        }
+      },
+      "dominantColor": "#9f9087",
+      "addedAt": "2026-12-19T14:50:01.016Z",
+      "live": true
+    },
+    {
+      "id": "album-mx76yy20/934c585d-c750-40bd-8b78-6ef29647d7e8",
+      "category": "album-mx76yy20",
+      "filename": "934c585d-c750-40bd-8b78-6ef29647d7e8.jpeg",
+      "title": "芥末虾球",
+      "alt": "芥末虾球",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-19",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mx76yy20/934c585d-c750-40bd-8b78-6ef29647d7e8/w400.avif",
+          "webp": "/photos/album-mx76yy20/934c585d-c750-40bd-8b78-6ef29647d7e8/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mx76yy20/934c585d-c750-40bd-8b78-6ef29647d7e8/w800.avif",
+          "webp": "/photos/album-mx76yy20/934c585d-c750-40bd-8b78-6ef29647d7e8/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mx76yy20/934c585d-c750-40bd-8b78-6ef29647d7e8/w1200.avif",
+          "webp": "/photos/album-mx76yy20/934c585d-c750-40bd-8b78-6ef29647d7e8/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mx76yy20/934c585d-c750-40bd-8b78-6ef29647d7e8/w1600.avif",
+          "webp": "/photos/album-mx76yy20/934c585d-c750-40bd-8b78-6ef29647d7e8/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mx76yy20/934c585d-c750-40bd-8b78-6ef29647d7e8/w2400.avif",
+          "webp": "/photos/album-mx76yy20/934c585d-c750-40bd-8b78-6ef29647d7e8/w2400.webp"
+        }
+      },
+      "dominantColor": "#a08a77",
+      "addedAt": "2026-12-19T14:50:19.369Z",
+      "live": true
+    },
+    {
+      "id": "album-mx76yy20/44a33686-4ab2-43c1-9b0b-d7df2ad9b841",
+      "category": "album-mx76yy20",
+      "filename": "44a33686-4ab2-43c1-9b0b-d7df2ad9b841.jpeg",
+      "title": "松板肉",
+      "alt": "松板肉",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-19",
+      "dateSource": "exif",
+      "width": 4284,
+      "height": 5712,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mx76yy20/44a33686-4ab2-43c1-9b0b-d7df2ad9b841/w400.avif",
+          "webp": "/photos/album-mx76yy20/44a33686-4ab2-43c1-9b0b-d7df2ad9b841/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mx76yy20/44a33686-4ab2-43c1-9b0b-d7df2ad9b841/w800.avif",
+          "webp": "/photos/album-mx76yy20/44a33686-4ab2-43c1-9b0b-d7df2ad9b841/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mx76yy20/44a33686-4ab2-43c1-9b0b-d7df2ad9b841/w1200.avif",
+          "webp": "/photos/album-mx76yy20/44a33686-4ab2-43c1-9b0b-d7df2ad9b841/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mx76yy20/44a33686-4ab2-43c1-9b0b-d7df2ad9b841/w1600.avif",
+          "webp": "/photos/album-mx76yy20/44a33686-4ab2-43c1-9b0b-d7df2ad9b841/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mx76yy20/44a33686-4ab2-43c1-9b0b-d7df2ad9b841/w2400.avif",
+          "webp": "/photos/album-mx76yy20/44a33686-4ab2-43c1-9b0b-d7df2ad9b841/w2400.webp"
+        }
+      },
+      "dominantColor": "#a48b7c",
+      "addedAt": "2026-12-19T14:50:35.340Z",
+      "live": true
     }
   ]
 }
