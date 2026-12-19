@@ -496,6 +496,9 @@
   .lightbox__desc { font-size: 1.0625rem; -webkit-line-clamp: 6; color: rgb(245 245 247 / 85%); }
   .lightbox__date { display: block; margin: 0; color: var(--lb-muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 
+  /* 单图舞台占满首行，避免加载中的图片撑开舞台、遮住实况按钮。 */
+  .lightbox[data-single] .lightbox__stage { align-self: stretch; }
+
   .lightbox[data-single] .lightbox__grid {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
